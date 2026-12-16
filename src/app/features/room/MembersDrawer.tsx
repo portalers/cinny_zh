@@ -15,6 +15,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Avatar,
   Badge,
@@ -77,14 +78,24 @@ type MemberDrawerHeaderProps = {
   memberCount: number;
 };
 function MemberDrawerHeader({ memberCount }: MemberDrawerHeaderProps) {
+  const { t } = useTranslation();
   const setPeopleDrawer = useSetSetting('isPeopleDrawer');
 
   return (
     <Header className={css.MembersDrawerHeader} variant="Background" size="600">
       <Box grow="Yes" alignItems="Center" gap="200">
         <Box grow="Yes" alignItems="Center" gap="200">
-          <Text title={`${memberCount} Members`} size="H5" truncate>
-            {memberCount > 0 ? `${millify(memberCount)} Members` : 'Members'}
+          <Text
+            title={t('Room.MembersDrawer.members_title', { count: memberCount })}
+            size="H5"
+            truncate
+          >
+            {memberCount > 0
+              ? t('Room.MembersDrawer.members_count', {
+                  count: memberCount,
+                  formatted: millify(memberCount),
+                })
+              : t('Room.MembersDrawer.members')}
           </Text>
         </Box>
         <Box shrink="No" alignItems="Center">
@@ -94,7 +105,7 @@ function MemberDrawerHeader({ memberCount }: MemberDrawerHeaderProps) {
             offset={4}
             tooltip={
               <Tooltip>
-                <Text>Close</Text>
+                <Text>{t('Common.close')}</Text>
               </Tooltip>
             }
           >
@@ -200,6 +211,7 @@ const SEARCH_OPTIONS: UseAsyncSearchOptions = {
 
 const EMPTY_MEMBER_LIST: JoinRoomMemberObject[] = [];
 export function MembersDrawer() {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const useAuthentication = useMediaAuthentication();
@@ -360,7 +372,7 @@ export function MembersDrawer() {
                   ref={searchInputRef}
                   onChange={handleSearchChange}
                   style={{ paddingRight: config.space.S200 }}
-                  placeholder="Type name..."
+                  placeholder={t('Room.MembersDrawer.type_name_placeholder')}
                   variant="Surface"
                   size="400"
                   radii="400"
@@ -381,9 +393,11 @@ export function MembersDrawer() {
                         }}
                         after={<Icon size="50" src={Icons.Cross} />}
                       >
-                        <Text size="B300">{`${result.items.length || 'No'} ${
-                          result.items.length === 1 ? 'Result' : 'Results'
-                        }`}</Text>
+                        <Text size="B300">
+                          {result.items.length === 0
+                            ? t('Room.MembersDrawer.no_results')
+                            : t('Room.MembersDrawer.result_count', { count: result.items.length })}
+                        </Text>
                       </Chip>
                     )
                   }
@@ -398,7 +412,7 @@ export function MembersDrawer() {
                 radii="Pill"
                 outlined
                 size="300"
-                aria-label="Scroll to Top"
+                aria-label={t('Room.MembersDrawer.scroll_to_top')}
               >
                 <Icon src={Icons.ChevronTop} size="300" />
               </IconButton>
@@ -406,7 +420,9 @@ export function MembersDrawer() {
 
             {!loadingFromMemory && !fetchingMembers && !result && processMembers.length === 0 && (
               <Text style={{ padding: config.space.S300 }} align="Center">
-                {`No "${membershipFilter.name}" Members`}
+                {t('Room.MembersDrawer.no_members_for_filter', {
+                  filterName: membershipFilter.name,
+                })}
               </Text>
             )}
 

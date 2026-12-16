@@ -18,6 +18,7 @@ import React, {
   useMemo,
   useRef,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, config, Icons, Scroll } from 'folds';
 import FocusTrap from 'focus-trap-react';
 import { isKeyHotkey } from 'is-hotkey';
@@ -83,6 +84,7 @@ const useGroups = (
   imagePacks: ImagePack[],
   getRoomName: GetRoomNameCallback
 ): [EmojiGroupItem[], StickerGroupItem[]] => {
+  const { t } = useTranslation();
   const recentEmojisResult = useRecentEmoji(21);
   const labels = useEmojiGroupLabels();
 
@@ -94,18 +96,19 @@ const useGroups = (
     if (recentEmojis && recentEmojis.length > 0) {
       g.push({
         id: RECENT_GROUP_ID,
-        name: 'Recent',
+        name: t('EmojiBoard.Board.recent'),
         items: recentEmojis,
       });
     }
 
     imagePacks.forEach((pack) => {
       let label = pack.meta.name;
-      if (!label) label = isUserId(pack.id) ? 'Personal Pack' : getRoomName(pack.id);
+      if (!label)
+        label = isUserId(pack.id) ? t('EmojiBoard.Board.personal_pack') : getRoomName(pack.id);
 
       g.push({
         id: pack.id,
-        name: label ?? 'Unknown',
+        name: label ?? t('EmojiBoard.Board.unknown'),
         items: pack
           .getImages(ImageUsage.Emoticon)
           .sort((a, b) => a.shortcode.localeCompare(b.shortcode)),
@@ -121,7 +124,7 @@ const useGroups = (
     });
 
     return g;
-  }, [getRoomName, recentEmojisResult, labels, imagePacks, tab]);
+  }, [getRoomName, recentEmojisResult, labels, imagePacks, tab, t]);
 
   const stickerGroupItems = useMemo(() => {
     const g: StickerGroupItem[] = [];
@@ -129,11 +132,12 @@ const useGroups = (
 
     imagePacks.forEach((pack) => {
       let label = pack.meta.name;
-      if (!label) label = isUserId(pack.id) ? 'Personal Pack' : getRoomName(pack.id);
+      if (!label)
+        label = isUserId(pack.id) ? t('EmojiBoard.Board.personal_pack') : getRoomName(pack.id);
 
       g.push({
         id: pack.id,
-        name: label ?? 'Unknown',
+        name: label ?? t('EmojiBoard.Board.unknown'),
         items: pack
           .getImages(ImageUsage.Sticker)
           .sort((a, b) => a.shortcode.localeCompare(b.shortcode)),
@@ -141,7 +145,7 @@ const useGroups = (
     });
 
     return g;
-  }, [getRoomName, imagePacks, tab]);
+  }, [getRoomName, imagePacks, tab, t]);
 
   return [emojiGroupItems, stickerGroupItems];
 };
@@ -171,6 +175,7 @@ type EmojiSidebarProps = {
   getRoomName: GetRoomNameCallback;
 };
 function EmojiSidebar({ activeGroupAtom, packs, onScrollToGroup, getRoomName }: EmojiSidebarProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
 
@@ -190,7 +195,7 @@ function EmojiSidebar({ activeGroupAtom, packs, onScrollToGroup, getRoomName }: 
         <GroupIcon
           active={activeGroupId === RECENT_GROUP_ID}
           id={RECENT_GROUP_ID}
-          label="Recent"
+          label={t('EmojiBoard.Board.recent')}
           icon={Icons.RecentClock}
           onClick={handleScrollToGroup}
         />
@@ -200,7 +205,10 @@ function EmojiSidebar({ activeGroupAtom, packs, onScrollToGroup, getRoomName }: 
           <SidebarDivider />
           {packs.map((pack) => {
             let label = pack.meta.name;
-            if (!label) label = isUserId(pack.id) ? 'Personal Pack' : getRoomName(pack.id);
+            if (!label)
+              label = isUserId(pack.id)
+                ? t('EmojiBoard.Board.personal_pack')
+                : getRoomName(pack.id);
 
             const avatarMxc = pack.getAvatarUrl(usage);
             const url = avatarMxc
@@ -212,7 +220,7 @@ function EmojiSidebar({ activeGroupAtom, packs, onScrollToGroup, getRoomName }: 
                 key={pack.id}
                 active={activeGroupId === pack.id}
                 id={pack.id}
-                label={label ?? 'Unknown Pack'}
+                label={label ?? t('EmojiBoard.Board.unknown_pack')}
                 url={url}
                 onClick={handleScrollToGroup}
               />
@@ -255,6 +263,7 @@ function StickerSidebar({
   onScrollToGroup,
   getRoomName,
 }: StickerSidebarProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
 
@@ -271,7 +280,8 @@ function StickerSidebar({
       <SidebarStack>
         {packs.map((pack) => {
           let label = pack.meta.name;
-          if (!label) label = isUserId(pack.id) ? 'Personal Pack' : getRoomName(pack.id);
+          if (!label)
+            label = isUserId(pack.id) ? t('EmojiBoard.Board.personal_pack') : getRoomName(pack.id);
 
           const avatarMxc = pack.getAvatarUrl(usage);
           const url = avatarMxc
@@ -283,7 +293,7 @@ function StickerSidebar({
               key={pack.id}
               active={activeGroupId === pack.id}
               id={pack.id}
-              label={label ?? 'Unknown Pack'}
+              label={label ?? t('EmojiBoard.Board.unknown_pack')}
               url={url}
               onClick={handleScrollToGroup}
             />
@@ -387,6 +397,7 @@ export function EmojiBoard({
   allowTextCustomEmoji,
   addToRecentEmoji = true,
 }: EmojiBoardProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const getRoomHeroes = useRoomHeroes();
   const getRoomName = useGetRoomName(getRoomHeroes);
@@ -557,7 +568,11 @@ export function EmojiBoard({
               {searchedItems && (
                 <EmojiGroup
                   id={SEARCH_GROUP_ID}
-                  label={searchedItems.length ? 'Search Results' : 'No Results found'}
+                  label={
+                    searchedItems.length
+                      ? t('EmojiBoard.Board.search_results')
+                      : t('EmojiBoard.Board.no_results')
+                  }
                 >
                   {searchedItems.map(renderItem)}
                 </EmojiGroup>

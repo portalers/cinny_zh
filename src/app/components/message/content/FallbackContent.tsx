@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import { Box, ContainerColor, Icon, IconSrc, Icons, Text, as, color, config } from 'folds';
 import React, { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const criticalStyle = { color: color.Critical.Main, opacity: config.opacity.P300 };
 
@@ -30,15 +31,21 @@ export function FallbackContent({ variant, iconSrc, children }: FallbackContentP
   );
 }
 
-export const MessageEmptyContent = as<'div', { children?: never }>(({ ...props }, ref) => (
-  <Box as="span" alignItems="Center" gap="100" style={criticalStyle} {...props} ref={ref}>
-    <Icon size="50" src={Icons.Warning} />
-    <i>Empty message</i>
-  </Box>
-));
+export const MessageEmptyContent = as<'div', { children?: never }>(({ ...props }, ref) => {
+  const { t } = useTranslation();
+  return (
+    <Box as="span" alignItems="Center" gap="100" style={criticalStyle} {...props} ref={ref}>
+      <Icon size="50" src={Icons.Warning} />
+      <i>{t('Message.FallbackContent.empty_message')}</i>
+    </Box>
+  );
+});
 
-export const MessageEditedContent = as<'span', { children?: never }>(({ ...props }, ref) => (
-  <Text as="span" size="T200" priority="300" {...props} ref={ref}>
-    {' (edited)'}
-  </Text>
-));
+export const MessageEditedContent = as<'span', { children?: never }>(({ ...props }, ref) => {
+  const { t } = useTranslation();
+  return (
+    <Text as="span" size="T200" priority="300" {...props} ref={ref}>
+      {t('Message.FallbackContent.edited')}
+    </Text>
+  );
+});

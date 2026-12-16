@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Badge,
   Box,
@@ -64,6 +65,7 @@ export const VideoContent = as<'div', VideoContentProps>(
     },
     ref
   ) => {
+    const { t } = useTranslation();
     const ct = useClient();
     const useAuthentication = useMediaAuthentication();
     const thumbnailInfo = rInfo.thumbnailInfo(info);
@@ -135,7 +137,7 @@ export const VideoContent = as<'div', VideoContentProps>(
               onClick={loadSrc}
               before={<Icon size="Inherit" src={Icons.Play} filled />}
             >
-              <Text size="B300">Watch</Text>
+              <Text size="B300">{t('Message.VideoContent.watch')}</Text>
             </Button>
           </Box>
         )}
@@ -175,7 +177,7 @@ export const VideoContent = as<'div', VideoContentProps>(
                     setBlurred(false);
                   }}
                 >
-                  <Text size="B300">Spoiler</Text>
+                  <Text size="B300">{t('Message.VideoContent.spoiler')}</Text>
                 </Chip>
               )}
             </TooltipProvider>
@@ -193,7 +195,7 @@ export const VideoContent = as<'div', VideoContentProps>(
             <TooltipProvider
               tooltip={
                 <Tooltip variant="Critical">
-                  <Text>Failed to load video!</Text>
+                  <Text>{t('Message.VideoContent.failed_to_load_video')}</Text>
                 </Tooltip>
               }
               position="Top"
@@ -210,7 +212,7 @@ export const VideoContent = as<'div', VideoContentProps>(
                   onClick={handleRetry}
                   before={<Icon size="Inherit" src={Icons.Warning} filled />}
                 >
-                  <Text size="B300">Retry</Text>
+                  <Text size="B300">{t('Common.retry')}</Text>
                 </Button>
               )}
             </TooltipProvider>

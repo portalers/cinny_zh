@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { as, Box, Chip, Icon, Icons, Text } from 'folds';
 import { ObservableValue } from 'neurone/lib/utils/observable';
 import classNames from 'classnames';
@@ -39,6 +40,7 @@ type UnreadControlsProps = {
   onMarkAsRead: () => void;
 };
 export function UnreadControls({ visible, onJumpToUnread, onMarkAsRead }: UnreadControlsProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const firstSync = useObservableValue(ct.firstSync);
@@ -80,7 +82,7 @@ export function UnreadControls({ visible, onJumpToUnread, onMarkAsRead }: Unread
           before={<Icon size="50" src={Icons.MessageUnread} />}
           onClick={onJumpToUnread}
         >
-          <Text size="L400">Jump to Unread</Text>
+          <Text size="L400">{t('Room.TimelineFloat.jump_to_unread')}</Text>
         </Chip>
       )}
 
@@ -91,7 +93,7 @@ export function UnreadControls({ visible, onJumpToUnread, onMarkAsRead }: Unread
         before={<Icon size="50" src={Icons.CheckTwice} />}
         onClick={onMarkAsRead}
       >
-        <Text size="L400">Mark as Read</Text>
+        <Text size="L400">{t('Room.TimelineFloat.mark_as_read')}</Text>
       </Chip>
     </TimelineFloat>
   );
@@ -107,6 +109,7 @@ export function ThreadUnreadControls({
   threadId: string;
   meta: ObservableValue<ThreadMeta | undefined>;
 }) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const firstSync = useObservableValue(ct.firstSync);
@@ -150,7 +153,7 @@ export function ThreadUnreadControls({
           before={<Icon size="50" src={Icons.MessageUnread} />}
           onClick={onJumpToUnread}
         >
-          <Text size="L400">Jump to Unread</Text>
+          <Text size="L400">{t('Room.TimelineFloat.jump_to_unread')}</Text>
         </Chip>
       )}
 
@@ -161,7 +164,7 @@ export function ThreadUnreadControls({
         before={<Icon size="50" src={Icons.CheckTwice} />}
         onClick={onMarkAsRead}
       >
-        <Text size="L400">Mark as Read</Text>
+        <Text size="L400">{t('Room.TimelineFloat.mark_as_read')}</Text>
       </Chip>
     </TimelineFloat>
   );

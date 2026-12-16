@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Button,
@@ -43,11 +44,11 @@ import { mxcToHttp } from '../../../../client/mxcToHttp';
 import { TextViewer } from '../../text-viewer';
 import { PdfViewer } from '../../Pdf-viewer';
 
-const renderErrorButton = (retry: () => void, text: string) => (
+const renderErrorButton = (retry: () => void, text: string, errorText: string) => (
   <TooltipProvider
     tooltip={
       <Tooltip variant="Critical">
-        <Text>Failed to load file!</Text>
+        <Text>{errorText}</Text>
       </Tooltip>
     }
     position="Top"
@@ -79,6 +80,7 @@ type ReadTextFileProps = {
   encInfo?: object;
 };
 export function ReadTextFile({ body, mimeType, url, encInfo }: ReadTextFileProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const [textViewer, setTextViewer] = useState(false);
@@ -132,7 +134,11 @@ export function ReadTextFile({ body, mimeType, url, encInfo }: ReadTextFileProps
         </Overlay>
       )}
       {textState.status === AsyncStatus.Error ? (
-        renderErrorButton(loadText, 'Open File')
+        renderErrorButton(
+          loadText,
+          t('Message.FileContent.open_file'),
+          t('Message.FileContent.failed_to_load_file')
+        )
       ) : (
         <Button
           variant="Secondary"
@@ -152,7 +158,7 @@ export function ReadTextFile({ body, mimeType, url, encInfo }: ReadTextFileProps
           }
         >
           <Text size="B400" truncate>
-            Open File
+            {t('Message.FileContent.open_file')}
           </Text>
         </Button>
       )}
@@ -167,6 +173,7 @@ export type ReadPdfFileProps = {
   encInfo?: object;
 };
 export function ReadPdfFile({ body, mimeType, url, encInfo }: ReadPdfFileProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const [pdfViewer, setPdfViewer] = useState(false);
@@ -213,7 +220,11 @@ export function ReadPdfFile({ body, mimeType, url, encInfo }: ReadPdfFileProps) 
         </Overlay>
       )}
       {pdfState.status === AsyncStatus.Error ? (
-        renderErrorButton(loadPdf, 'Open PDF')
+        renderErrorButton(
+          loadPdf,
+          t('Message.FileContent.open_pdf'),
+          t('Message.FileContent.failed_to_load_file')
+        )
       ) : (
         <Button
           variant="Secondary"
@@ -231,7 +242,7 @@ export function ReadPdfFile({ body, mimeType, url, encInfo }: ReadPdfFileProps) 
           }
         >
           <Text size="B400" truncate>
-            Open PDF
+            {t('Message.FileContent.open_pdf')}
           </Text>
         </Button>
       )}
@@ -247,6 +258,7 @@ export type DownloadFileProps = {
   encInfo?: object;
 };
 export function DownloadFile({ body, mimeType, url, info, encInfo }: DownloadFileProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
 
@@ -265,8 +277,14 @@ export function DownloadFile({ body, mimeType, url, info, encInfo }: DownloadFil
     }, [ct, url, useAuthentication, mimeType, encInfo, body])
   );
 
+  const fileSize = bytesToSize(info.size ?? 0);
+
   return downloadState.status === AsyncStatus.Error ? (
-    renderErrorButton(download, `Retry Download (${bytesToSize(info.size ?? 0)})`)
+    renderErrorButton(
+      download,
+      t('Message.FileContent.retry_download', { size: fileSize }),
+      t('Message.FileContent.failed_to_load_file')
+    )
   ) : (
     <Button
       variant="Secondary"
@@ -287,7 +305,9 @@ export function DownloadFile({ body, mimeType, url, info, encInfo }: DownloadFil
         )
       }
     >
-      <Text size="B400" truncate>{`Download (${bytesToSize(info.size ?? 0)})`}</Text>
+      <Text size="B400" truncate>
+        {t('Message.FileContent.download_file', { size: fileSize })}
+      </Text>
     </Button>
   );
 }

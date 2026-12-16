@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { RefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ReactEditor } from 'slate-react';
 import { Editor } from 'slate';
 import { Box, Scroll, Text, config } from 'folds';
@@ -90,6 +91,7 @@ import { useWindowFocus } from '../../../hooks/useWindowFocus';
 import { useMarkAsRead } from '../../../hooks/useMarkAsRead';
 
 function ThreadBegins({ ts }: { ts: number }) {
+  const { t } = useTranslation();
   return (
     <Box
       grow="Yes"
@@ -109,7 +111,7 @@ function ThreadBegins({ ts }: { ts: number }) {
         gap="300"
       >
         <Text size="H1">✦</Text>
-        <Text size="L400">A Thread Begins</Text>
+        <Text size="L400">{t('Room.ThreadTimelineView.thread_begins')}</Text>
       </Box>
       <Text size="T200" align="Center">
         <DividerTime ts={ts} />

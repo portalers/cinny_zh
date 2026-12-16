@@ -19,8 +19,10 @@ import {
   toRem,
 } from 'folds';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 export function FileDropDialog({ visible }: { visible: boolean }) {
+  const { t } = useTranslation();
   return (
     <Overlay open={visible} backdrop={<OverlayBackdrop />} style={{ pointerEvents: 'none' }}>
       <OverlayCenter>
@@ -34,9 +36,9 @@ export function FileDropDialog({ visible }: { visible: boolean }) {
           >
             <Icon size="600" src={Icons.File} />
             <Text size="H4" align="Center">
-              {`Drop Files"`}
+              {t('Room.FileDropDialog.drop_files')}
             </Text>
-            <Text align="Center">Drag and drop files here or click for selection dialog</Text>
+            <Text align="Center">{t('Room.FileDropDialog.description')}</Text>
           </Box>
         </Dialog>
       </OverlayCenter>

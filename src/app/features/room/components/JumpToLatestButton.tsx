@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Chip, Icon, Icons, Spinner, Text } from 'folds';
 import { AsyncStatus, useAsyncCallback } from '../../../hooks/useAsyncCallback';
 import { scrollToBottom } from '../../../utils/dom';
@@ -18,6 +19,7 @@ export function JumpToLatestButton({
 }: {
   getScrollElement: () => HTMLDivElement | null;
 }) {
+  const { t } = useTranslation();
   const timeline = useTimelineView();
 
   const [jumpState, jumpToBottom] = useAsyncCallback(
@@ -42,7 +44,7 @@ export function JumpToLatestButton({
         )
       }
     >
-      <Text size="L400">Jump to Latest</Text>
+      <Text size="L400">{t('Room.JumpToLatestButton.jump_to_latest')}</Text>
     </Chip>
   );
 }

@@ -1,4 +1,5 @@
 import React, { forwardRef, MouseEventHandler, useCallback, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Avatar,
   Box,
@@ -67,6 +68,7 @@ import { roomToNotificationsAtom } from '../../../state/room/roomToNotifications
 import { UnreadBadge } from '../../../components/unread-badge';
 
 function NoThreads() {
+  const { t } = useTranslation();
   return (
     <Box
       className={ContainerColor({ variant: 'SurfaceVariant' })}
@@ -84,10 +86,10 @@ function NoThreads() {
       <Icon src={Icons.Thread} size="600" />
       <Box style={{ maxWidth: '300px' }} direction="Column" gap="200" alignItems="Center">
         <Text size="H4" align="Center">
-          No Threads Yet
+          {t('Room.ThreadsMenu.no_threads')}
         </Text>
         <Text size="T400" align="Center">
-          Threads will appear here.
+          {t('Room.ThreadsMenu.threads_appear_here')}
         </Text>
       </Box>
     </Box>
@@ -99,6 +101,7 @@ type ThreadsMenuProps = {
 };
 
 export const ThreadsMenu = forwardRef<HTMLDivElement, ThreadsMenuProps>(({ requestClose }, ref) => {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const roomId = useRoom();
@@ -177,7 +180,7 @@ export const ThreadsMenu = forwardRef<HTMLDivElement, ThreadsMenuProps>(({ reque
       <Box grow="Yes" direction="Column">
         <Header className={css.ThreadsMenuHeader} size="500">
           <Box grow="Yes" gap="200">
-            <Text size="H5">Threads</Text>
+            <Text size="H5">{t('Room.ThreadsMenu.threads')}</Text>
           </Box>
 
           <Box shrink="No" alignItems="Center" gap="200">
@@ -189,7 +192,7 @@ export const ThreadsMenu = forwardRef<HTMLDivElement, ThreadsMenuProps>(({ reque
               onClick={() => setOnlyMy(!onlyMy)}
               before={<Icon src={Icons.Filter} size="50" />}
             >
-              <Text size="L400">Only My</Text>
+              <Text size="L400">{t('Room.ThreadsMenu.only_my')}</Text>
             </Chip>
             <IconButton size="300" onClick={requestClose} radii="300">
               <Icon src={Icons.Cross} size="400" />
@@ -260,7 +263,7 @@ export const ThreadsMenu = forwardRef<HTMLDivElement, ThreadsMenuProps>(({ reque
                           <Box shrink="No" alignItems="Center" gap="200">
                             <Box shrink="No" alignItems="Center" gap="200">
                               <Text size="L400">
-                                {meta.replyCount} {meta.replyCount === 1 ? 'Reply' : 'Replies'}
+                                {t('Room.ThreadsMenu.reply_count', { count: meta.replyCount })}
                               </Text>
                             </Box>
                             <Box grow="Yes" alignItems="Center" gap="200">
@@ -269,9 +272,9 @@ export const ThreadsMenu = forwardRef<HTMLDivElement, ThreadsMenuProps>(({ reque
                                 {/* https://forgejo.ellis.link/continuwuation/continuwuity/issues/2167 */}
                                 {latestReplyEvent && latestReplyEvent.sender ? (
                                   <>
-                                    <span>Last reply by </span>
+                                    <span>{t('Room.ThreadsMenu.last_reply_by')}</span>
                                     <b>{membersAPI.getName(latestReplyEvent.sender)}</b>
-                                    <span> at </span>
+                                    <span>{t('Room.ThreadsMenu.last_reply_at')}</span>
                                     <Time
                                       hour24Clock={hour24Clock}
                                       dateFormatString={dateFormatString}
@@ -279,7 +282,7 @@ export const ThreadsMenu = forwardRef<HTMLDivElement, ThreadsMenuProps>(({ reque
                                     />
                                   </>
                                 ) : (
-                                  <span>View Thread</span>
+                                  <span>{t('Room.ThreadsMenu.view_thread')}</span>
                                 )}
                               </Text>
                             </Box>
@@ -300,7 +303,7 @@ export const ThreadsMenu = forwardRef<HTMLDivElement, ThreadsMenuProps>(({ reque
                                 variant="Secondary"
                                 radii="Pill"
                               >
-                                <Text size="T200">Open</Text>
+                                <Text size="T200">{t('Room.ThreadsMenu.open')}</Text>
                               </Chip>
                             </Box>
                           </Box>

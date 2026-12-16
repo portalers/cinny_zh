@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { Fragment, MouseEventHandler, ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import classNames from 'classnames';
 import {
   Box,
@@ -61,21 +62,23 @@ function MessageSendingError({
   outbox: LocalEventOutbox;
   senderError: EventSenderError;
 }) {
+  const { t } = useTranslation();
   return (
     <InfoCard
       variant="Critical"
-      title="Failed to send message."
+      title={t('Room.OutboxView.failed_to_send')}
       description={
         senderError.error
           ? senderError.error.data.error ?? printMatrixError(senderError.error)
-          : (senderError.cause instanceof Error && senderError.cause.message) ?? 'Unknown Error'
+          : (senderError.cause instanceof Error && senderError.cause.message) ??
+            t('Room.OutboxView.unknown_error')
       }
       after={
         <Box gap="200">
           <TooltipProvider
             tooltip={
               <Tooltip>
-                <Text size="T300">Retry</Text>
+                <Text size="T300">{t('Common.retry')}</Text>
               </Tooltip>
             }
           >
@@ -95,7 +98,7 @@ function MessageSendingError({
           <TooltipProvider
             tooltip={
               <Tooltip>
-                <Text size="T300">Delete</Text>
+                <Text size="T300">{t('Room.OutboxView.delete')}</Text>
               </Tooltip>
             }
           >

@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { forwardRef, ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { as, Badge, Box, color, Line, Text } from 'folds';
 import classNames from 'classnames';
 import { DividerTime, MessageBase } from '../../../components/message';
@@ -44,49 +45,52 @@ type ComboDividerProps = {
   unread?: boolean;
 };
 export const ComboDivider = forwardRef<HTMLDivElement, ComboDividerProps>(
-  ({ messageSpacing, ts, replyCount, unread }, ref) => (
-    <MessageBase space={messageSpacing} ref={ref}>
-      <TimelineDivider
-        variant={unread ? 'Critical' : 'Surface'}
-        before={
-          replyCount &&
-          replyCount > 0 && (
+  ({ messageSpacing, ts, replyCount, unread }, ref) => {
+    const { t } = useTranslation();
+    return (
+      <MessageBase space={messageSpacing} ref={ref}>
+        <TimelineDivider
+          variant={unread ? 'Critical' : 'Surface'}
+          before={
+            replyCount &&
+            replyCount > 0 && (
+              <Badge
+                style={{ paddingLeft: 0 }}
+                as="span"
+                size="500"
+                variant="Secondary"
+                fill="None"
+                radii="0"
+              >
+                <Text size="L400">
+                  {t('Room.TimelineDivider.reply_count', { count: replyCount })}
+                </Text>
+              </Badge>
+            )
+          }
+          after={
+            unread && (
+              <Badge as="span" size="500" variant="Critical" fill="Solid" radii="Pill">
+                <Text size="L400">{t('Room.TimelineDivider.new')}</Text>
+              </Badge>
+            )
+          }
+        >
+          {typeof ts === 'number' && (
             <Badge
-              style={{ paddingLeft: 0 }}
               as="span"
               size="500"
-              variant="Secondary"
+              variant={unread ? 'Critical' : 'Secondary'}
               fill="None"
-              radii="0"
+              radii="300"
             >
               <Text size="L400">
-                {replyCount === 1 ? `${replyCount} Reply` : `${replyCount} Replies`}
+                <DividerTime ts={ts} />
               </Text>
             </Badge>
-          )
-        }
-        after={
-          unread && (
-            <Badge as="span" size="500" variant="Critical" fill="Solid" radii="Pill">
-              <Text size="L400">New</Text>
-            </Badge>
-          )
-        }
-      >
-        {typeof ts === 'number' && (
-          <Badge
-            as="span"
-            size="500"
-            variant={unread ? 'Critical' : 'Secondary'}
-            fill="None"
-            radii="300"
-          >
-            <Text size="L400">
-              <DividerTime ts={ts} />
-            </Text>
-          </Badge>
-        )}
-      </TimelineDivider>
-    </MessageBase>
-  )
+          )}
+        </TimelineDivider>
+      </MessageBase>
+    );
+  }
 );

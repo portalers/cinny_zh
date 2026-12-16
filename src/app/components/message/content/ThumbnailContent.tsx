@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useCallback, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { EncryptedAttachmentInfo } from 'browser-encrypt-attachment';
 import { AsyncStatus, useAsyncCallback } from '../../../hooks/useAsyncCallback';
 import { decryptFile, downloadEncryptedMedia } from '../../../utils/matrix';
@@ -22,6 +23,7 @@ export type ThumbnailContentProps = {
   info: object;
 };
 export function ThumbnailContent({ info }: ThumbnailContentProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
 
@@ -53,6 +55,11 @@ export function ThumbnailContent({ info }: ThumbnailContentProps) {
   }, [loadThumbSrc]);
 
   return thumbSrcState.status === AsyncStatus.Success ? (
-    <Image alt="Thumbnail" title="Thumbnail" src={thumbSrcState.data} loading="lazy" />
+    <Image
+      alt={t('Message.ThumbnailContent.thumbnail')}
+      title={t('Message.ThumbnailContent.thumbnail')}
+      src={thumbSrcState.data}
+      loading="lazy"
+    />
   ) : null;
 }

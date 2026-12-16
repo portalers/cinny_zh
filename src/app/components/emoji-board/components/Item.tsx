@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box } from 'folds';
 import { EmojiItemInfo, EmojiType } from '../types';
 import * as css from './styles.css';
@@ -34,6 +35,7 @@ type EmojiItemProps = {
   emoji: IEmoji;
 };
 export function EmojiItem({ emoji }: EmojiItemProps) {
+  const { t } = useTranslation();
   return (
     <Box
       as="button"
@@ -42,7 +44,7 @@ export function EmojiItem({ emoji }: EmojiItemProps) {
       justifyContent="Center"
       className={css.EmojiItem}
       title={emoji.label}
-      aria-label={`${emoji.label} emoji`}
+      aria-label={t('EmojiBoard.Item.emoji_aria', { label: emoji.label })}
       data-emoji-type={EmojiType.Emoji}
       data-emoji-data={emoji.unicode}
       data-emoji-shortcode={emoji.shortcode}
@@ -57,6 +59,7 @@ type CustomEmojiItemProps = {
   image: PackImageReader;
 };
 export function CustomEmojiItem({ url, image }: CustomEmojiItemProps) {
+  const { t } = useTranslation();
   return (
     <Box
       as="button"
@@ -65,7 +68,7 @@ export function CustomEmojiItem({ url, image }: CustomEmojiItemProps) {
       justifyContent="Center"
       className={css.EmojiItem}
       title={image.body || image.shortcode}
-      aria-label={`${image.body || image.shortcode} emoji`}
+      aria-label={t('EmojiBoard.Item.emoji_aria', { label: image.body || image.shortcode })}
       data-emoji-type={EmojiType.CustomEmoji}
       data-emoji-data={image.url}
       data-emoji-shortcode={image.shortcode}
@@ -86,6 +89,7 @@ type StickerItemProps = {
 };
 
 export function StickerItem({ url, image }: StickerItemProps) {
+  const { t } = useTranslation();
   return (
     <Box
       as="button"
@@ -94,7 +98,7 @@ export function StickerItem({ url, image }: StickerItemProps) {
       justifyContent="Center"
       className={css.StickerItem}
       title={image.body || image.shortcode}
-      aria-label={`${image.body || image.shortcode} emoji`}
+      aria-label={t('EmojiBoard.Item.emoji_aria', { label: image.body || image.shortcode })}
       data-emoji-type={EmojiType.Sticker}
       data-emoji-data={image.url}
       data-emoji-shortcode={image.shortcode}

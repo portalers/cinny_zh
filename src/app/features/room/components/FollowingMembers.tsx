@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Icon,
@@ -40,6 +41,7 @@ export function FollowingMembers({
   ts: number;
   threadId?: string;
 }) {
+  const { t } = useTranslation();
   const ct = useClient();
   const [open, setOpen] = useState(false);
   const membersAPI = useRoomMembersAPI();
@@ -91,7 +93,7 @@ export function FollowingMembers({
                 <>
                   <b>{names[0]}</b>
                   <Text as="span" size="Inherit" priority="300">
-                    {' is following the conversation.'}
+                    {t('Room.FollowingMembers.is_following')}
                   </Text>
                 </>
               )}
@@ -99,11 +101,11 @@ export function FollowingMembers({
                 <>
                   <b>{names[0]}</b>
                   <Text as="span" size="Inherit" priority="300">
-                    {' and '}
+                    {t('Room.FollowingMembers.and')}
                   </Text>
                   <b>{names[1]}</b>
                   <Text as="span" size="Inherit" priority="300">
-                    {' are following the conversation.'}
+                    {t('Room.FollowingMembers.are_following')}
                   </Text>
                 </>
               )}
@@ -111,15 +113,15 @@ export function FollowingMembers({
                 <>
                   <b>{names[0]}</b>
                   <Text as="span" size="Inherit" priority="300">
-                    {', '}
+                    {t('Room.FollowingMembers.comma')}
                   </Text>
                   <b>{names[1]}</b>
                   <Text as="span" size="Inherit" priority="300">
-                    {' and '}
+                    {t('Room.FollowingMembers.and')}
                   </Text>
                   <b>{names[2]}</b>
                   <Text as="span" size="Inherit" priority="300">
-                    {' are following the conversation.'}
+                    {t('Room.FollowingMembers.are_following')}
                   </Text>
                 </>
               )}
@@ -127,19 +129,19 @@ export function FollowingMembers({
                 <>
                   <b>{names[0]}</b>
                   <Text as="span" size="Inherit" priority="300">
-                    {', '}
+                    {t('Room.FollowingMembers.comma')}
                   </Text>
                   <b>{names[1]}</b>
                   <Text as="span" size="Inherit" priority="300">
-                    {', '}
+                    {t('Room.FollowingMembers.comma')}
                   </Text>
                   <b>{names[2]}</b>
                   <Text as="span" size="Inherit" priority="300">
-                    {' and '}
+                    {t('Room.FollowingMembers.and')}
                   </Text>
-                  <b>{names.length - 3} others</b>
+                  <b>{t('Room.FollowingMembers.others', { count: names.length - 3 })}</b>
                   <Text as="span" size="Inherit" priority="300">
-                    {' are following the conversation.'}
+                    {t('Room.FollowingMembers.are_following')}
                   </Text>
                 </>
               )}

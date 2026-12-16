@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, color, config, Icon, Icons, Line, Text } from 'folds';
 import classNames from 'classnames';
 import { useAtomValue } from 'jotai';
@@ -49,6 +50,7 @@ export function ThreadSelector({
   getMemberAvatar,
   onClick,
 }: ThreadSelectorProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
 
@@ -115,15 +117,13 @@ export function ThreadSelector({
         </Box>
       )}
       <Box shrink="No" alignItems="Center" gap="200">
-        <Text size="L400">
-          {meta.replyCount} {meta.replyCount === 1 ? 'Reply' : 'Replies'}
-        </Text>
+        <Text size="L400">{t('Room.ThreadSelector.reply_count', { count: meta.replyCount })}</Text>
       </Box>
       <Line className={css.ThreadSelectorDivider} direction="Vertical" variant="SurfaceVariant" />
       <Box gap="200" alignItems="Inherit">
         {draft && !active ? (
           <Text size="T200" truncate>
-            <strong style={{ color: color.Success.Main }}>Draft: </strong>
+            <strong style={{ color: color.Success.Main }}>{t('Room.ThreadSelector.draft')}</strong>
             <span>{toPlainText(draft, false).trim()}</span>
           </Text>
         ) : (
@@ -131,10 +131,10 @@ export function ThreadSelector({
             {/* https://forgejo.ellis.link/continuwuation/continuwuity/issues/2167 */}
             {latestReplyEvent.sender ? (
               <>
-                <span>Last reply by </span>
+                <span>{t('Room.ThreadSelector.last_reply_by')}</span>
 
                 <b>{getMemberName(latestReplyEvent.sender)}</b>
-                <span> at </span>
+                <span>{t('Room.ThreadSelector.at')}</span>
                 <Time
                   hour24Clock={hour24Clock}
                   dateFormatString={dateFormatString}
@@ -142,7 +142,7 @@ export function ThreadSelector({
                 />
               </>
             ) : (
-              <span>View Thread</span>
+              <span>{t('Room.ThreadSelector.view_thread')}</span>
             )}
           </Text>
         )}
