@@ -3,5 +3,36 @@
     "RoomCommon": {
       "changed_room_name": " changed room name"
     }
+  },
+  "Common": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save",
+    "confirm": "Confirm",
+    "remove": "Remove",
+    "back": "Back",
+    "next": "Next",
+    "retry": "Retry",
+    "search": "Search",
+    "add": "Add",
+    "edit": "Edit",
+    "create": "Create",
+    "done": "Done",
+    "yes": "Yes",
+    "no": "No",
+    "loading": "Loading...",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "leave": "Leave",
+    "share": "Share",
+    "download": "Download"
+  },
+  "Settings": {
+    "General": {
+      "language_section_title": "Language",
+      "language": "Language",
+      "language_description": "Display language for the interface."
+    }
   }
 }

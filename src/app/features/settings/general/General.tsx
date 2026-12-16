@@ -38,6 +38,7 @@ import {
 } from 'folds';
 import { isKeyHotkey } from 'is-hotkey';
 import FocusTrap from 'focus-trap-react';
+import { useTranslation } from 'react-i18next';
 import { Page, PageContent, PageHeader } from '../../../components/page';
 import { SequenceCard } from '../../../components/sequence-card';
 import { useSetting } from '../../../state/hooks/settings';
@@ -144,6 +145,105 @@ function SelectTheme({ disabled }: { disabled?: boolean }) {
         }
       />
     </>
+  );
+}
+
+const languageOptions = [
+  { code: 'en', name: 'English' },
+  { code: 'zh', name: '简体中文' },
+];
+
+function SelectLanguage() {
+  const { i18n } = useTranslation();
+  const [menuCords, setMenuCords] = useState<RectCords>();
+
+  const currentLanguage = i18n.resolvedLanguage ?? 'en';
+
+  const handleLanguageMenu: MouseEventHandler<HTMLButtonElement> = (evt) => {
+    setMenuCords(evt.currentTarget.getBoundingClientRect());
+  };
+
+  const handleLanguageSelect = (code: string) => {
+    i18n.changeLanguage(code);
+    setMenuCords(undefined);
+  };
+
+  return (
+    <>
+      <Button
+        size="300"
+        variant="Primary"
+        outlined
+        fill="Soft"
+        radii="300"
+        after={<Icon size="300" src={Icons.ChevronBottom} />}
+        onClick={handleLanguageMenu}
+      >
+        <Text size="T300">
+          {languageOptions.find((l) => l.code === currentLanguage)?.name ?? currentLanguage}
+        </Text>
+      </Button>
+      <PopOut
+        anchor={menuCords}
+        offset={5}
+        position="Bottom"
+        align="End"
+        content={
+          <FocusTrap
+            focusTrapOptions={{
+              initialFocus: false,
+              onDeactivate: () => setMenuCords(undefined),
+              clickOutsideDeactivates: true,
+              isKeyForward: (evt: KeyboardEvent) =>
+                evt.key === 'ArrowDown' || evt.key === 'ArrowRight',
+              isKeyBackward: (evt: KeyboardEvent) =>
+                evt.key === 'ArrowUp' || evt.key === 'ArrowLeft',
+              escapeDeactivates: stopPropagation,
+            }}
+          >
+            <Menu>
+              <Box direction="Column" gap="100" style={{ padding: config.space.S100 }}>
+                {languageOptions.map((language) => (
+                  <MenuItem
+                    key={language.code}
+                    size="300"
+                    variant={
+                      language.code === currentLanguage ? 'Primary' : 'Surface'
+                    }
+                    radii="300"
+                    onClick={() => handleLanguageSelect(language.code)}
+                  >
+                    <Text size="T300">{language.name}</Text>
+                  </MenuItem>
+                ))}
+              </Box>
+            </Menu>
+          </FocusTrap>
+        }
+      />
+    </>
+  );
+}
+
+function Language() {
+  const { t } = useTranslation();
+
+  return (
+    <Box direction="Column" gap="100">
+      <Text size="L400">{t('Settings.General.language_section_title')}</Text>
+      <SequenceCard
+        className={SequenceCardStyle}
+        variant="SurfaceVariant"
+        direction="Column"
+        gap="400"
+      >
+        <SettingTile
+          title={t('Settings.General.language')}
+          description={t('Settings.General.language_description')}
+          after={<SelectLanguage />}
+        />
+      </SequenceCard>
+    </Box>
   );
 }
 
@@ -1020,6 +1120,7 @@ export function General({ requestClose }: GeneralProps) {
         <Scroll hideTrack visibility="Hover">
           <PageContent>
             <Box direction="Column" gap="700">
+              <Language />
               <Appearance />
               <DateAndTime />
               <RoomList />
