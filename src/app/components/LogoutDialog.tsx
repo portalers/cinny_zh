@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { forwardRef, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Dialog, Header, config, Box, Text, Button, Spinner, color } from 'folds';
 import { AsyncStatus, useAsyncCallback } from '../hooks/useAsyncCallback';
 import { useClient } from '../hooks/useClient';
@@ -23,6 +24,7 @@ type LogoutDialogProps = {
 };
 export const LogoutDialog = forwardRef<HTMLDivElement, LogoutDialogProps>(
   ({ handleClose }, ref) => {
+    const { t } = useTranslation();
     const ct = useClient();
     const hasEncryptedRoom = ct.encryptedRooms.read.size > 0;
     const crossSigning = useCrossSigning();
@@ -48,7 +50,7 @@ export const LogoutDialog = forwardRef<HTMLDivElement, LogoutDialogProps>(
           size="500"
         >
           <Box grow="Yes">
-            <Text size="H4">Logout</Text>
+            <Text size="H4">{t('LogoutDialog.title')}</Text>
           </Box>
         </Header>
         <Box style={{ padding: config.space.S400 }} direction="Column" gap="400">
@@ -57,21 +59,21 @@ export const LogoutDialog = forwardRef<HTMLDivElement, LogoutDialogProps>(
               verificationStatus === VerificationStatus.Unverified && (
                 <InfoCard
                   variant="Critical"
-                  title="Unverified Device"
-                  description="Verify your device before logging out to save your encrypted messages."
+                  title={t('LogoutDialog.unverifiedDevice')}
+                  description={t('LogoutDialog.unverifiedDeviceDescription')}
                 />
               )
             ) : (
               <InfoCard
                 variant="Critical"
-                title="Alert"
-                description="Enable device verification or export your encrypted data from settings to avoid losing access to your messages."
+                title={t('LogoutDialog.alert')}
+                description={t('LogoutDialog.alertDescription')}
               />
             ))}
-          <Text priority="400">You’re about to log out. Are you sure?</Text>
+          <Text priority="400">{t('LogoutDialog.confirmMessage')}</Text>
           {logoutState.status === AsyncStatus.Error && (
             <Text style={{ color: color.Critical.Main }} size="T300">
-              Failed to logout! {logoutState.error.message}
+              {t('LogoutDialog.logoutFailed', { message: logoutState.error.message })}
             </Text>
           )}
           <Box direction="Column" gap="200">
@@ -81,10 +83,10 @@ export const LogoutDialog = forwardRef<HTMLDivElement, LogoutDialogProps>(
               disabled={ongoingLogout}
               before={ongoingLogout && <Spinner variant="Critical" fill="Solid" size="200" />}
             >
-              <Text size="B400">Logout</Text>
+              <Text size="B400">{t('LogoutDialog.logout')}</Text>
             </Button>
             <Button variant="Secondary" fill="Soft" onClick={handleClose} disabled={ongoingLogout}>
-              <Text size="B400">Cancel</Text>
+              <Text size="B400">{t('Common.cancel')}</Text>
             </Button>
           </Box>
         </Box>

@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useEffect, useCallback, FormEventHandler } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Dialog, Text, Box, Button, config, Input } from 'folds';
 import { StageComponentProps } from './types';
 import { AuthType } from '../../utils/matrix-uia';
@@ -25,13 +26,15 @@ function RegistrationTokenErrorDialog({
   onRetry: (token: string) => void;
   onCancel: () => void;
 }) {
+  const { t } = useTranslation();
+
   const handleFormSubmit: FormEventHandler<HTMLFormElement> = (evt) => {
     evt.preventDefault();
     const { retryTokenInput } = evt.target as HTMLFormElement & {
       retryTokenInput: HTMLInputElement;
     };
-    const t = retryTokenInput.value;
-    onRetry(t);
+    const inputValue = retryTokenInput.value;
+    onRetry(inputValue);
   };
 
   return (
@@ -47,7 +50,7 @@ function RegistrationTokenErrorDialog({
           <Text size="H4">{title}</Text>
           <Text>{message}</Text>
           <Text as="label" size="L400" style={{ paddingTop: config.space.S400 }}>
-            Registration Token
+            {t('UiaStages.RegistrationTokenStage.tokenLabel')}
           </Text>
           <Input
             name="retryTokenInput"
@@ -60,12 +63,12 @@ function RegistrationTokenErrorDialog({
         </Box>
         <Button variant="Critical" type="submit">
           <Text as="span" size="B400">
-            Retry
+            {t('Common.retry')}
           </Text>
         </Button>
         <Button variant="Critical" fill="None" outlined type="button" onClick={onCancel}>
           <Text as="span" size="B400">
-            Cancel
+            {t('Common.cancel')}
           </Text>
         </Button>
       </Box>
@@ -81,13 +84,14 @@ export function RegistrationTokenStageDialog({
 }: StageComponentProps & {
   token?: string;
 }) {
+  const { t } = useTranslation();
   const { errorCode, error, session } = stageData;
 
   const handleSubmit = useCallback(
-    (t: string) => {
+    (tokenValue: string) => {
       submitAuthDict({
         type: AuthType.RegistrationToken,
-        token: t,
+        token: tokenValue,
         session,
       });
     },
@@ -103,7 +107,7 @@ export function RegistrationTokenStageDialog({
       <RegistrationTokenErrorDialog
         defaultToken={token}
         title={errorCode}
-        message={error ?? 'Invalid registration token provided.'}
+        message={error ?? t('UiaStages.RegistrationTokenStage.invalidToken')}
         onRetry={handleSubmit}
         onCancel={onCancel}
       />
@@ -114,8 +118,8 @@ export function RegistrationTokenStageDialog({
     return (
       <RegistrationTokenErrorDialog
         defaultToken={token}
-        title="Registration Token"
-        message="Please submit registration token provided by you homeserver admin."
+        title={t('UiaStages.RegistrationTokenStage.title')}
+        message={t('UiaStages.RegistrationTokenStage.submitMessage')}
         onRetry={handleSubmit}
         onCancel={onCancel}
       />

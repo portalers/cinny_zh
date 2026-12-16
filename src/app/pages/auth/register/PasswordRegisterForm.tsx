@@ -20,6 +20,7 @@ import {
   color,
 } from 'folds';
 import React, { ChangeEventHandler, useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { PostRegisterBody } from 'neurone/lib/api/matrix/client/v3/register';
 import { PasswordInput } from '../../../components/password-input';
 import {
@@ -190,6 +191,7 @@ export function PasswordRegisterForm({
   defaultEmail,
   defaultRegisterToken,
 }: PasswordRegisterFormProps) {
+  const { t } = useTranslation();
   const serverDiscovery = useAutoDiscoveryInfo();
   const baseUrl = serverDiscovery['m.homeserver'].base_url;
 
@@ -270,7 +272,7 @@ export function PasswordRegisterForm({
       <Box as="form" onSubmit={handleSubmit} direction="Inherit" gap="400">
         <Box direction="Column" gap="100">
           <Text as="label" size="L400" priority="300">
-            Username
+            {t('Auth.PasswordRegisterForm.username_label')}
           </Text>
           <Input
             variant="Background"
@@ -281,13 +283,13 @@ export function PasswordRegisterForm({
             required
           />
           {registerError?.error === RegisterError.UserTaken && (
-            <FieldError message="This username is already taken." />
+            <FieldError message={t('Auth.PasswordRegisterForm.username_taken')} />
           )}
           {registerError?.error === RegisterError.UserInvalid && (
-            <FieldError message="This username contains invalid characters." />
+            <FieldError message={t('Auth.PasswordRegisterForm.username_invalid')} />
           )}
           {registerError?.error === RegisterError.UserExclusive && (
-            <FieldError message="This username is reserved." />
+            <FieldError message={t('Auth.PasswordRegisterForm.username_reserved')} />
           )}
         </Box>
         <ConfirmPasswordMatch initialValue>
@@ -295,7 +297,7 @@ export function PasswordRegisterForm({
             <>
               <Box direction="Column" gap="100">
                 <Text as="label" size="L400" priority="300">
-                  Password
+                  {t('Auth.PasswordRegisterForm.password_label')}
                 </Text>
                 <PasswordInput
                   ref={passRef}
@@ -309,23 +311,21 @@ export function PasswordRegisterForm({
                 {registerError?.error === RegisterError.PasswordWeak && (
                   <FieldError
                     message={
-                      registerError.message ??
-                      'Weak Password. Password rejected by server please choosing more strong Password.'
+                      registerError.message ?? t('Auth.PasswordRegisterForm.password_weak')
                     }
                   />
                 )}
                 {registerError?.error === RegisterError.PasswordShort && (
                   <FieldError
                     message={
-                      registerError.message ??
-                      'Short Password. Password rejected by server please choosing more long Password.'
+                      registerError.message ?? t('Auth.PasswordRegisterForm.password_short')
                     }
                   />
                 )}
               </Box>
               <Box direction="Column" gap="100">
                 <Text as="label" size="L400" priority="300">
-                  Confirm Password
+                  {t('Auth.PasswordRegisterForm.confirm_password_label')}
                 </Text>
                 <PasswordInput
                   ref={confPassRef}
@@ -345,8 +345,8 @@ export function PasswordRegisterForm({
           <Box direction="Column" gap="100">
             <Text as="label" size="L400" priority="300">
               {requiredStageInFlows(uiaFlows, AuthType.RegistrationToken)
-                ? 'Registration Token'
-                : 'Registration Token (Optional)'}
+                ? t('Auth.PasswordRegisterForm.registration_token_label')
+                : t('Auth.PasswordRegisterForm.registration_token_optional_label')}
             </Text>
             <Input
               variant="Background"
@@ -361,7 +361,9 @@ export function PasswordRegisterForm({
         {hasStageInFlows(uiaFlows, AuthType.Email) && (
           <Box direction="Column" gap="100">
             <Text as="label" size="L400" priority="300">
-              {requiredStageInFlows(uiaFlows, AuthType.Email) ? 'Email' : 'Email (Optional)'}
+              {requiredStageInFlows(uiaFlows, AuthType.Email)
+                ? t('Auth.PasswordRegisterForm.email_label')
+                : t('Auth.PasswordRegisterForm.email_optional_label')}
             </Text>
             <Input
               variant="Background"
@@ -379,35 +381,37 @@ export function PasswordRegisterForm({
           <Box alignItems="Center" gap="200">
             <Checkbox name="termsInput" size="300" variant="Primary" required />
             <Text size="T300">
-              I accept server{' '}
+              {t('Auth.PasswordRegisterForm.accept_terms')}{' '}
               <a href={termUrl} target="_blank" rel="noreferrer">
-                Terms and Conditions
+                {t('Auth.PasswordRegisterForm.terms_and_conditions')}
               </a>
               .
             </Text>
           </Box>
         )}
         {registerError?.error === RegisterError.RateLimited && (
-          <FieldError message="Failed to register. Your register request has been rate-limited by server, Please try after some time." />
+          <FieldError message={t('Auth.PasswordRegisterForm.rate_limited_error')} />
         )}
         {registerError?.error === RegisterError.Forbidden && (
-          <FieldError message="Failed to register. The homeserver does not permit registration." />
+          <FieldError message={t('Auth.PasswordRegisterForm.forbidden_error')} />
         )}
         {registerError?.error === RegisterError.InvalidRequest && (
-          <FieldError message="Failed to register. Invalid request." />
+          <FieldError message={t('Auth.PasswordRegisterForm.invalid_request_error')} />
         )}
         {registerError?.error === RegisterError.Unknown && (
-          <FieldError message={registerError.message ?? 'Failed to register. Unknown Reason.'} />
+          <FieldError
+            message={registerError.message ?? t('Auth.PasswordRegisterForm.unknown_error')}
+          />
         )}
         {registerRequestError && (
           <FieldError
-            message={registerRequestError.message ?? 'Failed to register. Unknown Reason.'}
+            message={registerRequestError.message ?? t('Auth.PasswordRegisterForm.unknown_error')}
           />
         )}
         <span data-spacing-node />
         <Button variant="Primary" size="500" type="submit">
           <Text as="span" size="B500">
-            Register
+            {t('Auth.PasswordRegisterForm.register')}
           </Text>
         </Button>
       </Box>

@@ -9,10 +9,12 @@ Please see LICENSE file in root of repository for full details.
 
 import { Box, Button, color, config, Dialog, Header, Icon, IconButton, Icons, Text } from 'folds';
 import React, { useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ObjectReader } from 'neurone/lib/utils';
 import { StageComponentProps } from './types';
 
 export function OAuthStage({ stageData, submitAuthDict, onCancel }: StageComponentProps) {
+  const { t } = useTranslation();
   const { errorCode, error, session, info } = stageData;
   const url = ObjectReader.string(info, 'url');
 
@@ -32,7 +34,7 @@ export function OAuthStage({ stageData, submitAuthDict, onCancel }: StageCompone
         size="500"
       >
         <Box grow="Yes">
-          <Text size="H4">Reset encryption identity</Text>
+          <Text size="H4">{t('UiaStages.OAuthStage.title')}</Text>
         </Box>
         <IconButton size="300" onClick={onCancel} radii="300">
           <Icon src={Icons.Cross} />
@@ -44,17 +46,14 @@ export function OAuthStage({ stageData, submitAuthDict, onCancel }: StageCompone
         direction="Column"
         gap="400"
       >
-        <Text size="T200">
-          To reset your end-to-end encryption cross-signing identity, you need to approve this
-          request from your account dashboard.
-        </Text>
+        <Text size="T200">{t('UiaStages.OAuthStage.description')}</Text>
 
         <Box direction="Column" gap="100">
           <Text size="T200">
-            <b>1.</b> Open your account dashboard and approve the request.
+            <b>1.</b> {t('UiaStages.OAuthStage.step1')}
           </Text>
           <Text size="T200">
-            <b>2.</b> Return here after approving and Continue.
+            <b>2.</b> {t('UiaStages.OAuthStage.step2')}
           </Text>
         </Box>
 
@@ -72,12 +71,12 @@ export function OAuthStage({ stageData, submitAuthDict, onCancel }: StageCompone
             onClick={() => window.open(url, '_blank', 'noopener,noreferrer')}
           >
             <Text as="span" size="B400">
-              Open account dashboard
+              {t('UiaStages.OAuthStage.openDashboard')}
             </Text>
           </Button>
           <Button variant="Primary" onClick={handleSubmit}>
             <Text as="span" size="B400">
-              Continue
+              {t('UiaStages.OAuthStage.continue')}
             </Text>
           </Button>
         </Box>

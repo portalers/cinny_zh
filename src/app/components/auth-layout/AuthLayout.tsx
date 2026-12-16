@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Header, Scroll } from 'folds';
 import classNames from 'classnames';
 
@@ -17,7 +18,8 @@ import CinnySVG from '../../../../public/res/svg/cinny.svg';
 import { AuthFooter } from './AuthFooter';
 
 export function AuthLogo({ large }: { large?: boolean }) {
-  return <img className={css.AuthLogo({ large })} src={CinnySVG} alt="Cinny Logo" />;
+  const { t } = useTranslation();
+  return <img className={css.AuthLogo({ large })} src={CinnySVG} alt={t('AuthLayout.logoAlt')} />;
 }
 
 type AuthLayoutProps = {

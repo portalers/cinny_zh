@@ -10,6 +10,7 @@ Please see LICENSE file in root of repository for full details.
 import { Avatar, AvatarImage, Box, Button, Text } from 'folds';
 import { IdentityProvider } from 'neurone/lib/api/types';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAutoDiscoveryInfo } from '../../hooks/useAutoDiscoveryInfo';
 import { mxcToHttp } from '../../../client/mxcToHttp';
 
@@ -43,6 +44,7 @@ type SSOLoginProps = {
   saveScreenSpace?: boolean;
 };
 export function SSOLogin({ providers, redirectUrl, action, saveScreenSpace }: SSOLoginProps) {
+  const { t } = useTranslation();
   const discovery = useAutoDiscoveryInfo();
   const baseUrl = discovery['m.homeserver'].base_url;
 
@@ -72,7 +74,7 @@ export function SSOLogin({ providers, redirectUrl, action, saveScreenSpace }: SS
               method: 'crop',
             });
 
-          const buttonTitle = `Continue with ${name}`;
+          const buttonTitle = t('Auth.SSOLogin.continue_with', { name });
 
           if (renderAsIcons) {
             return (
@@ -125,7 +127,7 @@ export function SSOLogin({ providers, redirectUrl, action, saveScreenSpace }: SS
           outlined
         >
           <Text align="Center" size="B500" truncate>
-            Continue with SSO
+            {t('Auth.SSOLogin.continue_with_sso')}
           </Text>
         </Button>
       )}

@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Dialog, Text, Box, Button, config } from 'folds';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { StageComponentProps } from './types';
@@ -22,6 +23,7 @@ function ReCaptchaErrorDialog({
   message: string;
   onCancel: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <Dialog>
       <Box style={{ padding: config.space.S400 }} direction="Column" gap="400">
@@ -31,7 +33,7 @@ function ReCaptchaErrorDialog({
         </Box>
         <Button variant="Critical" fill="None" outlined onClick={onCancel}>
           <Text as="span" size="B400">
-            Cancel
+            {t('Common.cancel')}
           </Text>
         </Button>
       </Box>
@@ -40,6 +42,7 @@ function ReCaptchaErrorDialog({
 }
 
 export function ReCaptchaStageDialog({ stageData, submitAuthDict, onCancel }: StageComponentProps) {
+  const { t } = useTranslation();
   const { info, session } = stageData;
 
   const publicKey = info?.public_key;
@@ -55,8 +58,8 @@ export function ReCaptchaStageDialog({ stageData, submitAuthDict, onCancel }: St
   if (typeof publicKey !== 'string' || !session) {
     return (
       <ReCaptchaErrorDialog
-        title="Invalid Data"
-        message="No valid data found to proceed with ReCAPTCHA."
+        title={t('UiaStages.ReCaptchaStage.invalidDataTitle')}
+        message={t('UiaStages.ReCaptchaStage.invalidDataMessage')}
         onCancel={onCancel}
       />
     );
@@ -65,7 +68,7 @@ export function ReCaptchaStageDialog({ stageData, submitAuthDict, onCancel }: St
   return (
     <Dialog>
       <Box style={{ padding: config.space.S400 }} direction="Column" gap="400">
-        <Text>Please check the box below to proceed.</Text>
+        <Text>{t('UiaStages.ReCaptchaStage.checkBox')}</Text>
         <ReCAPTCHA sitekey={publicKey} onChange={handleChange} />
       </Box>
     </Dialog>

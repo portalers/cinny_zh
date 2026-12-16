@@ -20,12 +20,14 @@ import {
   config,
 } from 'folds';
 import React, { useCallback, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAutoDiscoveryInfo } from '../../../hooks/useAutoDiscoveryInfo';
 import { AsyncStatus, useAsyncCallback } from '../../../hooks/useAsyncCallback';
 import { LoginError, login, useLoginComplete } from './loginUtil';
 import { getInitialDeviceDisplayName } from '../../../utils/user-agent';
 
 function LoginTokenError({ message }: { message: string }) {
+  const { t } = useTranslation();
   return (
     <Box
       style={{
@@ -40,7 +42,7 @@ function LoginTokenError({ message }: { message: string }) {
     >
       <Icon size="300" filled src={Icons.Warning} />
       <Box direction="Column" gap="100">
-        <Text size="L400">Token Login</Text>
+        <Text size="L400">{t('Auth.TokenLogin.title')}</Text>
         <Text size="T300">
           <b>{message}</b>
         </Text>
@@ -53,6 +55,7 @@ type TokenLoginProps = {
   token: string;
 };
 export function TokenLogin({ token }: TokenLoginProps) {
+  const { t } = useTranslation();
   const discovery = useAutoDiscoveryInfo();
   const baseUrl = discovery['m.homeserver'].base_url;
 
@@ -77,19 +80,19 @@ export function TokenLogin({ token }: TokenLoginProps) {
       {loginError && (
         <>
           {loginError === LoginError.Forbidden && (
-            <LoginTokenError message="Invalid login token." />
+            <LoginTokenError message={t('Auth.TokenLogin.forbidden')} />
           )}
           {loginError === LoginError.UserDeactivated && (
-            <LoginTokenError message="This account has been deactivated." />
+            <LoginTokenError message={t('Auth.TokenLogin.user_deactivated')} />
           )}
           {loginError === LoginError.InvalidRequest && (
-            <LoginTokenError message="Failed to login. Part of your request data is invalid." />
+            <LoginTokenError message={t('Auth.TokenLogin.invalid_request')} />
           )}
           {loginError === LoginError.RateLimited && (
-            <LoginTokenError message="Failed to login. Your login request has been rate-limited by server, Please try after some time." />
+            <LoginTokenError message={t('Auth.TokenLogin.rate_limited')} />
           )}
           {loginError === LoginError.Unknown && (
-            <LoginTokenError message="Failed to login. Unknown reason." />
+            <LoginTokenError message={t('Auth.TokenLogin.unknown')} />
           )}
         </>
       )}
@@ -98,7 +101,7 @@ export function TokenLogin({ token }: TokenLoginProps) {
           message={
             loginState.error instanceof Error
               ? loginState.error.message
-              : 'Your request to login has been failed for unknown reasons.'
+              : t('Auth.TokenLogin.login_failed')
           }
         />
       )}

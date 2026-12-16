@@ -1,38 +1,538 @@
 {
+  "AccountSelector": {
+    "accounts": "账户",
+    "add_account": "添加账户",
+    "choose_account": "选择一个账户以继续。",
+    "last_used": "最近使用",
+    "no_account": "还没有账户?",
+    "register": "注册",
+    "welcome": "欢迎使用 Cinny"
+  },
+  "Auth": {
+    "Login": {
+      "no_account": "还没有账号?",
+      "not_supported": "此客户端不支持在“{{server}}”Homeserver 上登录,未找到基于密码或 SSO 的登录方式。",
+      "register": "注册",
+      "title": "登录"
+    },
+    "PasswordLoginForm": {
+      "email_label": "邮箱:",
+      "forbidden": "用户名或密码无效。",
+      "forgot_password": "忘记密码?",
+      "hint": "提示",
+      "invalid_request": "登录失败。请求数据部分无效。",
+      "invalid_server": "无法找到你的 Matrix ID 服务器。",
+      "login": "登录",
+      "login_failed": "你的登录请求因未知原因失败。",
+      "matrix_id_label": "Matrix ID:",
+      "password": "密码",
+      "rate_limited": "登录失败。你的登录请求已被服务器限流,请稍后再试。",
+      "server_not_allowed": "你的客户端实例不允许使用自定义服务器登录。",
+      "unknown": "登录失败,原因未知。",
+      "user_deactivated": "该账号已被停用。",
+      "username": "用户名",
+      "username_label": "用户名:"
+    },
+    "PasswordRegisterForm": {
+      "accept_terms": "我接受该服务器的",
+      "confirm_password_label": "确认密码",
+      "email_label": "邮箱",
+      "email_optional_label": "邮箱(可选)",
+      "forbidden_error": "注册失败。此 Homeserver 不允许注册。",
+      "invalid_request_error": "注册失败。无效请求。",
+      "password_label": "密码",
+      "password_short": "密码太短。服务器拒绝了该密码,请选择更长的密码。",
+      "password_weak": "密码太弱。服务器拒绝了该密码,请选择更复杂的密码。",
+      "rate_limited_error": "注册失败。你的注册请求已被服务器限流,请稍后再试。",
+      "register": "注册",
+      "registration_token_label": "注册令牌",
+      "registration_token_optional_label": "注册令牌(可选)",
+      "terms_and_conditions": "服务条款",
+      "unknown_error": "注册失败。未知原因。",
+      "username_invalid": "该用户名包含无效字符。",
+      "username_label": "用户名",
+      "username_reserved": "该用户名已被保留。",
+      "username_taken": "该用户名已被占用。"
+    },
+    "PasswordResetForm": {
+      "confirm_password_label": "确认密码",
+      "email_label": "邮箱",
+      "email_sent_hint": "将向你发送一封邮件以重置你的密码。",
+      "login": "登录",
+      "new_password_label": "新密码",
+      "reset_failed": "重置密码失败。",
+      "reset_password": "重置密码",
+      "reset_success": "密码已重置成功。请使用新密码登录。"
+    },
+    "Register": {
+      "have_account": "已有账号?",
+      "invalid_request": "无效请求!未能获取到任何注册选项。",
+      "login": "登录",
+      "not_supported": "此应用不支持在此 Homeserver 上注册。",
+      "rate_limited": "你已被限流!请稍后再试。",
+      "registration_disabled": "此 Homeserver 已禁用注册。",
+      "title": "注册"
+    },
+    "ResetPassword": {
+      "login": "登录",
+      "remember_password": "想起密码了?",
+      "title": "重置密码"
+    },
+    "Root": {
+      "accounts": "账户",
+      "connecting_to": "正在连接 {{baseUrl}}",
+      "failed_to_connect_invalid_base_url": "连接失败。Homeserver 配置中的 base_url 似乎无效。",
+      "failed_to_connect_unavailable": "连接失败。Homeserver 当前不可用或不存在。",
+      "failed_to_connect_unusable": "连接失败。在 {{host}} 找到的 Homeserver 配置似乎不可用。",
+      "failed_to_find_homeserver": "无法找到 Homeserver。",
+      "failed_to_get_auth_flow": "无法获取认证流程信息。",
+      "loading_auth_flow": "正在加载认证流程...",
+      "looking_for_homeserver": "正在查找 Homeserver..."
+    },
+    "SSOLogin": {
+      "continue_with": "使用 {{name}} 继续",
+      "continue_with_sso": "使用 SSO 继续"
+    },
+    "ServerPicker": {
+      "homeserver_list": "Homeserver 列表"
+    },
+    "TokenLogin": {
+      "forbidden": "登录 Token 无效。",
+      "invalid_request": "登录失败。请求数据部分无效。",
+      "login_failed": "你的登录请求因未知原因失败。",
+      "rate_limited": "登录失败。你的登录请求已被服务器限流,请稍后再试。",
+      "title": "Token 登录",
+      "unknown": "登录失败,原因未知。",
+      "user_deactivated": "该账号已被停用。"
+    }
+  },
+  "AuthFooter": {
+    "about": "关于",
+    "poweredByMatrix": "由 Matrix 驱动"
+  },
+  "AuthLayout": {
+    "logoAlt": "Cinny 标志"
+  },
+  "ClientConfig": {
+    "continue": "继续",
+    "failed_to_load": "客户端配置文件加载失败。",
+    "loading": "正在加载配置"
+  },
+  "Common": {
+    "add": "添加",
+    "back": "返回",
+    "cancel": "取消",
+    "close": "关闭",
+    "confirm": "确认",
+    "copied": "已复制!",
+    "copy": "复制",
+    "create": "创建",
+    "done": "完成",
+    "download": "下载",
+    "edit": "编辑",
+    "leave": "退出",
+    "loading": "加载中…",
+    "next": "下一步",
+    "no": "否",
+    "ok": "确定",
+    "remove": "移除",
+    "retry": "重试",
+    "save": "保存",
+    "search": "搜索",
+    "share": "分享",
+    "yes": "是"
+  },
+  "Editor": {
+    "EmoticonAutocomplete": {
+      "emojis": "表情符号"
+    },
+    "RoomMentionAutocomplete": {
+      "rooms": "房间",
+      "unknown": "未知"
+    },
+    "Toolbar": {
+      "block_code": "代码块",
+      "block_quote": "引用",
+      "bold": "加粗",
+      "disable_markdown": "禁用 Markdown",
+      "enable_markdown": "启用 Markdown",
+      "exit_button": "退出 {{key}}",
+      "exit_formatting": "退出格式化",
+      "heading_1": "一级标题",
+      "heading_2": "二级标题",
+      "heading_3": "三级标题",
+      "inline_code": "行内代码",
+      "italic": "斜体",
+      "ordered_list": "有序列表",
+      "spoiler": "剧透",
+      "strike_through": "删除线",
+      "underline": "下划线",
+      "unordered_list": "无序列表"
+    },
+    "UserMentionAutocomplete": {
+      "mentions": "提及"
+    }
+  },
+  "EmojiBoard": {
+    "Board": {
+      "no_results": "未找到结果",
+      "personal_pack": "个人表情与贴纸包",
+      "recent": "最近",
+      "search_results": "搜索结果",
+      "unknown": "未知",
+      "unknown_pack": "未知包"
+    },
+    "Item": {
+      "emoji_aria": "{{label}} 表情符号"
+    },
+    "NoStickerPacks": {
+      "description": "可在用户、房间或空间设置中添加贴纸。",
+      "title": "暂无贴纸包!"
+    },
+    "SearchInput": {
+      "react": "回应",
+      "search_or_text_reaction": "搜索或文字回应"
+    },
+    "Tabs": {
+      "emoji": "表情",
+      "sticker": "贴纸"
+    }
+  },
+  "FeatureCheck": {
+    "idb_not_supported": "未检测到 IndexedDB 支持。本应用需要 IndexedDB 在本地存储会话数据。请确保你的浏览器支持并已启用 IndexedDB。",
+    "missing_browser_feature": "缺少浏览器功能",
+    "what_is_idb": "什么是 IndexedDB?"
+  },
+  "LogoutDialog": {
+    "alert": "警告",
+    "alertDescription": "请在设置中启用设备验证或导出加密数据,以免失去对消息的访问权限。",
+    "confirmMessage": "你即将退出登录,确定吗?",
+    "logout": "退出登录",
+    "logoutFailed": "退出登录失败!{{message}}",
+    "title": "退出登录",
+    "unverifiedDevice": "设备未验证",
+    "unverifiedDeviceDescription": "退出登录前请先验证你的设备,以保存你的加密消息。"
+  },
+  "Message": {
+    "AudioContent": {
+      "pause": "暂停",
+      "play": "播放"
+    },
+    "FallbackContent": {
+      "edited": "（已编辑）",
+      "empty_message": "空消息"
+    },
+    "FileContent": {
+      "download_file": "下载（{{size}}）",
+      "failed_to_load_file": "文件加载失败!",
+      "open_file": "打开文件",
+      "open_pdf": "打开 PDF",
+      "retry_download": "重试下载（{{size}}）"
+    },
+    "ImageContent": {
+      "failed_to_load_image": "图片加载失败!",
+      "spoiler": "剧透",
+      "view": "查看"
+    },
+    "MsgTypeRenderers": {
+      "audio": "音频",
+      "broken_message": "消息已损坏",
+      "deleted": "此消息已被删除",
+      "deleted_reason": "此消息已被删除。原因:{{reason}}",
+      "empty_message": "空消息",
+      "failed_to_load_message": "消息加载失败",
+      "image": "图片",
+      "open_location": "查看位置",
+      "sent_event": "已发送 <code>{{eventType}}</code> 事件",
+      "unnamed_file": "未命名文件",
+      "unsupported_message": "不支持的消息",
+      "video": "视频"
+    },
+    "Reaction": {
+      "and": " 和 ",
+      "comma": "、",
+      "others_other": "其他 {{count}} 人",
+      "reacted_with": " 回应了 ",
+      "reacting_with": "正在回应 "
+    },
+    "ThumbnailContent": {
+      "thumbnail": "缩略图"
+    },
+    "Time": {
+      "today": "今天",
+      "yesterday": "昨天",
+      "yesterday_at": "昨天 {{time}}"
+    },
+    "VideoContent": {
+      "failed_to_load_video": "视频加载失败!",
+      "spoiler": "剧透",
+      "watch": "观看"
+    }
+  },
   "Organisms": {
     "RoomCommon": {
       "changed_room_name": " 修改了房间名称"
     }
   },
-  "Common": {
-    "ok": "确定",
-    "cancel": "取消",
-    "close": "关闭",
-    "save": "保存",
-    "confirm": "确认",
-    "remove": "移除",
-    "back": "返回",
-    "next": "下一步",
-    "retry": "重试",
-    "search": "搜索",
-    "add": "添加",
-    "edit": "编辑",
-    "create": "创建",
-    "done": "完成",
-    "yes": "是",
-    "no": "否",
-    "loading": "加载中…",
-    "copy": "复制",
-    "copied": "已复制!",
-    "leave": "退出",
-    "share": "分享",
-    "download": "下载"
+  "Room": {
+    "CallChatView": {
+      "chat": "聊天"
+    },
+    "CommandAutocomplete": {
+      "commands": "命令"
+    },
+    "FileDropDialog": {
+      "description": "将文件拖放到此处,或点击打开选择对话框",
+      "drop_files": "拖放文件"
+    },
+    "FollowingMembers": {
+      "and": "和",
+      "are_following": "正在关注该对话。",
+      "comma": "、",
+      "is_following": "正在关注该对话。",
+      "others_other": "其他 {{count}} 人"
+    },
+    "JumpToLatestButton": {
+      "jump_to_latest": "跳转到最新"
+    },
+    "JumpToTime": {
+      "beginning": "开头",
+      "date": "日期",
+      "jump_to_time": "跳转到时间",
+      "open_timeline": "打开时间线",
+      "preset": "预设",
+      "time": "时间",
+      "today": "今天",
+      "unknown_error": "未知错误",
+      "yesterday": "昨天"
+    },
+    "MembersDrawer": {
+      "members": "成员",
+      "members_count_other": "{{formatted}} 名成员",
+      "members_title_other": "{{count}} 名成员",
+      "no_members_for_filter": "没有「{{filterName}}」成员",
+      "no_results": "无结果",
+      "result_count_other": "{{count}} 条结果",
+      "scroll_to_top": "回到顶部",
+      "type_name_placeholder": "输入名称……"
+    },
+    "Message": {
+      "add_reaction": "添加表情反应",
+      "avatar_changed": "头像已更改",
+      "banned": "被封禁",
+      "copy_link": "复制链接",
+      "delete": "删除",
+      "delete_failed": "删除消息失败!请重试。",
+      "delete_message": "删除消息",
+      "delete_message_confirm": "此操作不可撤销!确定要删除这条消息吗?",
+      "deleting": "删除中...",
+      "edit_message": "编辑消息",
+      "invited": "已邀请",
+      "kicked": "被移出",
+      "knocks": "申请加入",
+      "left": "已离开",
+      "name_changed": "名称已更改",
+      "newly_joined": "新加入",
+      "optional": "(可选)",
+      "options": "选项",
+      "others_other": "等 {{count}} 人",
+      "pin_message": "置顶消息",
+      "profile_changed": "资料已更改",
+      "read_receipts": "已读回执",
+      "reason": "原因",
+      "replied_in_thread": "在线程中回复了。",
+      "reply": "回复",
+      "reply_count_other": "{{count}} 条回复",
+      "reply_in_thread": "在线程中回复",
+      "report": "举报",
+      "report_failed": "举报消息失败!请重试。",
+      "report_message": "举报消息",
+      "report_message_description": "将该消息举报给服务器,服务器可能会通知相关人员进行处理。",
+      "report_success": "已向服务器举报该消息。",
+      "reporting": "举报中...",
+      "source_code": "源代码",
+      "unpin_message": "取消置顶",
+      "view_reactions": "查看表情反应",
+      "view_source": "查看源代码"
+    },
+    "MessageEditor": {
+      "edit_message": "编辑消息...",
+      "unknown_error": "未知错误"
+    },
+    "OutboxView": {
+      "delete": "删除",
+      "failed_to_send": "消息发送失败。",
+      "unknown_error": "未知错误"
+    },
+    "PinMenu": {
+      "failed_to_load_message": "加载消息失败!",
+      "no_pinned_messages": "暂无置顶消息",
+      "no_pinned_messages_hint": "权限足够的用户可以从消息的上下文菜单中置顶消息。",
+      "open": "打开",
+      "pinned_messages": "置顶消息"
+    },
+    "ReactionViewer": {
+      "reacted_with": "表情回应:{{shortcode}}",
+      "reactions": "表情回应"
+    },
+    "RoomInput": {
+      "ping": "提醒:",
+      "reply": "回复",
+      "send_encrypted_message": "发送加密消息...",
+      "send_message": "发送消息..."
+    },
+    "RoomView": {
+      "no_permission_post": "你没有权限在这个房间发言"
+    },
+    "RoomViewHeader": {
+      "already_in_call": "已在其他通话中,请先结束当前通话再加入",
+      "call": "通话",
+      "copy_link": "复制链接",
+      "hide_members": "隐藏成员",
+      "invite": "邀请",
+      "jump_to_time": "跳转到时间",
+      "leave_room": "退出房间",
+      "mark_as_read": "标记为已读",
+      "members": "成员",
+      "more_options": "更多选项",
+      "notifications": "通知",
+      "pinned_messages": "置顶消息",
+      "room_settings": "房间设置",
+      "show_members": "显示成员",
+      "start_call": "发起通话",
+      "threads": "话题",
+      "unknown_room": "未知",
+      "video": "视频",
+      "voice": "语音"
+    },
+    "ThreadSelector": {
+      "at": "于 ",
+      "draft": "草稿: ",
+      "last_reply_by": "最后回复: ",
+      "reply_count_other": "{{count}} 条回复",
+      "view_thread": "查看线程"
+    },
+    "ThreadTimelineView": {
+      "thread_begins": "话题开始"
+    },
+    "ThreadView": {
+      "no_permission": "没有权限",
+      "thread": "话题"
+    },
+    "ThreadsMenu": {
+      "last_reply_at": " ",
+      "last_reply_by": "最后回复: ",
+      "no_threads": "暂无话题",
+      "only_my": "只看我的",
+      "open": "打开",
+      "reply_count_other": "{{count}} 条回复",
+      "threads": "话题",
+      "threads_appear_here": "话题会显示在这里。",
+      "view_thread": "查看话题"
+    },
+    "Timeline": {
+      "unknown_room": "未知"
+    },
+    "TimelineDivider": {
+      "new": "新",
+      "reply_count_other": "{{count}} 条回复"
+    },
+    "TimelineFloat": {
+      "jump_to_unread": "跳转到未读",
+      "mark_as_read": "标记为已读"
+    },
+    "Tombstone": {
+      "join_failed": "加入替换房间失败!",
+      "join_new_room": "加入新房间",
+      "open_new_room": "打开新房间",
+      "replaced": "该房间已被替换,不再活跃。"
+    },
+    "TypingIndicator": {
+      "and": "和",
+      "are_typing": "正在输入……",
+      "comma": "、",
+      "drop_typing_status": "清除输入状态",
+      "is_typing": "正在输入……",
+      "others_other": "另外 {{count}} 人"
+    }
+  },
+  "RoomNav": {
+    "Item": {
+      "copy_link": "复制链接",
+      "invite": "邀请",
+      "leave_room": "退出房间",
+      "live": "{{count}} 通话中",
+      "mark_as_read": "标记为已读",
+      "more_options": "更多选项",
+      "notifications": "通知",
+      "room_settings": "房间设置",
+      "toggle_chat": "切换聊天"
+    },
+    "ThreadItems": {
+      "view_less": "收起",
+      "view_more": "显示另外 {{count}} 条"
+    }
   },
   "Settings": {
     "General": {
-      "language_section_title": "语言",
       "language": "语言",
-      "language_description": "界面显示语言。"
+      "language_description": "界面显示语言。",
+      "language_section_title": "语言"
+    }
+  },
+  "SplashScreen": {
+    "cinny_logo": "Cinny 标志"
+  },
+  "UiaStages": {
+    "DummyStage": {
+      "registerFailed": "注册失败。"
+    },
+    "EmailStage": {
+      "checkEmail": "请查看你邮箱“{{email}}”中的邮件,完成验证后再继续。",
+      "continue": "继续",
+      "email": "邮箱",
+      "provideEmailMessage": "请提供邮箱以发送验证请求。",
+      "provideEmailTitle": "提供邮箱",
+      "requestSentTitle": "验证请求已发送",
+      "sendFailed": "发送验证邮件请求失败。",
+      "sendVerificationEmail": "发送验证邮件",
+      "sendingEmail": "正在发送验证邮件...",
+      "verifyEmail": "验证邮箱"
+    },
+    "OAuthStage": {
+      "continue": "继续",
+      "description": "要重置你的端到端加密交叉签名身份,你需要在账户控制面板中批准此请求。",
+      "openDashboard": "打开账户控制面板",
+      "step1": "打开你的账户控制面板并批准该请求。",
+      "step2": "批准并继续后,请返回此处。",
+      "title": "重置加密身份"
+    },
+    "PasswordStage": {
+      "continue": "继续",
+      "description": "执行此操作前,你需要输入账户密码验证身份。",
+      "invalidPassword": "密码无效!",
+      "password": "密码",
+      "title": "账户密码"
+    },
+    "ReCaptchaStage": {
+      "checkBox": "请勾选下方复选框以继续。",
+      "invalidDataMessage": "未找到可用于继续 reCAPTCHA 验证的有效数据。",
+      "invalidDataTitle": "数据无效"
+    },
+    "RegistrationTokenStage": {
+      "invalidToken": "提供的注册令牌无效。",
+      "submitMessage": "请提交你的 homeserver 管理员提供的注册令牌。",
+      "title": "注册令牌",
+      "tokenLabel": "注册令牌"
+    },
+    "SSOStage": {
+      "continue": "继续",
+      "continueWithSSO": "使用 SSO 继续",
+      "description": "执行此操作前,你需要通过 SSO 登录验证身份。",
+      "title": "SSO 登录"
+    },
+    "TermsStage": {
+      "submitFailed": "提交条款接受失败。"
     }
   }
 }

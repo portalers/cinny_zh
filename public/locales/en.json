@@ -1,38 +1,549 @@
 {
+  "AccountSelector": {
+    "accounts": "Accounts",
+    "add_account": "Add Account",
+    "choose_account": "Choose an account to continue.",
+    "last_used": "Last used",
+    "no_account": "Do not have an account?",
+    "register": "Register",
+    "welcome": "Welcome to Cinny"
+  },
+  "Auth": {
+    "Login": {
+      "no_account": "Do not have an account?",
+      "not_supported": "This client does not support login on \"{{server}}\" homeserver. Password and SSO based login method not found.",
+      "register": "Register",
+      "title": "Login"
+    },
+    "PasswordLoginForm": {
+      "email_label": "Email:",
+      "forbidden": "Invalid Username or Password.",
+      "forgot_password": "Forget Password?",
+      "hint": "Hint",
+      "invalid_request": "Failed to login. Part of your request data is invalid.",
+      "invalid_server": "Failed to find your Matrix ID server.",
+      "login": "Login",
+      "login_failed": "Your request to login has been failed for unknown reasons.",
+      "matrix_id_label": "Matrix ID:",
+      "password": "Password",
+      "rate_limited": "Failed to login. Your login request has been rate-limited by server, Please try after some time.",
+      "server_not_allowed": "Login with custom server not allowed by your client instance.",
+      "unknown": "Failed to login. Unknown reason.",
+      "user_deactivated": "This account has been deactivated.",
+      "username": "Username",
+      "username_label": "Username:"
+    },
+    "PasswordRegisterForm": {
+      "accept_terms": "I accept server",
+      "confirm_password_label": "Confirm Password",
+      "email_label": "Email",
+      "email_optional_label": "Email (Optional)",
+      "forbidden_error": "Failed to register. The homeserver does not permit registration.",
+      "invalid_request_error": "Failed to register. Invalid request.",
+      "password_label": "Password",
+      "password_short": "Short Password. Password rejected by server please choosing more long Password.",
+      "password_weak": "Weak Password. Password rejected by server please choosing more strong Password.",
+      "rate_limited_error": "Failed to register. Your register request has been rate-limited by server, Please try after some time.",
+      "register": "Register",
+      "registration_token_label": "Registration Token",
+      "registration_token_optional_label": "Registration Token (Optional)",
+      "terms_and_conditions": "Terms and Conditions",
+      "unknown_error": "Failed to register. Unknown Reason.",
+      "username_invalid": "This username contains invalid characters.",
+      "username_label": "Username",
+      "username_reserved": "This username is reserved.",
+      "username_taken": "This username is already taken."
+    },
+    "PasswordResetForm": {
+      "confirm_password_label": "Confirm Password",
+      "email_label": "Email",
+      "email_sent_hint": "will send you an email to let you reset your password.",
+      "login": "Login",
+      "new_password_label": "New Password",
+      "reset_failed": "Failed to reset password.",
+      "reset_password": "Reset Password",
+      "reset_success": "Password has been reset successfully. Please login with your new password."
+    },
+    "Register": {
+      "have_account": "Already have an account?",
+      "invalid_request": "Invalid Request! Failed to get any registration options.",
+      "login": "Login",
+      "not_supported": "This application does not support registration on this homeserver.",
+      "rate_limited": "You have been rate-limited! Please try after some time.",
+      "registration_disabled": "Registration has been disabled on this homeserver.",
+      "title": "Register"
+    },
+    "ResetPassword": {
+      "login": "Login",
+      "remember_password": "Remember your password?",
+      "title": "Reset Password"
+    },
+    "Root": {
+      "accounts": "Accounts",
+      "connecting_to": "Connecting to {{baseUrl}}",
+      "failed_to_connect_invalid_base_url": "Failed to connect. Homeserver configuration base_url appears invalid.",
+      "failed_to_connect_unavailable": "Failed to connect. Either homeserver is unavailable at this moment or does not exist.",
+      "failed_to_connect_unusable": "Failed to connect. Homeserver configuration found with {{host}} appears unusable.",
+      "failed_to_find_homeserver": "Failed to find homeserver.",
+      "failed_to_get_auth_flow": "Failed to get authentication flow information.",
+      "loading_auth_flow": "Loading authentication flow...",
+      "looking_for_homeserver": "Looking for homeserver..."
+    },
+    "SSOLogin": {
+      "continue_with": "Continue with {{name}}",
+      "continue_with_sso": "Continue with SSO"
+    },
+    "ServerPicker": {
+      "homeserver_list": "Homeserver List"
+    },
+    "TokenLogin": {
+      "forbidden": "Invalid login token.",
+      "invalid_request": "Failed to login. Part of your request data is invalid.",
+      "login_failed": "Your request to login has been failed for unknown reasons.",
+      "rate_limited": "Failed to login. Your login request has been rate-limited by server, Please try after some time.",
+      "title": "Token Login",
+      "unknown": "Failed to login. Unknown reason.",
+      "user_deactivated": "This account has been deactivated."
+    }
+  },
+  "AuthFooter": {
+    "about": "About",
+    "poweredByMatrix": "Powered by Matrix"
+  },
+  "AuthLayout": {
+    "logoAlt": "Cinny Logo"
+  },
+  "ClientConfig": {
+    "continue": "Continue",
+    "failed_to_load": "Failed to load client configuration file.",
+    "loading": "Loading Configurations"
+  },
+  "Common": {
+    "add": "Add",
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm",
+    "copied": "Copied!",
+    "copy": "Copy",
+    "create": "Create",
+    "done": "Done",
+    "download": "Download",
+    "edit": "Edit",
+    "leave": "Leave",
+    "loading": "Loading...",
+    "next": "Next",
+    "no": "No",
+    "ok": "OK",
+    "remove": "Remove",
+    "retry": "Retry",
+    "save": "Save",
+    "search": "Search",
+    "share": "Share",
+    "yes": "Yes"
+  },
+  "Editor": {
+    "EmoticonAutocomplete": {
+      "emojis": "Emojis"
+    },
+    "RoomMentionAutocomplete": {
+      "rooms": "Rooms",
+      "unknown": "Unknown"
+    },
+    "Toolbar": {
+      "block_code": "Block Code",
+      "block_quote": "Block Quote",
+      "bold": "Bold",
+      "disable_markdown": "Disable Markdown",
+      "enable_markdown": "Enable Markdown",
+      "exit_button": "Exit {{key}}",
+      "exit_formatting": "Exit Formatting",
+      "heading_1": "Heading 1",
+      "heading_2": "Heading 2",
+      "heading_3": "Heading 3",
+      "inline_code": "Inline Code",
+      "italic": "Italic",
+      "ordered_list": "Ordered List",
+      "spoiler": "Spoiler",
+      "strike_through": "Strike Through",
+      "underline": "Underline",
+      "unordered_list": "Unordered List"
+    },
+    "UserMentionAutocomplete": {
+      "mentions": "Mentions"
+    }
+  },
+  "EmojiBoard": {
+    "Board": {
+      "no_results": "No Results found",
+      "personal_pack": "Personal Pack",
+      "recent": "Recent",
+      "search_results": "Search Results",
+      "unknown": "Unknown",
+      "unknown_pack": "Unknown Pack"
+    },
+    "Item": {
+      "emoji_aria": "{{label}} emoji"
+    },
+    "NoStickerPacks": {
+      "description": "Add stickers from user, room or space settings.",
+      "title": "No Sticker Packs!"
+    },
+    "SearchInput": {
+      "react": "React",
+      "search_or_text_reaction": "Search or Text Reaction"
+    },
+    "Tabs": {
+      "emoji": "Emoji",
+      "sticker": "Sticker"
+    }
+  },
+  "FeatureCheck": {
+    "idb_not_supported": "No IndexedDB support found. This application requires IndexedDB to store session data locally. Please make sure your browser support IndexedDB and have it enabled.",
+    "missing_browser_feature": "Missing Browser Feature",
+    "what_is_idb": "What is IndexedDB?"
+  },
+  "LogoutDialog": {
+    "alert": "Alert",
+    "alertDescription": "Enable device verification or export your encrypted data from settings to avoid losing access to your messages.",
+    "confirmMessage": "You’re about to log out. Are you sure?",
+    "logout": "Logout",
+    "logoutFailed": "Failed to logout! {{message}}",
+    "title": "Logout",
+    "unverifiedDevice": "Unverified Device",
+    "unverifiedDeviceDescription": "Verify your device before logging out to save your encrypted messages."
+  },
+  "Message": {
+    "AudioContent": {
+      "pause": "Pause",
+      "play": "Play"
+    },
+    "FallbackContent": {
+      "edited": " (edited)",
+      "empty_message": "Empty message"
+    },
+    "FileContent": {
+      "download_file": "Download ({{size}})",
+      "failed_to_load_file": "Failed to load file!",
+      "open_file": "Open File",
+      "open_pdf": "Open PDF",
+      "retry_download": "Retry Download ({{size}})"
+    },
+    "ImageContent": {
+      "failed_to_load_image": "Failed to load image!",
+      "spoiler": "Spoiler",
+      "view": "View"
+    },
+    "MsgTypeRenderers": {
+      "audio": "Audio",
+      "broken_message": "Broken message",
+      "deleted": "This message has been deleted",
+      "deleted_reason": "This message has been deleted. {{reason}}",
+      "empty_message": "Empty message",
+      "failed_to_load_message": "Failed to load message",
+      "image": "Image",
+      "open_location": "Open Location",
+      "sent_event": "Sent <code>{{eventType}}</code> event",
+      "unnamed_file": "Unnamed File",
+      "unsupported_message": "Unsupported message",
+      "video": "Video"
+    },
+    "Reaction": {
+      "and": " and ",
+      "comma": ", ",
+      "others_one": "{{count}} other",
+      "others_other": "{{count}} others",
+      "reacted_with": " reacted with ",
+      "reacting_with": "Reacting with "
+    },
+    "ThumbnailContent": {
+      "thumbnail": "Thumbnail"
+    },
+    "Time": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "yesterday_at": "Yesterday {{time}}"
+    },
+    "VideoContent": {
+      "failed_to_load_video": "Failed to load video!",
+      "spoiler": "Spoiler",
+      "watch": "Watch"
+    }
+  },
   "Organisms": {
     "RoomCommon": {
       "changed_room_name": " changed room name"
     }
   },
-  "Common": {
-    "ok": "OK",
-    "cancel": "Cancel",
-    "close": "Close",
-    "save": "Save",
-    "confirm": "Confirm",
-    "remove": "Remove",
-    "back": "Back",
-    "next": "Next",
-    "retry": "Retry",
-    "search": "Search",
-    "add": "Add",
-    "edit": "Edit",
-    "create": "Create",
-    "done": "Done",
-    "yes": "Yes",
-    "no": "No",
-    "loading": "Loading...",
-    "copy": "Copy",
-    "copied": "Copied!",
-    "leave": "Leave",
-    "share": "Share",
-    "download": "Download"
+  "Room": {
+    "CallChatView": {
+      "chat": "Chat"
+    },
+    "CommandAutocomplete": {
+      "commands": "Commands"
+    },
+    "FileDropDialog": {
+      "description": "Drag and drop files here or click for selection dialog",
+      "drop_files": "Drop Files"
+    },
+    "FollowingMembers": {
+      "and": " and ",
+      "are_following": " are following the conversation.",
+      "comma": ", ",
+      "is_following": " is following the conversation.",
+      "others_one": "{{count}} other",
+      "others_other": "{{count}} others"
+    },
+    "JumpToLatestButton": {
+      "jump_to_latest": "Jump to Latest"
+    },
+    "JumpToTime": {
+      "beginning": "Beginning",
+      "date": "Date",
+      "jump_to_time": "Jump to Time",
+      "open_timeline": "Open Timeline",
+      "preset": "Preset",
+      "time": "Time",
+      "today": "Today",
+      "unknown_error": "Unknown Error",
+      "yesterday": "Yesterday"
+    },
+    "MembersDrawer": {
+      "members": "Members",
+      "members_count_one": "{{formatted}} Member",
+      "members_count_other": "{{formatted}} Members",
+      "members_title_one": "{{count}} Member",
+      "members_title_other": "{{count}} Members",
+      "no_members_for_filter": "No \"{{filterName}}\" Members",
+      "no_results": "No Results",
+      "result_count_one": "{{count}} Result",
+      "result_count_other": "{{count}} Results",
+      "scroll_to_top": "Scroll to Top",
+      "type_name_placeholder": "Type name..."
+    },
+    "Message": {
+      "add_reaction": "Add Reaction",
+      "avatar_changed": "Avatar Changed",
+      "banned": "Banned",
+      "copy_link": "Copy Link",
+      "delete": "Delete",
+      "delete_failed": "Failed to delete message! Please try again.",
+      "delete_message": "Delete Message",
+      "delete_message_confirm": "This action is irreversible! Are you sure that you want to delete this message?",
+      "deleting": "Deleting...",
+      "edit_message": "Edit Message",
+      "invited": "Invited",
+      "kicked": "Kicked",
+      "knocks": "Knocks",
+      "left": "Left",
+      "name_changed": "Name Changed",
+      "newly_joined": "Newly Joined",
+      "optional": "(optional)",
+      "options": "Options",
+      "others_one": "+{{count}} other",
+      "others_other": "+{{count}} others",
+      "pin_message": "Pin Message",
+      "profile_changed": "Profile Changed",
+      "read_receipts": "Read Receipts",
+      "reason": "Reason",
+      "replied_in_thread": "replied in thread.",
+      "reply": "Reply",
+      "reply_count_one": "{{count}} Reply",
+      "reply_count_other": "{{count}} Replies",
+      "reply_in_thread": "Reply in Thread",
+      "report": "Report",
+      "report_failed": "Failed to report message! Please try again.",
+      "report_message": "Report Message",
+      "report_message_description": "Report this message to server, which may then notify the appropriate people to take action.",
+      "report_success": "Message has been reported to server.",
+      "reporting": "Reporting...",
+      "source_code": "Source Code",
+      "unpin_message": "Unpin Message",
+      "view_reactions": "View Reactions",
+      "view_source": "View Source"
+    },
+    "MessageEditor": {
+      "edit_message": "Edit message...",
+      "unknown_error": "Unknown Error"
+    },
+    "OutboxView": {
+      "delete": "Delete",
+      "failed_to_send": "Failed to send message.",
+      "unknown_error": "Unknown Error"
+    },
+    "PinMenu": {
+      "failed_to_load_message": "Failed to load message!",
+      "no_pinned_messages": "No Pinned Messages",
+      "no_pinned_messages_hint": "Users with sufficient power level can pin a messages from its context menu.",
+      "open": "Open",
+      "pinned_messages": "Pinned Messages"
+    },
+    "ReactionViewer": {
+      "reacted_with": "Reacted with :{{shortcode}}:",
+      "reactions": "Reactions"
+    },
+    "RoomInput": {
+      "ping": "Ping:",
+      "reply": "Reply",
+      "send_encrypted_message": "Send an encrypted message...",
+      "send_message": "Send a message..."
+    },
+    "RoomView": {
+      "no_permission_post": "You do not have permission to post in this room"
+    },
+    "RoomViewHeader": {
+      "already_in_call": "Already in another call — End the current call to join!",
+      "call": "Call",
+      "copy_link": "Copy Link",
+      "hide_members": "Hide Members",
+      "invite": "Invite",
+      "jump_to_time": "Jump to Time",
+      "leave_room": "Leave Room",
+      "mark_as_read": "Mark as Read",
+      "members": "Members",
+      "more_options": "More Options",
+      "notifications": "Notifications",
+      "pinned_messages": "Pinned Messages",
+      "room_settings": "Room Settings",
+      "show_members": "Show Members",
+      "start_call": "Start Call",
+      "threads": "Threads",
+      "unknown_room": "Unknown",
+      "video": "Video",
+      "voice": "Voice"
+    },
+    "ThreadSelector": {
+      "at": " at ",
+      "draft": "Draft: ",
+      "last_reply_by": "Last reply by ",
+      "reply_count_one": "{{count}} Reply",
+      "reply_count_other": "{{count}} Replies",
+      "view_thread": "View Thread"
+    },
+    "ThreadTimelineView": {
+      "thread_begins": "A Thread Begins"
+    },
+    "ThreadView": {
+      "no_permission": "No permission",
+      "thread": "Thread"
+    },
+    "ThreadsMenu": {
+      "last_reply_at": " at ",
+      "last_reply_by": "Last reply by ",
+      "no_threads": "No Threads Yet",
+      "only_my": "Only My",
+      "open": "Open",
+      "reply_count_one": "{{count}} Reply",
+      "reply_count_other": "{{count}} Replies",
+      "threads": "Threads",
+      "threads_appear_here": "Threads will appear here.",
+      "view_thread": "View Thread"
+    },
+    "Timeline": {
+      "unknown_room": "Unknown"
+    },
+    "TimelineDivider": {
+      "new": "New",
+      "reply_count_one": "{{count}} Reply",
+      "reply_count_other": "{{count}} Replies"
+    },
+    "TimelineFloat": {
+      "jump_to_unread": "Jump to Unread",
+      "mark_as_read": "Mark as Read"
+    },
+    "Tombstone": {
+      "join_failed": "Failed to join replacement room!",
+      "join_new_room": "Join New Room",
+      "open_new_room": "Open New Room",
+      "replaced": "This room has been replaced and is no longer active."
+    },
+    "TypingIndicator": {
+      "and": " and ",
+      "are_typing": " are typing...",
+      "comma": ", ",
+      "drop_typing_status": "Drop Typing Status",
+      "is_typing": " is typing...",
+      "others_one": "{{count}} other",
+      "others_other": "{{count}} others"
+    }
+  },
+  "RoomNav": {
+    "Item": {
+      "copy_link": "Copy Link",
+      "invite": "Invite",
+      "leave_room": "Leave Room",
+      "live": "{{count}} Live",
+      "mark_as_read": "Mark as Read",
+      "more_options": "More Options",
+      "notifications": "Notifications",
+      "room_settings": "Room Settings",
+      "toggle_chat": "Toggle Chat"
+    },
+    "ThreadItems": {
+      "view_less": "View Less",
+      "view_more": "View {{count}} More"
+    }
   },
   "Settings": {
     "General": {
-      "language_section_title": "Language",
       "language": "Language",
-      "language_description": "Display language for the interface."
+      "language_description": "Display language for the interface.",
+      "language_section_title": "Language"
+    }
+  },
+  "SplashScreen": {
+    "cinny_logo": "Cinny Logo"
+  },
+  "UiaStages": {
+    "DummyStage": {
+      "registerFailed": "Failed to register."
+    },
+    "EmailStage": {
+      "checkEmail": "Please check your email \"{{email}}\" and validate before continuing further.",
+      "continue": "Continue",
+      "email": "Email",
+      "provideEmailMessage": "Please provide email to send verification request.",
+      "provideEmailTitle": "Provide Email",
+      "requestSentTitle": "Verification Request Sent",
+      "sendFailed": "Failed to send verification Email request.",
+      "sendVerificationEmail": "Send Verification Email",
+      "sendingEmail": "Sending verification email...",
+      "verifyEmail": "Verify Email"
+    },
+    "OAuthStage": {
+      "continue": "Continue",
+      "description": "To reset your end-to-end encryption cross-signing identity, you need to approve this request from your account dashboard.",
+      "openDashboard": "Open account dashboard",
+      "step1": "Open your account dashboard and approve the request.",
+      "step2": "Return here after approving and Continue.",
+      "title": "Reset encryption identity"
+    },
+    "PasswordStage": {
+      "continue": "Continue",
+      "description": "To perform this action you need to authenticate yourself by entering you account password.",
+      "invalidPassword": "Invalid Password!",
+      "password": "Password",
+      "title": "Account Password"
+    },
+    "ReCaptchaStage": {
+      "checkBox": "Please check the box below to proceed.",
+      "invalidDataMessage": "No valid data found to proceed with ReCAPTCHA.",
+      "invalidDataTitle": "Invalid Data"
+    },
+    "RegistrationTokenStage": {
+      "invalidToken": "Invalid registration token provided.",
+      "submitMessage": "Please submit registration token provided by you homeserver admin.",
+      "title": "Registration Token",
+      "tokenLabel": "Registration Token"
+    },
+    "SSOStage": {
+      "continue": "Continue",
+      "continueWithSSO": "Continue with SSO",
+      "description": "To perform this action you need to authenticate yourself by SSO login.",
+      "title": "SSO Login"
+    },
+    "TermsStage": {
+      "submitFailed": "Failed to submit Terms and Condition Acceptance."
     }
   }
 }
