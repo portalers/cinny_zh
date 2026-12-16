@@ -10,6 +10,7 @@ Please see LICENSE file in root of repository for full details.
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Avatar, Badge, Box, Button, config, Icon, Icons, Text } from 'folds';
 import { Link, Navigate, Outlet, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAtom, useAtomValue } from 'jotai';
 import { AuthLayout, AuthLogo } from '../components/auth-layout';
 import { SequenceCard } from '../components/sequence-card';
@@ -43,6 +44,7 @@ import { useDocumentFocusChange } from '../hooks/useDocumentFocusChange';
 import { useSingleSessionTab } from '../hooks/useSingleSessionTab';
 
 function AccountCard({ session }: { session: Session }) {
+  const { t } = useTranslation();
   const { userId } = session;
   const navigate = useNavigate();
   const [sessionUserId, setSessionUserId] = useAtom(sessionUserIdAtom);
@@ -106,7 +108,7 @@ function AccountCard({ session }: { session: Session }) {
             {lastUserId === userId && (
               <Badge variant="Primary" fill="Soft" outlined radii="300">
                 <Text as="span" size="L400">
-                  Last used
+                  {t('AccountSelector.last_used')}
                 </Text>
               </Badge>
             )}
@@ -126,6 +128,7 @@ function AccountCard({ session }: { session: Session }) {
 }
 
 export function AccountSelector() {
+  const { t } = useTranslation();
   useUnauthThemeManager();
   const navigate = useNavigate();
 
@@ -144,17 +147,17 @@ export function AccountSelector() {
           <AuthLogo large />
           <Box direction="Column" gap="100" alignItems="Center">
             <Text size="H3" priority="400" align="Center">
-              Welcome to Cinny
+              {t('AccountSelector.welcome')}
             </Text>
             <Text size="T300" priority="400" align="Center">
-              Choose an account to continue.
+              {t('AccountSelector.choose_account')}
             </Text>
           </Box>
         </Box>
         <span data-spacing-node />
         <Box direction="Column" gap="100">
           <Text size="L400" priority="400">
-            Accounts
+            {t('AccountSelector.accounts')}
           </Text>
           {sessions.map((session) => (
             <AccountCard key={session.userId} session={session} />
@@ -170,13 +173,14 @@ export function AccountSelector() {
             onClick={() => navigate(getLoginPath())}
           >
             <Text as="span" size="B500">
-              Add Account
+              {t('AccountSelector.add_account')}
             </Text>
           </Button>
         </Box>
         <span data-spacing-node />
         <Text size="T300" align="Center">
-          Do not have an account? <Link to={getRegisterPath()}>Register</Link>
+          {t('AccountSelector.no_account')}{' '}
+          <Link to={getRegisterPath()}>{t('AccountSelector.register')}</Link>
         </Text>
       </Box>
     </AuthLayout>

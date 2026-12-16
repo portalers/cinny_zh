@@ -9,10 +9,12 @@ Please see LICENSE file in root of repository for full details.
 
 import { Box, Button, Dialog, Text, color, config } from 'folds';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { SplashScreen } from '../components/splash-screen';
 
 export function ClientConfigLoading() {
-  return <SplashScreen footer={<Text>Loading Configurations</Text>} />;
+  const { t } = useTranslation();
+  return <SplashScreen footer={<Text>{t('ClientConfig.loading')}</Text>} />;
 }
 
 type ClientConfigErrorProps = {
@@ -21,13 +23,14 @@ type ClientConfigErrorProps = {
   ignore: () => void;
 };
 export function ClientConfigError({ error, retry, ignore }: ClientConfigErrorProps) {
+  const { t } = useTranslation();
   return (
     <SplashScreen>
       <Box grow="Yes" direction="Column" gap="400" alignItems="Center" justifyContent="Center">
         <Dialog>
           <Box style={{ padding: config.space.S400 }} direction="Column" gap="400">
             <Box direction="Column" gap="100">
-              <Text>Failed to load client configuration file.</Text>
+              <Text>{t('ClientConfig.failed_to_load')}</Text>
               {typeof error === 'object' &&
                 error &&
                 'message' in error &&
@@ -39,12 +42,12 @@ export function ClientConfigError({ error, retry, ignore }: ClientConfigErrorPro
             </Box>
             <Button variant="Critical" onClick={retry}>
               <Text as="span" size="B400">
-                Retry
+                {t('Common.retry')}
               </Text>
             </Button>
             <Button variant="Critical" onClick={ignore} fill="Soft">
               <Text as="span" size="B400">
-                Continue
+                {t('ClientConfig.continue')}
               </Text>
             </Button>
           </Box>
