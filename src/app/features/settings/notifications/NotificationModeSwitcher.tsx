@@ -21,6 +21,7 @@ import {
   Text,
 } from 'folds';
 import React, { MouseEventHandler, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import { PushRule } from 'neurone/lib/api/types';
 import { NotificationMode, useNotificationActionsMode } from '../../../hooks/useNotificationMode';
@@ -30,15 +31,17 @@ import { AsyncStatus, useAsyncCallback } from '../../../hooks/useAsyncCallback';
 export const useNotificationModes = (): NotificationMode[] =>
   useMemo(() => [NotificationMode.NotifyLoud, NotificationMode.Notify, NotificationMode.OFF], []);
 
-const useNotificationModeStr = (): Record<NotificationMode, string> =>
-  useMemo(
+const useNotificationModeStr = (): Record<NotificationMode, string> => {
+  const { t } = useTranslation();
+  return useMemo(
     () => ({
-      [NotificationMode.OFF]: 'Disable',
-      [NotificationMode.Notify]: 'Notify Silent',
-      [NotificationMode.NotifyLoud]: 'Notify Loud',
+      [NotificationMode.OFF]: t('Settings.NotificationMode.off'),
+      [NotificationMode.Notify]: t('Settings.NotificationMode.notifySilent'),
+      [NotificationMode.NotifyLoud]: t('Settings.NotificationMode.notifyLoud'),
     }),
-    []
+    [t]
   );
+};
 
 type NotificationModeSwitcherProps = {
   pushRule: PushRule;

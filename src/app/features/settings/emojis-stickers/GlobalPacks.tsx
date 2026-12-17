@@ -31,6 +31,7 @@ import {
   Chip,
 } from 'folds';
 import FocusTrap from 'focus-trap-react';
+import { useTranslation } from 'react-i18next';
 import { useAtomValue } from 'jotai';
 import { putAccountData } from 'neurone/lib/api/matrix/client/v3/user';
 import { parseMatrixResp } from 'neurone/lib/matrix-request';
@@ -65,6 +66,7 @@ function GlobalPackSelector({
   useAuthentication: boolean;
   onSelect: (addresses: PackAddress[]) => void;
 }) {
+  const { t } = useTranslation();
   const ct = useClient();
 
   const getRoomHeroes = useRoomHeroes();
@@ -123,7 +125,7 @@ function GlobalPackSelector({
       <Header size="400" variant="Surface" style={{ padding: `0 ${config.space.S300}` }}>
         <Box grow="Yes">
           <Text size="L400" truncate>
-            Room Packs
+            {t('Settings.GlobalPacks.room_packs')}
           </Text>
         </Box>
         <Box shrink="No">
@@ -133,7 +135,7 @@ function GlobalPackSelector({
             outlined={hasSelected}
             onClick={() => onSelect(selected)}
           >
-            <Text size="B300">{hasSelected ? 'Save' : 'Close'}</Text>
+            <Text size="B300">{hasSelected ? t('Common.save') : t('Common.close')}</Text>
           </Chip>
         </Box>
       </Header>
@@ -165,7 +167,7 @@ function GlobalPackSelector({
                 <Box key={roomId} direction="Column" gap="100">
                   <Box alignItems="Center">
                     <Box grow="Yes">
-                      <Text size="L400">{getRoomName(roomId) ?? 'Unknown'}</Text>
+                      <Text size="L400">{getRoomName(roomId) ?? t('Settings.GlobalPacks.unknown')}</Text>
                     </Box>
                     <Box shrink="No">
                       <Chip
@@ -179,7 +181,11 @@ function GlobalPackSelector({
                           addSelected(roomPackAddresses);
                         }}
                       >
-                        <Text size="B300">{allSelected ? 'Unselect All' : 'Select All'}</Text>
+                        <Text size="B300">
+                          {allSelected
+                            ? t('Settings.GlobalPacks.unselect_all')
+                            : t('Settings.GlobalPacks.select_all')}
+                        </Text>
                       </Chip>
                     </Box>
                   </Box>
@@ -201,7 +207,7 @@ function GlobalPackSelector({
                         gap="400"
                       >
                         <SettingTile
-                          title={pack.meta.name ?? 'Unknown'}
+                          title={pack.meta.name ?? t('Settings.GlobalPacks.unknown')}
                           description={<span className={LineClamp2}>{pack.meta.attribution}</span>}
                           before={
                             <Box alignItems="Center" gap="300">
@@ -249,10 +255,10 @@ function GlobalPackSelector({
                   }}
                 >
                   <Text size="H5" align="Center">
-                    No Packs
+                    {t('Settings.GlobalPacks.no_packs')}
                   </Text>
                   <Text size="T200" align="Center">
-                    Pack from rooms will appear here. You do not have any room with packs yet.
+                    {t('Settings.GlobalPacks.no_packs_description')}
                   </Text>
                 </Box>
               </SequenceCard>
@@ -268,6 +274,7 @@ type GlobalPacksProps = {
   onViewPack: (imagePack: ImagePack) => void;
 };
 export function GlobalPacks({ onViewPack }: GlobalPacksProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const globalPacksResult = useGlobalImagePacks();
@@ -381,7 +388,7 @@ export function GlobalPacks({ onViewPack }: GlobalPacksProps) {
         <SettingTile
           title={
             <span style={{ textDecoration: removed ? 'line-through' : undefined }}>
-              {pack.meta.name ?? 'Unknown'}
+              {pack.meta.name ?? t('Settings.GlobalPacks.unknown')}
             </span>
           }
           description={<span className={LineClamp2}>{pack.meta.attribution}</span>}
@@ -429,7 +436,7 @@ export function GlobalPacks({ onViewPack }: GlobalPacksProps) {
                 outlined
                 onClick={() => onViewPack(pack)}
               >
-                <Text size="B300">View</Text>
+                <Text size="B300">{t('Settings.GlobalPacks.view')}</Text>
               </Button>
             )
           }
@@ -441,7 +448,7 @@ export function GlobalPacks({ onViewPack }: GlobalPacksProps) {
   return (
     <>
       <Box direction="Column" gap="100">
-        <Text size="L400">Favorite Packs</Text>
+        <Text size="L400">{t('Settings.GlobalPacks.favorite_packs')}</Text>
         <SequenceCard
           className={SequenceCardStyle}
           variant="SurfaceVariant"
@@ -449,8 +456,8 @@ export function GlobalPacks({ onViewPack }: GlobalPacksProps) {
           gap="400"
         >
           <SettingTile
-            title="Select Pack"
-            description="Pick emojis and stickers pack from rooms to use in all rooms."
+            title={t('Settings.GlobalPacks.select_pack')}
+            description={t('Settings.GlobalPacks.select_pack_description')}
             after={
               <>
                 <Button
@@ -461,7 +468,7 @@ export function GlobalPacks({ onViewPack }: GlobalPacksProps) {
                   radii="300"
                   outlined
                 >
-                  <Text size="B300">Select</Text>
+                  <Text size="B300">{t('Settings.GlobalPacks.select')}</Text>
                 </Button>
                 <PopOut
                   anchor={menuCords}
@@ -523,11 +530,11 @@ export function GlobalPacks({ onViewPack }: GlobalPacksProps) {
             <Box grow="Yes" direction="Column">
               {applyState.status === AsyncStatus.Error ? (
                 <Text size="T200">
-                  <b>Failed to apply changes! Please try again.</b>
+                  <b>{t('Settings.GlobalPacks.apply_failed')}</b>
                 </Text>
               ) : (
                 <Text size="T200">
-                  <b>Changes saved! Apply when ready.</b>
+                  <b>{t('Settings.GlobalPacks.changes_saved')}</b>
                 </Text>
               )}
             </Box>
@@ -540,7 +547,7 @@ export function GlobalPacks({ onViewPack }: GlobalPacksProps) {
                 disabled={applyingChanges}
                 onClick={resetChanges}
               >
-                <Text size="B300">Reset</Text>
+                <Text size="B300">{t('Settings.GlobalPacks.reset')}</Text>
               </Button>
               <Button
                 size="300"
@@ -550,7 +557,7 @@ export function GlobalPacks({ onViewPack }: GlobalPacksProps) {
                 before={applyingChanges && <Spinner variant="Success" fill="Solid" size="100" />}
                 onClick={applyChanges}
               >
-                <Text size="B300">Apply Changes</Text>
+                <Text size="B300">{t('Settings.GlobalPacks.apply_changes')}</Text>
               </Button>
             </Box>
           </Box>

@@ -25,6 +25,7 @@ import {
   OverlayCenter,
 } from 'folds';
 import FocusTrap from 'focus-trap-react';
+import { useTranslation } from 'react-i18next';
 import { Device } from 'neurone/lib/api/types';
 import { putDevice } from 'neurone/lib/api/matrix/client/v3/devices';
 import { parseMatrixResp } from 'neurone/lib/matrix-request';
@@ -53,17 +54,18 @@ export function DeviceTilePlaceholder() {
 }
 
 function DeviceActiveTime({ ts }: { ts: number }) {
+  const { t } = useTranslation();
   const [hour24Clock] = useSetting('hour24Clock');
   const [dateFormatString] = useSetting('dateFormatString');
 
   return (
     <Text className={BreakWord} size="T200">
       <Text size="Inherit" as="span" priority="300">
-        {'Last activity: '}
+        {t('Settings.DeviceTile.last_activity')}
       </Text>
       <>
-        {today(ts) && 'Today'}
-        {yesterday(ts) && 'Yesterday'}
+        {today(ts) && t('Settings.DeviceTile.today')}
+        {yesterday(ts) && t('Settings.DeviceTile.yesterday')}
         {!today(ts) && !yesterday(ts) && timeDayMonYear(ts, dateFormatString)}{' '}
         {timeHourMinute(ts, hour24Clock)}
       </>
@@ -72,16 +74,17 @@ function DeviceActiveTime({ ts }: { ts: number }) {
 }
 
 function DeviceDetails({ device }: { device: Device }) {
+  const { t } = useTranslation();
   return (
     <>
       {typeof device.device_id === 'string' && (
         <Text className={BreakWord} size="T200" priority="300">
-          Device ID: <i>{device.device_id}</i>
+          {t('Settings.DeviceTile.device_id')} <i>{device.device_id}</i>
         </Text>
       )}
       {typeof device.last_seen_ip === 'string' && (
         <Text className={BreakWord} size="T200" priority="300">
-          IP Address: <i>{device.last_seen_ip}</i>
+          {t('Settings.DeviceTile.ip_address')} <i>{device.last_seen_ip}</i>
         </Text>
       )}
     </>
@@ -89,15 +92,16 @@ function DeviceDetails({ device }: { device: Device }) {
 }
 
 export function DeviceKeyDetails() {
+  const { t } = useTranslation();
   const ct = useClient();
 
   return (
     <>
       <Text className={BreakWord} size="T200" priority="300">
-        Encryption Key: <i>{ct.machine.getEncryptionKey()}</i>
+        {t('Settings.DeviceTile.encryption_key')} <i>{ct.machine.getEncryptionKey()}</i>
       </Text>
       <Text className={BreakWord} size="T200" priority="300">
-        Singing Key: <i>{ct.machine.getSigningKey()}</i>
+        {t('Settings.DeviceTile.signing_key')} <i>{ct.machine.getSigningKey()}</i>
       </Text>
     </>
   );
@@ -110,6 +114,7 @@ type DeviceRenameProps = {
   refreshDeviceList: () => Promise<void>;
 };
 function DeviceRename({ device, onCancel, onRename, refreshDeviceList }: DeviceRenameProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const alive = useAlive();
 
@@ -176,7 +181,7 @@ function DeviceRename({ device, onCancel, onRename, refreshDeviceList }: DeviceR
             disabled={renaming}
             before={renaming && <Spinner size="100" variant="Success" fill="Solid" />}
           >
-            <Text size="B300">Save</Text>
+            <Text size="B300">{t('Common.save')}</Text>
           </Button>
           <IconButton
             type="button"
@@ -186,7 +191,7 @@ function DeviceRename({ device, onCancel, onRename, refreshDeviceList }: DeviceR
             fill="Soft"
             onClick={onCancel}
             disabled={renaming}
-            aria-label="Cancel"
+            aria-label={t('Common.cancel')}
           >
             <Icon size="400" src={Icons.Cross} />
           </IconButton>
@@ -194,7 +199,9 @@ function DeviceRename({ device, onCancel, onRename, refreshDeviceList }: DeviceR
       </Box>
       {renameState.status === AsyncStatus.Error && (
         <Text size="T200" style={{ color: color.Critical.Main }}>
-          {renameState.error instanceof Error ? renameState.error.message : 'Unknown Error'}
+          {renameState.error instanceof Error
+            ? renameState.error.message
+            : t('Settings.DeviceTile.unknown_error')}
         </Text>
       )}
     </Box>
@@ -202,6 +209,7 @@ function DeviceRename({ device, onCancel, onRename, refreshDeviceList }: DeviceR
 }
 
 export function DeviceLogoutBtn() {
+  const { t } = useTranslation();
   const [prompt, setPrompt] = useState(false);
 
   const handleClose = () => setPrompt(false);
@@ -209,7 +217,7 @@ export function DeviceLogoutBtn() {
   return (
     <>
       <Chip variant="Secondary" fill="Soft" radii="Pill" onClick={() => setPrompt(true)}>
-        <Text size="B300">Logout</Text>
+        <Text size="B300">{t('Settings.DeviceTile.logout')}</Text>
       </Chip>
       {prompt && (
         <Overlay open backdrop={<OverlayBackdrop />}>
@@ -242,6 +250,7 @@ export function DeviceDeleteBtn({
   onDeleteToggle,
   disabled,
 }: DeviceDeleteBtnProps) {
+  const { t } = useTranslation();
   return deleted ? (
     <Chip
       variant="Critical"
@@ -250,7 +259,7 @@ export function DeviceDeleteBtn({
       onClick={() => onDeleteToggle(deviceId)}
       disabled={disabled}
     >
-      <Text size="B300">Undo</Text>
+      <Text size="B300">{t('Settings.DeviceTile.undo')}</Text>
     </Chip>
   ) : (
     <Chip
@@ -281,6 +290,7 @@ export function DeviceTile({
   options,
   children,
 }: DeviceTileProps) {
+  const { t } = useTranslation();
   const activeTs = device.last_seen_ts;
   const [details, setDetails] = useState(false);
   const [edit, setEdit] = useState(false);
@@ -312,7 +322,7 @@ export function DeviceTile({
                 onClick={() => setEdit(true)}
                 disabled={disabled}
               >
-                <Text size="B300">Edit</Text>
+                <Text size="B300">{t('Common.edit')}</Text>
               </Chip>
             )}
           </Box>

@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { MouseEventHandler, useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Button,
   color,
@@ -36,16 +37,19 @@ import { RoomPermissionsAPI } from '../../../hooks/useRoomPermissions';
 import { useClient } from '../../../hooks/useClient';
 import { useObservableValue } from '../../../hooks/useObservableValue';
 
-const useVisibilityStr = (): Record<HistoryVisibility, string> =>
-  useMemo(
+const useVisibilityStr = (): Record<HistoryVisibility, string> => {
+  const { t } = useTranslation();
+
+  return useMemo(
     () => ({
-      invited: 'After Invite',
-      joined: 'After Join',
-      shared: 'All Messages',
-      world_readable: 'All Messages (Guests)',
+      invited: t('CommonSettings.HistoryVisibility.invited'),
+      joined: t('CommonSettings.HistoryVisibility.joined'),
+      shared: t('CommonSettings.HistoryVisibility.shared'),
+      world_readable: t('CommonSettings.HistoryVisibility.world_readable'),
     }),
-    []
+    [t]
   );
+};
 
 const useVisibilityMenu = (): HistoryVisibility[] =>
   useMemo(() => ['invited', 'joined', 'shared', 'world_readable'], []);
@@ -54,6 +58,7 @@ type RoomHistoryVisibilityProps = {
   permissions: RoomPermissionsAPI;
 };
 export function RoomHistoryVisibility({ permissions }: RoomHistoryVisibilityProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
 
@@ -104,8 +109,8 @@ export function RoomHistoryVisibility({ permissions }: RoomHistoryVisibilityProp
       gap="400"
     >
       <SettingTile
-        title="Message History Visibility"
-        description="Changes to history visibility will only apply to future messages. The visibility of existing history will have no effect."
+        title={t('CommonSettings.HistoryVisibility.title')}
+        description={t('CommonSettings.HistoryVisibility.desc')}
         after={
           <PopOut
             anchor={menuAnchor}
@@ -164,7 +169,9 @@ export function RoomHistoryVisibility({ permissions }: RoomHistoryVisibilityProp
       >
         {submitState.status === AsyncStatus.Error && (
           <Text style={{ color: color.Critical.Main }} size="T200">
-            {submitState.error instanceof Error ? submitState.error.message : 'Unknown Error'}
+            {submitState.error instanceof Error
+              ? submitState.error.message
+              : t('CommonSettings.HistoryVisibility.unknown_error')}
           </Text>
         )}
       </SettingTile>

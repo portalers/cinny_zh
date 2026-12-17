@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useCallback, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { color, Text } from 'folds';
 import { useAtomValue } from 'jotai';
 import { putStateEvent } from 'neurone/lib/api/matrix/client/v3/rooms';
@@ -49,6 +50,7 @@ type RoomJoinRulesProps = {
   permissions: RoomPermissionsAPI;
 };
 export function RoomJoinRules({ permissions }: RoomJoinRulesProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
 
@@ -146,11 +148,15 @@ export function RoomJoinRules({ permissions }: RoomJoinRulesProps) {
       gap="400"
     >
       <SettingTile
-        title={ct.spaceRooms.read.has(roomId) ? 'Space Access' : 'Room Access'}
+        title={
+          ct.spaceRooms.read.has(roomId)
+            ? t('CommonSettings.JoinRules.space_access')
+            : t('CommonSettings.JoinRules.room_access')
+        }
         description={
           ct.spaceRooms.read.has(roomId)
-            ? 'Change how people can join the space.'
-            : 'Change how people can join the room.'
+            ? t('CommonSettings.JoinRules.space_desc')
+            : t('CommonSettings.JoinRules.room_desc')
         }
         after={
           <JoinRulesSwitcher
@@ -166,7 +172,9 @@ export function RoomJoinRules({ permissions }: RoomJoinRulesProps) {
       >
         {submitState.status === AsyncStatus.Error && (
           <Text style={{ color: color.Critical.Main }} size="T200">
-            {submitState.error instanceof Error ? submitState.error.message : 'Unknown Error'}
+            {submitState.error instanceof Error
+              ? submitState.error.message
+              : t('CommonSettings.JoinRules.unknown_error')}
           </Text>
         )}
       </SettingTile>

@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { ChangeEventHandler, FormEventHandler, useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Button, Chip, Icon, IconButton, Icons, Input, Spinner, Text, config } from 'folds';
 import { putAccountData } from 'neurone/lib/api/matrix/client/v3/user';
 import { SequenceCard } from '../../../components/sequence-card';
@@ -21,6 +22,7 @@ import { useClient } from '../../../hooks/useClient';
 import { AccountDataType } from '../../../../types/matrix/accountData';
 
 function IgnoreUserInput({ userList }: { userList: string[] }) {
+  const { t } = useTranslation();
   const ct = useClient();
   const [userId, setUserId] = useState<string>('');
   const alive = useAlive();
@@ -104,7 +106,7 @@ function IgnoreUserInput({ userList }: { userList: string[] }) {
         disabled={ignoring}
       >
         {ignoring && <Spinner variant="Secondary" size="300" />}
-        <Text size="B400">Block</Text>
+        <Text size="B400">{t('Settings.IgnoredUsers.block')}</Text>
       </Button>
     </Box>
   );
@@ -150,12 +152,13 @@ function IgnoredUserChip({ userId, userList }: { userId: string; userList: strin
 }
 
 export function IgnoredUserList() {
+  const { t } = useTranslation();
   const ignoredUsers = useIgnoredUsers();
 
   return (
     <Box direction="Column" gap="100">
       <Box alignItems="Center" justifyContent="SpaceBetween" gap="200">
-        <Text size="L400">Blocked Users</Text>
+        <Text size="L400">{t('Settings.IgnoredUsers.blockedUsers')}</Text>
       </Box>
       <SequenceCard
         className={SequenceCardStyle}
@@ -164,14 +167,14 @@ export function IgnoredUserList() {
         gap="400"
       >
         <SettingTile
-          title="Select User"
-          description="Prevent receiving messages or invites from user by adding their userId."
+          title={t('Settings.IgnoredUsers.selectUser')}
+          description={t('Settings.IgnoredUsers.selectUserDescription')}
         >
           <Box direction="Column" gap="300">
             <IgnoreUserInput userList={ignoredUsers} />
             {ignoredUsers.length > 0 && (
               <Box direction="Inherit" gap="100">
-                <Text size="L400">Users</Text>
+                <Text size="L400">{t('Settings.IgnoredUsers.users')}</Text>
                 <Box wrap="Wrap" gap="200">
                   {ignoredUsers.map((userId) => (
                     <IgnoredUserChip key={userId} userId={userId} userList={ignoredUsers} />

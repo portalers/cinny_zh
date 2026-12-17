@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { FormEventHandler, useCallback, useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import {
   Badge,
   Box,
@@ -47,6 +48,7 @@ type RoomPublishedAddressesProps = {
 };
 
 export function RoomPublishedAddresses({ permissions }: RoomPublishedAddressesProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
 
@@ -69,20 +71,19 @@ export function RoomPublishedAddresses({ permissions }: RoomPublishedAddressesPr
       gap="400"
     >
       <SettingTile
-        title="Published Addresses"
+        title={t('CommonSettings.Address.published_addresses')}
         description={
-          <span>
-            If access is <b>Public</b>, Published addresses will be used to join by anyone.
-          </span>
+          <Trans
+            i18nKey="CommonSettings.Address.published_desc"
+            components={{ b: <b /> }}
+          />
         }
       />
       <CutoutCard variant="Surface" style={{ padding: config.space.S300 }}>
         {publishedAliases.length === 0 ? (
           <Box direction="Column" gap="100">
-            <Text size="L400">No Addresses</Text>
-            <Text size="T200">
-              To publish an address, it needs to be set as a local address first
-            </Text>
+            <Text size="L400">{t('CommonSettings.Address.no_addresses')}</Text>
+            <Text size="T200">{t('CommonSettings.Address.publish_hint')}</Text>
           </Box>
         ) : (
           <Box direction="Column" gap="300">
@@ -94,7 +95,7 @@ export function RoomPublishedAddresses({ permissions }: RoomPublishedAddressesPr
                   </Text>
                   {alias === canonicalAlias && (
                     <Badge variant="Success" fill="Solid" size="500">
-                      <Text size="L400">Main</Text>
+                      <Text size="L400">{t('CommonSettings.Address.main')}</Text>
                     </Badge>
                   )}
                 </Box>
@@ -108,7 +109,7 @@ export function RoomPublishedAddresses({ permissions }: RoomPublishedAddressesPr
                         disabled={loading}
                         onClick={() => setMain(undefined)}
                       >
-                        <Text size="B300">Unset Main</Text>
+                        <Text size="B300">{t('CommonSettings.Address.unset_main')}</Text>
                       </Chip>
                     ) : (
                       <Chip
@@ -118,7 +119,7 @@ export function RoomPublishedAddresses({ permissions }: RoomPublishedAddressesPr
                         disabled={loading}
                         onClick={() => setMain(alias)}
                       >
-                        <Text size="B300">Set Main</Text>
+                        <Text size="B300">{t('CommonSettings.Address.set_main')}</Text>
                       </Chip>
                     )}
                   </Box>
@@ -128,7 +129,9 @@ export function RoomPublishedAddresses({ permissions }: RoomPublishedAddressesPr
 
             {mainState.status === AsyncStatus.Error && (
               <Text size="T200" style={{ color: color.Critical.Main }}>
-                {mainState.error instanceof Error ? mainState.error.message : 'Unknown Error'}
+                {mainState.error instanceof Error
+                  ? mainState.error.message
+                  : t('CommonSettings.Address.unknown_error')}
               </Text>
             )}
           </Box>
@@ -139,6 +142,7 @@ export function RoomPublishedAddresses({ permissions }: RoomPublishedAddressesPr
 }
 
 function LocalAddressInput({ addLocalAlias }: { addLocalAlias: (alias: string) => Promise<void> }) {
+  const { t } = useTranslation();
   const ct = useClient();
   const { userId } = ct.session;
   const server = getMxIdServer(userId);
@@ -191,13 +195,15 @@ function LocalAddressInput({ addLocalAlias }: { addLocalAlias: (alias: string) =
             disabled={adding}
             before={adding && <Spinner size="100" variant="Success" fill="Solid" />}
           >
-            <Text size="B400">Save</Text>
+            <Text size="B400">{t('Common.save')}</Text>
           </Button>
         </Box>
       </Box>
       {addState.status === AsyncStatus.Error && (
         <Text style={{ color: color.Critical.Main }} size="T200">
-          {addState.error instanceof Error ? addState.error.message : 'Unknown Error'}
+          {addState.error instanceof Error
+            ? addState.error.message
+            : t('CommonSettings.Address.unknown_error')}
         </Text>
       )}
     </Box>
@@ -213,6 +219,7 @@ function LocalAddressesList({
   removeLocalAlias: (alias: string) => Promise<void>;
   canEditCanonical?: boolean;
 }) {
+  const { t } = useTranslation();
   const roomId = useRoom();
   const alive = useAlive();
 
@@ -281,7 +288,9 @@ function LocalAddressesList({
       {selectedAliases.length > 0 && (
         <Box gap="200">
           <Box grow="Yes">
-            <Text size="L400">{selectedAliases.length} Selected</Text>
+            <Text size="L400">
+              {t('CommonSettings.Address.selected_count', { count: selectedAliases.length })}
+            </Text>
           </Box>
           <Box shrink="No" gap="Inherit">
             {canEditCanonical &&
@@ -297,7 +306,7 @@ function LocalAddressesList({
                     )
                   }
                 >
-                  <Text size="B300">Unpublish</Text>
+                  <Text size="B300">{t('CommonSettings.Address.unpublish')}</Text>
                 </Chip>
               ) : (
                 <Chip
@@ -311,7 +320,7 @@ function LocalAddressesList({
                     )
                   }
                 >
-                  <Text size="B300">Publish</Text>
+                  <Text size="B300">{t('CommonSettings.Address.publish')}</Text>
                 </Chip>
               ))}
             <Chip
@@ -325,7 +334,7 @@ function LocalAddressesList({
                 )
               }
             >
-              <Text size="B300">Delete</Text>
+              <Text size="B300">{t('CommonSettings.Address.delete')}</Text>
             </Chip>
           </Box>
         </Box>
@@ -353,7 +362,7 @@ function LocalAddressesList({
             <Box shrink="No" gap="100">
               {published && (
                 <Badge variant="Success" fill="Soft" size="500">
-                  <Text size="L400">Published</Text>
+                  <Text size="L400">{t('CommonSettings.Address.published')}</Text>
                 </Badge>
               )}
             </Box>
@@ -362,7 +371,7 @@ function LocalAddressesList({
       })}
       {error && (
         <Text size="T200" style={{ color: color.Critical.Main }}>
-          {error instanceof Error ? error.message : 'Unknown Error'}
+          {error instanceof Error ? error.message : t('CommonSettings.Address.unknown_error')}
         </Text>
       )}
     </Box>
@@ -370,6 +379,7 @@ function LocalAddressesList({
 }
 
 export function RoomLocalAddresses({ permissions }: { permissions: RoomPermissionsAPI }) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
 
@@ -390,8 +400,8 @@ export function RoomLocalAddresses({ permissions }: { permissions: RoomPermissio
       gap="400"
     >
       <SettingTile
-        title="Local Addresses"
-        description="Set local address so users can join through your homeserver."
+        title={t('CommonSettings.Address.local_addresses')}
+        description={t('CommonSettings.Address.local_addresses_desc')}
         after={
           <Button
             type="button"
@@ -406,7 +416,9 @@ export function RoomLocalAddresses({ permissions }: { permissions: RoomPermissio
             }
           >
             <Text as="span" size="B300" truncate>
-              {expand ? 'Collapse' : 'Expand'}
+              {expand
+                ? t('CommonSettings.Address.collapse')
+                : t('CommonSettings.Address.expand')}
             </Text>
           </Button>
         }
@@ -416,13 +428,13 @@ export function RoomLocalAddresses({ permissions }: { permissions: RoomPermissio
           {localAliasesState.status === AsyncStatus.Loading && (
             <Box gap="100">
               <Spinner variant="Secondary" size="100" />
-              <Text size="T200">Loading...</Text>
+              <Text size="T200">{t('Common.loading')}</Text>
             </Box>
           )}
           {localAliasesState.status === AsyncStatus.Success &&
             (localAliasesState.data.length === 0 ? (
               <Box direction="Column" gap="100">
-                <Text size="L400">No Addresses</Text>
+                <Text size="L400">{t('CommonSettings.Address.no_addresses')}</Text>
               </Box>
             ) : (
               <LocalAddressesList
@@ -436,7 +448,7 @@ export function RoomLocalAddresses({ permissions }: { permissions: RoomPermissio
               <Text size="T200" style={{ color: color.Critical.Main }}>
                 {localAliasesState.error instanceof Error
                   ? localAliasesState.error.message
-                  : 'Unkonw Error'}
+                  : t('CommonSettings.Address.unknown_error')}
               </Text>
             </Box>
           )}

@@ -17,6 +17,7 @@ import React, {
   useMemo,
   ChangeEventHandler,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Text,
@@ -95,16 +96,20 @@ import { getMxIdLocalPart } from '../../../utils/matrix';
 import { getMemberSort } from '../../../hooks/useMemberSort';
 
 const useTypeFilter = () => {
+  const { t } = useTranslation();
   const typeFilter: { label: string; types: string[] }[] = useMemo(
     () => [
-      { label: 'Members', types: ['m.room.member'] },
+      { label: t('CommonSettings.Activity.type_members'), types: ['m.room.member'] },
       {
-        label: 'Room details',
+        label: t('CommonSettings.Activity.type_room_details'),
         types: ['m.room.name', 'm.room.topic', 'm.room.avatar', 'm.room.canonical_alias'],
       },
-      { label: 'Permissions', types: ['m.room.power_levels'] },
       {
-        label: 'Access & privacy',
+        label: t('CommonSettings.Activity.type_permissions'),
+        types: ['m.room.power_levels'],
+      },
+      {
+        label: t('CommonSettings.Activity.type_access_privacy'),
         types: [
           'm.room.join_rules',
           'm.room.history_visibility',
@@ -113,12 +118,21 @@ const useTypeFilter = () => {
           'm.room.server_acl',
         ],
       },
-      { label: 'Pinned messages', types: ['m.room.pinned_events'] },
-      { label: 'Removed messages', types: ['m.room.redaction'] },
-      { label: 'Spaces', types: ['m.space.child', 'm.space.parent'] },
-      { label: 'Created & upgraded', types: ['m.room.create', 'm.room.tombstone'] },
+      {
+        label: t('CommonSettings.Activity.type_pinned_messages'),
+        types: ['m.room.pinned_events'],
+      },
+      {
+        label: t('CommonSettings.Activity.type_removed_messages'),
+        types: ['m.room.redaction'],
+      },
+      { label: t('CommonSettings.Activity.type_spaces'), types: ['m.space.child', 'm.space.parent'] },
+      {
+        label: t('CommonSettings.Activity.type_created_upgraded'),
+        types: ['m.room.create', 'm.room.tombstone'],
+      },
     ],
-    []
+    [t]
   );
 
   return typeFilter;
@@ -135,6 +149,7 @@ type FilterChipProps = {
 };
 
 function FilterChip({ title, icon, label, options, onClear }: FilterChipProps) {
+  const { t } = useTranslation();
   const count = options.filter((o) => o.selected).length;
 
   return (
@@ -171,7 +186,7 @@ function FilterChip({ title, icon, label, options, onClear }: FilterChipProps) {
                   {count > 0 && (
                     <Chip onClick={onClear} variant="Critical" radii="Pill" outlined>
                       <Text as="span" size="L400">
-                        Clear
+                        {t('CommonSettings.Activity.clear')}
                       </Text>
                     </Chip>
                   )}
@@ -239,6 +254,7 @@ function SenderFilterChip({
   senders: string[];
   onSendersChange: (senders: string[]) => void;
 }) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const membersAPI = useRoomMembersAPI();
@@ -315,7 +331,7 @@ function SenderFilterChip({
         }
       >
         <Text as="span" size="L400">
-          By User
+          {t('CommonSettings.Activity.by_user')}
         </Text>
       </Chip>
       {anchor && (
@@ -337,7 +353,7 @@ function SenderFilterChip({
             >
               <Menu>
                 <Box style={{ padding: config.space.S200 }} direction="Column" gap="100">
-                  <Text size="L400">Members</Text>
+                  <Text size="L400">{t('CommonSettings.Activity.members')}</Text>
                   <Box grow="Yes" direction="Column" gap="100">
                     <Input
                       before={<Icon size="50" src={Icons.Search} />}
@@ -345,7 +361,7 @@ function SenderFilterChip({
                       variant="Background"
                       radii="300"
                       outlined
-                      placeholder="Search"
+                      placeholder={t('Common.search')}
                       onChange={handleInputChange}
                       style={{ paddingRight: config.space.S200 }}
                       after={
@@ -383,7 +399,7 @@ function SenderFilterChip({
                     >
                       {vItems.length === 0 ? (
                         <Text style={{ padding: config.space.S400 }} size="L400" align="Center">
-                          No Members
+                          {t('CommonSettings.Activity.no_members')}
                         </Text>
                       ) : (
                         vItems.map((vItem) => {
@@ -466,7 +482,7 @@ function SenderFilterChip({
                         onClick={() => onSendersChange([])}
                       >
                         <Text as="span" size="B300">
-                          Clear ({senders.length})
+                          {t('CommonSettings.Activity.clear_count', { count: senders.length })}
                         </Text>
                       </Button>
                     </Box>
@@ -489,6 +505,7 @@ type ActivityFilterProps = {
 };
 
 function ActivityFilter({ types, onTypesChange, senders, onSendersChange }: ActivityFilterProps) {
+  const { t } = useTranslation();
   const typeFilter = useTypeFilter();
 
   const typeOptions: FilterOption[] = typeFilter.map((group) => {
@@ -507,12 +524,12 @@ function ActivityFilter({ types, onTypesChange, senders, onSendersChange }: Acti
 
   return (
     <Box direction="Column" gap="100">
-      <Text size="L400">Filter</Text>
+      <Text size="L400">{t('CommonSettings.Activity.filter')}</Text>
       <Box gap="200">
         <FilterChip
-          title="Activity Types"
+          title={t('CommonSettings.Activity.activity_types')}
           icon={Icons.Filter}
-          label="By Type"
+          label={t('CommonSettings.Activity.by_type')}
           options={typeOptions}
           onClear={() => onTypesChange(undefined)}
         />
@@ -527,6 +544,7 @@ type ActivityProps = {
   requestClose: () => void;
 };
 export function Activity({ initialSenders, requestClose }: ActivityProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
 
@@ -598,7 +616,7 @@ export function Activity({ initialSenders, requestClose }: ActivityProps) {
         <Box grow="Yes" gap="200">
           <Box grow="Yes" alignItems="Center" gap="200">
             <Text size="H3" truncate>
-              Activity
+              {t('CommonSettings.Activity.title')}
             </Text>
           </Box>
           <Box shrink="No">

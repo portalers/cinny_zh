@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import React, { useCallback, useState } from 'react';
 import { Box, Button, config, Menu, Spinner, Text } from 'folds';
+import { useTranslation } from 'react-i18next';
 import { MatrixResponseResult, parseMatrixResp } from 'neurone/lib/matrix-request';
 import { Device } from 'neurone/lib/api/types';
 import { postDeleteDevices } from 'neurone/lib/api/matrix/client/v3/deleteDevices';
@@ -33,6 +34,7 @@ type OtherDevicesProps = {
   showVerification?: boolean;
 };
 export function OtherDevices({ devices, refreshDeviceList, showVerification }: OtherDevicesProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const authMetadata = useAuthMetadata();
   const accountManagementActions = useAccountManagementActions();
@@ -123,7 +125,7 @@ export function OtherDevices({ devices, refreshDeviceList, showVerification }: O
   return devices.length > 0 ? (
     <>
       <Box direction="Column" gap="100">
-        <Text size="L400">Others</Text>
+        <Text size="L400">{t('Settings.OtherDevices.title')}</Text>
         {authMetadata && (
           <SequenceCard
             className={SequenceCardStyle}
@@ -132,8 +134,8 @@ export function OtherDevices({ devices, refreshDeviceList, showVerification }: O
             gap="400"
           >
             <SettingTile
-              title="Device Dashboard"
-              description="Manage your devices on OIDC dashboard."
+              title={t('Settings.OtherDevices.device_dashboard')}
+              description={t('Settings.OtherDevices.device_dashboard_description')}
               after={
                 <Button
                   size="300"
@@ -143,7 +145,7 @@ export function OtherDevices({ devices, refreshDeviceList, showVerification }: O
                   outlined
                   onClick={handleDashboardOIDC}
                 >
-                  <Text size="B300">Open</Text>
+                  <Text size="B300">{t('Settings.OtherDevices.open')}</Text>
                 </Button>
               }
             />
@@ -214,15 +216,17 @@ export function OtherDevices({ devices, refreshDeviceList, showVerification }: O
               {deleteError || deleteMatrixError ? (
                 <Text size="T200">
                   <b>
-                    Failed to logout devices! Please try again.{' '}
+                    {t('Settings.OtherDevices.delete_failed')}{' '}
                     {deleteError instanceof Error
                       ? deleteError.message
-                      : deleteMatrixError?.data.error ?? 'Unkonwn Error'}
+                      : deleteMatrixError?.data.error ?? t('Settings.OtherDevices.unknown_error')}
                   </b>
                 </Text>
               ) : (
                 <Text size="T200">
-                  <b>Logout from selected devices. ({deleted.size} selected)</b>
+                  <b>
+                    {t('Settings.OtherDevices.logout_selected', { count: deleted.size })}
+                  </b>
                 </Text>
               )}
               {authData && (
@@ -231,7 +235,7 @@ export function OtherDevices({ devices, refreshDeviceList, showVerification }: O
                   onCancel={handleCancelAuth}
                   unsupported={() => (
                     <Text size="T200">
-                      Authentication steps to perform this action are not supported by client.
+                      {t('Settings.OtherDevices.unsupported_auth_steps')}
                     </Text>
                   )}
                 >
@@ -255,7 +259,7 @@ export function OtherDevices({ devices, refreshDeviceList, showVerification }: O
                 disabled={deleting}
                 onClick={handleCancelDelete}
               >
-                <Text size="B300">Cancel</Text>
+                <Text size="B300">{t('Common.cancel')}</Text>
               </Button>
               <Button
                 size="300"
@@ -265,7 +269,7 @@ export function OtherDevices({ devices, refreshDeviceList, showVerification }: O
                 before={deleting && <Spinner variant="Critical" fill="Solid" size="100" />}
                 onClick={() => deleteDevices()}
               >
-                <Text size="B300">Logout</Text>
+                <Text size="B300">{t('Settings.OtherDevices.logout')}</Text>
               </Button>
             </Box>
           </Box>

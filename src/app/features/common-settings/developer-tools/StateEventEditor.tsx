@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { FormEventHandler, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Text,
@@ -50,6 +51,7 @@ type StateEventEditProps = {
   requestClose: () => void;
 };
 function StateEventEdit({ type, stateKey, content, requestClose }: StateEventEditProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const alive = useAlive();
@@ -137,7 +139,7 @@ function StateEventEdit({ type, stateKey, content, requestClose }: StateEventEdi
       aria-disabled={submitting}
     >
       <Box shrink="No" direction="Column" gap="100">
-        <Text size="L400">State Event</Text>
+        <Text size="L400">{t('CommonSettings.StateEventEditor.state_event')}</Text>
         <SequenceCard
           className={SequenceCardStyle}
           variant="SurfaceVariant"
@@ -157,7 +159,7 @@ function StateEventEdit({ type, stateKey, content, requestClose }: StateEventEdi
                   disabled={submitting}
                   before={submitting && <Spinner variant="Primary" fill="Solid" size="300" />}
                 >
-                  <Text size="B300">Save</Text>
+                  <Text size="B300">{t('Common.save')}</Text>
                 </Button>
                 <Button
                   variant="Secondary"
@@ -167,7 +169,7 @@ function StateEventEdit({ type, stateKey, content, requestClose }: StateEventEdi
                   onClick={requestClose}
                   disabled={submitting}
                 >
-                  <Text size="B300">Cancel</Text>
+                  <Text size="B300">{t('Common.cancel')}</Text>
                 </Button>
               </Box>
             }
@@ -177,14 +179,16 @@ function StateEventEdit({ type, stateKey, content, requestClose }: StateEventEdi
         {submitState.status === AsyncStatus.Error && (
           <Text size="T200" style={{ color: color.Critical.Main }}>
             <b>
-              {submitState.error instanceof Error ? submitState.error.message : 'Unknown Error'}
+              {submitState.error instanceof Error
+                ? submitState.error.message
+                : t('CommonSettings.StateEventEditor.unknown_error')}
             </b>
           </Text>
         )}
       </Box>
       <Box grow="Yes" direction="Column" gap="100">
         <Box shrink="No">
-          <Text size="L400">JSON Content</Text>
+          <Text size="L400">{t('CommonSettings.StateEventEditor.json_content')}</Text>
         </Box>
         <TextAreaComponent
           ref={textAreaRef}
@@ -215,12 +219,14 @@ type StateEventViewProps = {
   onEditContent?: (content: object) => void;
 };
 function StateEventView({ content, eventJSONStr, onEditContent }: StateEventViewProps) {
+  const { t } = useTranslation();
+
   return (
     <Box direction="Column" style={{ padding: config.space.S400 }} gap="400">
       <Box grow="Yes" direction="Column" gap="100">
         <Box gap="200" alignItems="End">
           <Box grow="Yes">
-            <Text size="L400">State Event</Text>
+            <Text size="L400">{t('CommonSettings.StateEventEditor.state_event')}</Text>
           </Box>
           {onEditContent && (
             <Box shrink="No" gap="200">
@@ -231,7 +237,7 @@ function StateEventView({ content, eventJSONStr, onEditContent }: StateEventView
                 outlined
                 onClick={() => onEditContent(content)}
               >
-                <Text size="B300">Edit</Text>
+                <Text size="B300">{t('Common.edit')}</Text>
               </Chip>
             </Box>
           )}
@@ -259,6 +265,7 @@ export type StateEventEditorProps = {
 };
 
 export function StateEventEditor({ event, requestClose }: StateEventEditorProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
 
@@ -289,7 +296,7 @@ export function StateEventEditor({ event, requestClose }: StateEventEditorProps)
               onClick={requestClose}
               before={<Icon size="100" src={Icons.ArrowLeft} />}
             >
-              <Text size="T300">Developer Tools</Text>
+              <Text size="T300">{t('CommonSettings.StateEventEditor.developer_tools')}</Text>
             </Chip>
           </Box>
           <Box shrink="No">

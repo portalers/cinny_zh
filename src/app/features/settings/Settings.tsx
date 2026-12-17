@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Avatar,
   Box,
@@ -65,37 +66,37 @@ const useSettingsMenuItems = (): SettingsMenuItem[] =>
     () => [
       {
         page: SettingsPages.GeneralPage,
-        name: 'General',
+        name: 'Settings.Root.general',
         icon: Icons.Setting,
       },
       {
         page: SettingsPages.AccountPage,
-        name: 'Account',
+        name: 'Settings.Root.account',
         icon: Icons.User,
       },
       {
         page: SettingsPages.NotificationPage,
-        name: 'Notifications',
+        name: 'Settings.Root.notifications',
         icon: Icons.Bell,
       },
       {
         page: SettingsPages.DevicesPage,
-        name: 'Devices',
+        name: 'Settings.Root.devices',
         icon: Icons.Monitor,
       },
       {
         page: SettingsPages.EmojisStickersPage,
-        name: 'Emojis & Stickers',
+        name: 'Settings.Root.emojisStickers',
         icon: Icons.Smile,
       },
       {
         page: SettingsPages.DeveloperToolsPage,
-        name: 'Developer Tools',
+        name: 'Settings.Root.developerTools',
         icon: Icons.Terminal,
       },
       {
         page: SettingsPages.AboutPage,
-        name: 'About',
+        name: 'Settings.Root.about',
         icon: Icons.Info,
       },
     ],
@@ -107,6 +108,7 @@ type NavigationListProps = {
   setActivePage: (page: SettingsPages) => void;
 };
 function NavigationList({ activePage, setActivePage }: NavigationListProps) {
+  const { t } = useTranslation();
   const menuItems = useSettingsMenuItems();
 
   return (
@@ -127,7 +129,7 @@ function NavigationList({ activePage, setActivePage }: NavigationListProps) {
             size="T300"
             truncate
           >
-            {item.name}
+            {t(item.name)}
           </Text>
         </MenuItem>
       ))}
@@ -136,6 +138,7 @@ function NavigationList({ activePage, setActivePage }: NavigationListProps) {
 }
 
 function LogoutButton() {
+  const { t } = useTranslation();
   return (
     <UseStateProvider initial={false}>
       {(logout, setLogout) => (
@@ -148,7 +151,7 @@ function LogoutButton() {
             before={<Icon src={Icons.Power} size="100" />}
             onClick={() => setLogout(true)}
           >
-            <Text size="B400">Logout</Text>
+            <Text size="B400">{t('Settings.Root.logout')}</Text>
           </Button>
           {logout && (
             <Overlay open backdrop={<OverlayBackdrop />}>
@@ -176,6 +179,7 @@ type SettingsProps = {
   requestClose: () => void;
 };
 export function Settings({ initialPage, requestClose }: SettingsProps) {
+  const { t } = useTranslation();
   const ct = useClient();
 
   const useAuthentication = useMediaAuthentication();
@@ -221,7 +225,7 @@ export function Settings({ initialPage, requestClose }: SettingsProps) {
                   />
                 </Avatar>
                 <Text size="H4" truncate>
-                  Settings
+                  {t('Settings.Root.settings')}
                 </Text>
               </Box>
               <Box shrink="No">

@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Text, IconButton, Icon, Icons, Scroll, Button, config, toRem } from 'folds';
 import { Page, PageContent, PageHeader } from '../../../components/page';
 import { SequenceCard } from '../../../components/sequence-card';
@@ -21,6 +22,7 @@ type AboutProps = {
   requestClose: () => void;
 };
 export function About({ requestClose }: AboutProps) {
+  const { t } = useTranslation();
   const ct = useClient();
 
   const handleClearCache = () => {
@@ -34,7 +36,7 @@ export function About({ requestClose }: AboutProps) {
         <Box grow="Yes" gap="200">
           <Box grow="Yes" alignItems="Center" gap="200">
             <Text size="H3" truncate>
-              About
+              {t('Settings.About.about')}
             </Text>
           </Box>
           <Box shrink="No">
@@ -53,7 +55,7 @@ export function About({ requestClose }: AboutProps) {
                   <img
                     style={{ width: toRem(60), height: toRem(60) }}
                     src={CinnySVG}
-                    alt="Cinny logo"
+                    alt={t('Settings.About.cinnyLogo')}
                   />
                 </Box>
                 <Box direction="Column" gap="300">
@@ -62,7 +64,7 @@ export function About({ requestClose }: AboutProps) {
                       <Text size="H3">Cinny</Text>
                       <Text size="T200">v5.0.2</Text>
                     </Box>
-                    <Text>Yet another matrix client.</Text>
+                    <Text>{t('Settings.About.tagline')}</Text>
                   </Box>
 
                   <Box gap="200" wrap="Wrap">
@@ -77,7 +79,7 @@ export function About({ requestClose }: AboutProps) {
                       radii="300"
                       before={<Icon src={Icons.Code} size="100" filled />}
                     >
-                      <Text size="B300">Source Code</Text>
+                      <Text size="B300">{t('Settings.About.sourceCode')}</Text>
                     </Button>
                     <Button
                       as="a"
@@ -90,13 +92,13 @@ export function About({ requestClose }: AboutProps) {
                       radii="300"
                       before={<Icon src={Icons.Heart} size="100" filled />}
                     >
-                      <Text size="B300">Support</Text>
+                      <Text size="B300">{t('Settings.About.support')}</Text>
                     </Button>
                   </Box>
                 </Box>
               </Box>
               <Box direction="Column" gap="100">
-                <Text size="L400">Options</Text>
+                <Text size="L400">{t('Settings.About.options')}</Text>
                 <SequenceCard
                   className={SequenceCardStyle}
                   variant="SurfaceVariant"
@@ -104,8 +106,8 @@ export function About({ requestClose }: AboutProps) {
                   gap="400"
                 >
                   <SettingTile
-                    title="Clear Cache & Reload"
-                    description="Clear all your locally stored data and reload from server."
+                    title={t('Settings.About.clearCacheReload')}
+                    description={t('Settings.About.clearCacheReloadDescription')}
                     after={
                       <Button
                         onClick={handleClearCache}
@@ -115,14 +117,14 @@ export function About({ requestClose }: AboutProps) {
                         radii="300"
                         outlined
                       >
-                        <Text size="B300">Clear Cache</Text>
+                        <Text size="B300">{t('Settings.About.clearCache')}</Text>
                       </Button>
                     }
                   />
                 </SequenceCard>
               </Box>
               <Box direction="Column" gap="100">
-                <Text size="L400">Credits</Text>
+                <Text size="L400">{t('Settings.About.credits')}</Text>
                 <SequenceCard
                   className={SequenceCardStyle}
                   variant="SurfaceVariant"
@@ -140,7 +142,7 @@ export function About({ requestClose }: AboutProps) {
                   >
                     <li>
                       <Text size="T300">
-                        The{' '}
+                        {t('Settings.About.creditThe')}{' '}
                         <a
                           href="https://github.com/mozilla/twemoji-colr"
                           target="_blank"
@@ -148,11 +150,11 @@ export function About({ requestClose }: AboutProps) {
                         >
                           twemoji-colr
                         </a>{' '}
-                        font is ©{' '}
+                        {t('Settings.About.creditTwemojiColrMiddle')}{' '}
                         <a href="https://mozilla.org/" target="_blank" rel="noreferrer noopener">
                           Mozilla Foundation
                         </a>{' '}
-                        used under the terms of{' '}
+                        {t('Settings.About.creditLicense')}{' '}
                         <a
                           href="http://www.apache.org/licenses/LICENSE-2.0"
                           target="_blank"
@@ -160,12 +162,12 @@ export function About({ requestClose }: AboutProps) {
                         >
                           Apache 2.0
                         </a>
-                        .
+                        {t('Settings.About.creditPeriod')}
                       </Text>
                     </li>
                     <li>
                       <Text size="T300">
-                        The{' '}
+                        {t('Settings.About.creditThe')}{' '}
                         <a
                           href="https://twemoji.twitter.com"
                           target="_blank"
@@ -173,7 +175,7 @@ export function About({ requestClose }: AboutProps) {
                         >
                           Twemoji
                         </a>{' '}
-                        emoji art is ©{' '}
+                        {t('Settings.About.creditTwemojiMiddle')}{' '}
                         <a
                           href="https://twemoji.twitter.com"
                           target="_blank"
@@ -181,7 +183,7 @@ export function About({ requestClose }: AboutProps) {
                         >
                           Twitter, Inc and other contributors
                         </a>{' '}
-                        used under the terms of{' '}
+                        {t('Settings.About.creditLicense')}{' '}
                         <a
                           href="https://creativecommons.org/licenses/by/4.0/"
                           target="_blank"
@@ -189,12 +191,12 @@ export function About({ requestClose }: AboutProps) {
                         >
                           CC-BY 4.0
                         </a>
-                        .
+                        {t('Settings.About.creditPeriod')}
                       </Text>
                     </li>
                     <li>
                       <Text size="T300">
-                        The{' '}
+                        {t('Settings.About.creditThe')}{' '}
                         <a
                           href="https://material.io/design/sound/sound-resources.html"
                           target="_blank"
@@ -202,11 +204,11 @@ export function About({ requestClose }: AboutProps) {
                         >
                           Material sound resources
                         </a>{' '}
-                        are ©{' '}
+                        {t('Settings.About.creditMaterialSoundMiddle')}{' '}
                         <a href="https://google.com" target="_blank" rel="noreferrer noopener">
                           Google
                         </a>{' '}
-                        used under the terms of{' '}
+                        {t('Settings.About.creditLicense')}{' '}
                         <a
                           href="https://creativecommons.org/licenses/by/4.0/"
                           target="_blank"
@@ -214,7 +216,7 @@ export function About({ requestClose }: AboutProps) {
                         >
                           CC-BY 4.0
                         </a>
-                        .
+                        {t('Settings.About.creditPeriod')}
                       </Text>
                     </li>
                   </Box>

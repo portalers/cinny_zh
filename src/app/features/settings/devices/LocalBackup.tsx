@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import React, { FormEventHandler, useCallback, useEffect, useState } from 'react';
 import { Box, Button, color, Icon, Icons, Spinner, Text, toRem } from 'folds';
+import { useTranslation } from 'react-i18next';
 import FileSaver from 'file-saver';
 import { RoomKeys } from 'neurone/lib/crypto/machine';
 import { SequenceCard } from '../../../components/sequence-card';
@@ -24,6 +25,7 @@ import { getMxIdLocalPart, getMxIdServer } from '../../../utils/matrix';
 import { formatFileTimestamp } from '../../../utils/time';
 
 function ExportKeys() {
+  const { t } = useTranslation();
   const ct = useClient();
   const alive = useAlive();
 
@@ -83,7 +85,7 @@ function ExportKeys() {
             {(match, doMatch, passRef, confPassRef) => (
               <>
                 <Box grow="Yes" direction="Column" gap="100">
-                  <Text size="L400">New Password</Text>
+                  <Text size="L400">{t('Settings.LocalBackup.new_password')}</Text>
                   <PasswordInput
                     ref={passRef}
                     name="passwordInput"
@@ -97,7 +99,7 @@ function ExportKeys() {
                   />
                 </Box>
                 <Box grow="Yes" direction="Column" gap="100">
-                  <Text size="L400">Confirm Password</Text>
+                  <Text size="L400">{t('Settings.LocalBackup.confirm_password')}</Text>
                   <PasswordInput
                     ref={confPassRef}
                     style={{ color: match ? undefined : color.Critical.Main }}
@@ -124,7 +126,7 @@ function ExportKeys() {
             before={exporting ? <Spinner size="200" variant="Secondary" fill="Soft" /> : undefined}
           >
             <Text as="span" size="B400">
-              Export
+              {t('Settings.LocalBackup.export')}
             </Text>
           </Button>
         </Box>
@@ -139,13 +141,14 @@ function ExportKeys() {
 }
 
 function ExportKeysTile() {
+  const { t } = useTranslation();
   const [expand, setExpand] = useState(false);
 
   return (
     <>
       <SettingTile
-        title="Export Messages Data"
-        description="Save password protected copy of encryption data on your device to decrypt messages later."
+        title={t('Settings.LocalBackup.export_title')}
+        description={t('Settings.LocalBackup.export_description')}
         after={
           <Box>
             <Button
@@ -161,7 +164,7 @@ function ExportKeysTile() {
               }
             >
               <Text as="span" size="B300" truncate>
-                {expand ? 'Collapse' : 'Expand'}
+                {expand ? t('Settings.LocalBackup.collapse') : t('Settings.LocalBackup.expand')}
               </Text>
             </Button>
           </Box>
@@ -177,6 +180,7 @@ type ImportKeysProps = {
   onDone?: () => void;
 };
 function ImportKeys({ file, onDone }: ImportKeysProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const alive = useAlive();
 
@@ -223,7 +227,7 @@ function ImportKeys({ file, onDone }: ImportKeysProps) {
       <Box as="form" onSubmit={handleSubmit} direction="Column" gap="100">
         <Box gap="200" alignItems="End">
           <Box grow="Yes" direction="Column" gap="100">
-            <Text size="L400">Password</Text>
+            <Text size="L400">{t('Settings.LocalBackup.password')}</Text>
             <PasswordInput
               name="passwordInput"
               size="400"
@@ -245,7 +249,7 @@ function ImportKeys({ file, onDone }: ImportKeysProps) {
             before={decrypting ? <Spinner size="200" variant="Secondary" fill="Soft" /> : undefined}
           >
             <Text as="span" size="B400">
-              Decrypt
+              {t('Settings.LocalBackup.decrypt')}
             </Text>
           </Button>
         </Box>
@@ -260,6 +264,7 @@ function ImportKeys({ file, onDone }: ImportKeysProps) {
 }
 
 function ImportKeysTile() {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File>();
   const pickFile = useFilePicker(setFile);
 
@@ -270,8 +275,8 @@ function ImportKeysTile() {
   return (
     <>
       <SettingTile
-        title="Import Messages Data"
-        description="Load password protected copy of encryption data from device to decrypt your messages."
+        title={t('Settings.LocalBackup.import_title')}
+        description={t('Settings.LocalBackup.import_description')}
         after={
           <Box>
             {file ? (
@@ -302,7 +307,7 @@ function ImportKeysTile() {
                 before={<Icon size="100" src={Icons.ArrowRight} />}
               >
                 <Text as="span" size="B300">
-                  Import
+                  {t('Settings.LocalBackup.import')}
                 </Text>
               </Button>
             )}
@@ -315,9 +320,10 @@ function ImportKeysTile() {
 }
 
 export function LocalBackup() {
+  const { t } = useTranslation();
   return (
     <Box direction="Column" gap="100">
-      <Text size="L400">Local Backup</Text>
+      <Text size="L400">{t('Settings.LocalBackup.title')}</Text>
       <SequenceCard
         className={SequenceCardStyle}
         variant="SurfaceVariant"

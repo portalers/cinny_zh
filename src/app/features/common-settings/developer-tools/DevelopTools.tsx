@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Text,
@@ -50,6 +51,7 @@ export function RoomStateList({
   onCompose: (location: EventLocation) => void;
   onView: (event: StateEventWithoutRoomId) => void;
 }) {
+  const { t } = useTranslation();
   const roomId = useRoom();
   const roomStateResult = useRoomState(roomId);
   const [expandStateType, setExpandStateType] = useState<string>();
@@ -71,8 +73,12 @@ export function RoomStateList({
   return (
     <Box direction="Column" gap="100">
       <Box justifyContent="SpaceBetween">
-        <Text size="L400">Events</Text>
-        {roomStateResult.value && <Text size="L400">Total: {roomStateResult.value.length}</Text>}
+        <Text size="L400">{t('CommonSettings.DevelopTools.events')}</Text>
+        {roomStateResult.value && (
+          <Text size="L400">
+            {t('CommonSettings.DevelopTools.total', { count: roomStateResult.value.length })}
+          </Text>
+        )}
       </Box>
       <CutoutCard>
         <MenuItem
@@ -85,7 +91,7 @@ export function RoomStateList({
         >
           <Box grow="Yes">
             <Text size="T200" truncate>
-              Add New
+              {t('CommonSettings.DevelopTools.add_new')}
             </Text>
           </Box>
         </MenuItem>
@@ -133,7 +139,7 @@ export function RoomStateList({
                     >
                       <Box grow="Yes">
                         <Text size="T200" truncate>
-                          Add New
+                          {t('CommonSettings.DevelopTools.add_new')}
                         </Text>
                       </Box>
                     </MenuItem>
@@ -155,7 +161,7 @@ export function RoomStateList({
                             <Text size="T200" truncate>
                               {eventObj.event.state_key
                                 ? `"${eventObj.event.state_key}"`
-                                : 'Default'}
+                                : t('CommonSettings.DevelopTools.default')}
                             </Text>
                           </Box>
                         </MenuItem>
@@ -175,15 +181,18 @@ export function AccountDataList({
 }: {
   onCompose: (event: AccountDataEvent | null) => void;
 }) {
+  const { t } = useTranslation();
   const roomId = useRoom();
   const accountDataResult = useRoomAccountData(roomId);
 
   return (
     <Box direction="Column" gap="100">
       <Box justifyContent="SpaceBetween">
-        <Text size="L400">Events</Text>
+        <Text size="L400">{t('CommonSettings.DevelopTools.events')}</Text>
         {accountDataResult.value && (
-          <Text size="L400">Total: {accountDataResult.value.length}</Text>
+          <Text size="L400">
+            {t('CommonSettings.DevelopTools.total', { count: accountDataResult.value.length })}
+          </Text>
         )}
       </Box>
       <CutoutCard>
@@ -197,7 +206,7 @@ export function AccountDataList({
         >
           <Box grow="Yes">
             <Text size="T200" truncate>
-              Add New
+              {t('CommonSettings.DevelopTools.add_new')}
             </Text>
           </Box>
         </MenuItem>
@@ -229,6 +238,7 @@ type DeveloperToolsProps = {
   requestClose: () => void;
 };
 export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
+  const { t } = useTranslation();
   const [developerTools, setDeveloperTools] = useSetting('developerTools');
   const ct = useClient();
   const roomId = useRoom();
@@ -284,7 +294,7 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
         <Box grow="Yes" gap="200">
           <Box grow="Yes" alignItems="Center" gap="200">
             <Text size="H3" truncate>
-              Developer Tools
+              {t('CommonSettings.DevelopTools.developer_tools')}
             </Text>
           </Box>
           <Box shrink="No">
@@ -299,7 +309,7 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
           <PageContent>
             <Box direction="Column" gap="700">
               <Box direction="Column" gap="100">
-                <Text size="L400">Options</Text>
+                <Text size="L400">{t('CommonSettings.DevelopTools.options')}</Text>
                 <SequenceCard
                   className={SequenceCardStyle}
                   variant="SurfaceVariant"
@@ -307,7 +317,7 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
                   gap="400"
                 >
                   <SettingTile
-                    title="Enable Developer Tools"
+                    title={t('CommonSettings.DevelopTools.enable_developer_tools')}
                     after={
                       <Switch
                         variant="Primary"
@@ -325,8 +335,8 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
                     gap="400"
                   >
                     <SettingTile
-                      title="Room ID"
-                      description={`Copy room ID to clipboard. ("${roomId}")`}
+                      title={t('CommonSettings.DevelopTools.room_id')}
+                      description={t('CommonSettings.DevelopTools.copy_room_id_desc', { roomId })}
                       after={
                         <Button
                           onClick={() => copyToClipboard(roomId)}
@@ -336,7 +346,7 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
                           radii="300"
                           outlined
                         >
-                          <Text size="B300">Copy</Text>
+                          <Text size="B300">{t('Common.copy')}</Text>
                         </Button>
                       }
                     />
@@ -346,7 +356,7 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
 
               {developerTools && (
                 <Box direction="Column" gap="100">
-                  <Text size="L400">Data</Text>
+                  <Text size="L400">{t('CommonSettings.DevelopTools.data')}</Text>
 
                   <SequenceCard
                     className={SequenceCardStyle}
@@ -355,8 +365,8 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
                     gap="400"
                   >
                     <SettingTile
-                      title="New Message Event"
-                      description="Create and send a new message event within the room."
+                      title={t('CommonSettings.DevelopTools.new_message_event')}
+                      description={t('CommonSettings.DevelopTools.new_message_event_desc')}
                       after={
                         <Button
                           onClick={() => setComposeEvent({})}
@@ -366,7 +376,7 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
                           radii="300"
                           outlined
                         >
-                          <Text size="B300">Compose</Text>
+                          <Text size="B300">{t('CommonSettings.DevelopTools.compose')}</Text>
                         </Button>
                       }
                     />
@@ -378,8 +388,8 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
                     gap="400"
                   >
                     <SettingTile
-                      title="Room State"
-                      description="State events of the room."
+                      title={t('CommonSettings.DevelopTools.room_state')}
+                      description={t('CommonSettings.DevelopTools.room_state_desc')}
                       after={
                         <Button
                           onClick={() => setExpandState(!expandState)}
@@ -396,7 +406,11 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
                             />
                           }
                         >
-                          <Text size="B300">{expandState ? 'Collapse' : 'Expand'}</Text>
+                          <Text size="B300">
+                            {expandState
+                              ? t('CommonSettings.DevelopTools.collapse')
+                              : t('CommonSettings.DevelopTools.expand')}
+                          </Text>
                         </Button>
                       }
                     />
@@ -411,8 +425,8 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
                     gap="400"
                   >
                     <SettingTile
-                      title="Account Data"
-                      description="Private personalization data stored within room."
+                      title={t('CommonSettings.DevelopTools.account_data')}
+                      description={t('CommonSettings.DevelopTools.account_data_desc')}
                       after={
                         <Button
                           onClick={() => setExpandAccountData(!expandAccountData)}
@@ -429,7 +443,11 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
                             />
                           }
                         >
-                          <Text size="B300">{expandAccountData ? 'Collapse' : 'Expand'}</Text>
+                          <Text size="B300">
+                            {expandAccountData
+                              ? t('CommonSettings.DevelopTools.collapse')
+                              : t('CommonSettings.DevelopTools.expand')}
+                          </Text>
                         </Button>
                       }
                     />

@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { ChangeEventHandler, FormEventHandler, useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Text, Badge, Button, Input, config, IconButton, Icons, Icon, Spinner } from 'folds';
 import {
   deletePushRule,
@@ -36,6 +37,7 @@ const NOTIFY_MODE_OPS: NotificationModeOptions = {
 };
 
 function KeywordInput() {
+  const { t } = useTranslation();
   const ct = useClient();
   const [keyword, setKeyword] = useState<string>('');
 
@@ -120,7 +122,7 @@ function KeywordInput() {
         disabled={addingKeyword}
       >
         {addingKeyword && <Spinner variant="Secondary" size="300" />}
-        <Text size="B400">Save</Text>
+        <Text size="B400">{t('Common.save')}</Text>
       </Button>
     </Box>
   );
@@ -179,6 +181,7 @@ function KeywordModeSwitcher({ pushRule }: PushRulesProps) {
 }
 
 export function KeywordMessagesNotifications() {
+  const { t } = useTranslation();
   const pushRuleEventResult = useAccountData(AccountDataType.PushRules);
   const pushRules: PushRules | undefined = useMemo(() => {
     if (pushRuleEventResult.pending) return undefined;
@@ -196,9 +199,9 @@ export function KeywordMessagesNotifications() {
   return (
     <Box direction="Column" gap="100">
       <Box alignItems="Center" justifyContent="SpaceBetween" gap="200">
-        <Text size="L400">Keyword Messages</Text>
+        <Text size="L400">{t('Settings.KeywordMessages.keywordMessages')}</Text>
         <Box gap="100">
-          <Text size="T200">Badge: </Text>
+          <Text size="T200">{t('Settings.KeywordMessages.badge')}</Text>
           <Badge radii="300" variant="Success" fill="Solid">
             <Text size="L400">1</Text>
           </Badge>
@@ -211,8 +214,8 @@ export function KeywordMessagesNotifications() {
         gap="400"
       >
         <SettingTile
-          title="Select Keyword"
-          description="Set a notification preference for message containing given keyword."
+          title={t('Settings.KeywordMessages.selectKeyword')}
+          description={t('Settings.KeywordMessages.selectKeywordDescription')}
         >
           <KeywordInput />
         </SettingTile>

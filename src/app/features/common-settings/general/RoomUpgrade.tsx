@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Button,
   color,
@@ -51,6 +52,7 @@ import { useClient } from '../../../hooks/useClient';
 
 const EMPTY_CREATORS = new Set<string>();
 function RoomUpgradeDialog({ requestClose }: { requestClose: () => void }) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const alive = useAlive();
@@ -122,7 +124,9 @@ function RoomUpgradeDialog({ requestClose }: { requestClose: () => void }) {
             >
               <Box grow="Yes">
                 <Text size="H4">
-                  {ct.spaceRooms.read.has(roomId) ? 'Space Upgrade' : 'Room Upgrade'}
+                  {ct.spaceRooms.read.has(roomId)
+                    ? t('CommonSettings.Upgrade.space_upgrade')
+                    : t('CommonSettings.Upgrade.room_upgrade')}
                 </Text>
               </Box>
               <IconButton size="300" onClick={requestClose} radii="300">
@@ -131,10 +135,10 @@ function RoomUpgradeDialog({ requestClose }: { requestClose: () => void }) {
             </Header>
             <Box style={{ padding: config.space.S400 }} direction="Column" gap="400">
               <Text priority="400" style={{ color: color.Critical.Main }}>
-                <b>This action is irreversible!</b>
+                <b>{t('CommonSettings.Upgrade.irreversible_warning')}</b>
               </Text>
               <Box direction="Column" gap="100">
-                <Text size="L400">Options</Text>
+                <Text size="L400">{t('CommonSettings.Upgrade.options')}</Text>
                 <RoomVersionSelector
                   versions={roomVersions?.available ? Object.keys(roomVersions.available) : ['1']}
                   value={selectedRoomVersion}
@@ -161,7 +165,7 @@ function RoomUpgradeDialog({ requestClose }: { requestClose: () => void }) {
                 <Text className={BreakWord} style={{ color: color.Critical.Main }} size="T200">
                   {upgradeState.error instanceof Error
                     ? upgradeState.error.message
-                    : 'Unknown Error'}
+                    : t('CommonSettings.Upgrade.unknown_error')}
                 </Text>
               )}
               <Button
@@ -171,7 +175,9 @@ function RoomUpgradeDialog({ requestClose }: { requestClose: () => void }) {
                 before={upgrading && <Spinner size="200" variant="Secondary" fill="Solid" />}
               >
                 <Text size="B400">
-                  {ct.spaceRooms.read.has(roomId) ? 'Upgrade Space' : 'Upgrade Room'}
+                  {ct.spaceRooms.read.has(roomId)
+                    ? t('CommonSettings.Upgrade.upgrade_space')
+                    : t('CommonSettings.Upgrade.upgrade_room')}
                 </Text>
               </Button>
             </Box>
@@ -187,6 +193,7 @@ type RoomUpgradeProps = {
   requestClose: () => void;
 };
 export function RoomUpgrade({ permissions, requestClose }: RoomUpgradeProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const { navigateRoom, navigateSpace } = useRoomNavigate();
@@ -243,12 +250,20 @@ export function RoomUpgrade({ permissions, requestClose }: RoomUpgradeProps) {
       gap="400"
     >
       <SettingTile
-        title={ct.spaceRooms.read.has(roomId) ? 'Upgrade Space' : 'Upgrade Room'}
+        title={
+          ct.spaceRooms.read.has(roomId)
+            ? t('CommonSettings.Upgrade.upgrade_space')
+            : t('CommonSettings.Upgrade.upgrade_room')
+        }
         description={
           replacementRoom
             ? tombstoneBody ||
-              `This ${ct.spaceRooms.read.has(roomId) ? 'space' : 'room'} has been replaced!`
-            : `Current version: ${roomVersion}.`
+              t(
+                ct.spaceRooms.read.has(roomId)
+                  ? 'CommonSettings.Upgrade.replaced_space'
+                  : 'CommonSettings.Upgrade.replaced_room'
+              )
+            : t('CommonSettings.Upgrade.current_version', { version: roomVersion })
         }
         after={
           <Box alignItems="Center" gap="200">
@@ -261,7 +276,11 @@ export function RoomUpgrade({ permissions, requestClose }: RoomUpgradeProps) {
                 radii="300"
                 onClick={handleOpenOldRoom}
               >
-                <Text size="B300">{ct.spaceRooms.read.has(roomId) ? 'Old Space' : 'Old Room'}</Text>
+                <Text size="B300">
+                  {ct.spaceRooms.read.has(roomId)
+                    ? t('CommonSettings.Upgrade.old_space')
+                    : t('CommonSettings.Upgrade.old_room')}
+                </Text>
               </Button>
             )}
             {replacementRoom ? (
@@ -273,7 +292,9 @@ export function RoomUpgrade({ permissions, requestClose }: RoomUpgradeProps) {
                 onClick={handleOpenRoom}
               >
                 <Text size="B300">
-                  {ct.spaceRooms.read.has(roomId) ? 'Open New Space' : 'Open New Room'}
+                  {ct.spaceRooms.read.has(roomId)
+                    ? t('CommonSettings.Upgrade.open_new_space')
+                    : t('CommonSettings.Upgrade.open_new_room')}
                 </Text>
               </Button>
             ) : (
@@ -285,7 +306,7 @@ export function RoomUpgrade({ permissions, requestClose }: RoomUpgradeProps) {
                 disabled={!canUpgrade}
                 onClick={() => setPrompt(true)}
               >
-                <Text size="B300">Upgrade</Text>
+                <Text size="B300">{t('CommonSettings.Upgrade.upgrade')}</Text>
               </Button>
             )}
           </Box>

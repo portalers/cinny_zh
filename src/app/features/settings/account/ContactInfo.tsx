@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useCallback, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Text, Chip } from 'folds';
 import { get3pid, Get3pidOK } from 'neurone/lib/api/matrix/client/v3/account';
 import { parseMatrixResp, printMatrixError } from 'neurone/lib/matrix-request';
@@ -18,6 +19,7 @@ import { AsyncStatus, useAsyncCallback } from '../../../hooks/useAsyncCallback';
 import { useClient } from '../../../hooks/useClient';
 
 export function ContactInformation() {
+  const { t } = useTranslation();
   const ct = useClient();
   const [threePIdsState, loadThreePIds] = useAsyncCallback(
     useCallback(async () => {
@@ -38,14 +40,17 @@ export function ContactInformation() {
 
   return (
     <Box direction="Column" gap="100">
-      <Text size="L400">Contact Information</Text>
+      <Text size="L400">{t('Settings.ContactInfo.contactInformation')}</Text>
       <SequenceCard
         className={SequenceCardStyle}
         variant="SurfaceVariant"
         direction="Column"
         gap="400"
       >
-        <SettingTile title="Email Address" description="Email address attached to your account.">
+        <SettingTile
+          title={t('Settings.ContactInfo.emailAddress')}
+          description={t('Settings.ContactInfo.emailAddressDescription')}
+        >
           <Box>
             {emailIds?.map((email) => (
               <Chip key={email.address} as="span" variant="Secondary" radii="Pill">

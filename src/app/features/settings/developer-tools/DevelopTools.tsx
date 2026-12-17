@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import React, { useCallback, useState } from 'react';
 import { Box, Text, IconButton, Icon, Icons, Scroll, Switch, Button } from 'folds';
+import { useTranslation } from 'react-i18next';
 import { putAccountData } from 'neurone/lib/api/matrix/client/v3/user';
 import { parseMatrixResp } from 'neurone/lib/matrix-request';
 import { AccountDataEvent } from 'neurone/lib/api/types';
@@ -29,6 +30,7 @@ type DeveloperToolsProps = {
   requestClose: () => void;
 };
 export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const [developerTools, setDeveloperTools] = useSetting('developerTools');
 
@@ -65,7 +67,7 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
         <Box grow="Yes" gap="200">
           <Box grow="Yes" alignItems="Center" gap="200">
             <Text size="H3" truncate>
-              Developer Tools
+              {t('Settings.DevelopTools.title')}
             </Text>
           </Box>
           <Box shrink="No">
@@ -80,7 +82,7 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
           <PageContent>
             <Box direction="Column" gap="700">
               <Box direction="Column" gap="100">
-                <Text size="L400">Options</Text>
+                <Text size="L400">{t('Settings.DevelopTools.options')}</Text>
                 <SequenceCard
                   className={SequenceCardStyle}
                   variant="SurfaceVariant"
@@ -88,7 +90,7 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
                   gap="400"
                 >
                   <SettingTile
-                    title="Enable Developer Tools"
+                    title={t('Settings.DevelopTools.enable_developer_tools')}
                     after={
                       <Switch
                         variant="Primary"
@@ -106,8 +108,8 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
                     gap="400"
                   >
                     <SettingTile
-                      title="Access Token"
-                      description="Copy access token to clipboard."
+                      title={t('Settings.DevelopTools.access_token')}
+                      description={t('Settings.DevelopTools.access_token_description')}
                       after={
                         <Button
                           onClick={() => copyToClipboard(ct.session.accessToken)}
@@ -117,7 +119,7 @@ export function DeveloperTools({ requestClose }: DeveloperToolsProps) {
                           radii="300"
                           outlined
                         >
-                          <Text size="B300">Copy</Text>
+                          <Text size="B300">{t('Common.copy')}</Text>
                         </Button>
                       }
                     />

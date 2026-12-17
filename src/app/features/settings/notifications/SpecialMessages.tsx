@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useCallback, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Text, Badge } from 'folds';
 import { PushRules } from 'neurone/lib/api/types';
 import { putPushRuleActions } from 'neurone/lib/api/matrix/client/v3/pushrules';
@@ -131,6 +132,7 @@ function MentionModeSwitcher({ ruleId, pushRules, defaultPushRuleData }: PushRul
 }
 
 export function SpecialMessagesNotifications() {
+  const { t } = useTranslation();
   const ct = useClient();
   const { userId } = ct.session;
   const { displayName } = useUserProfile(userId) ?? {};
@@ -145,9 +147,9 @@ export function SpecialMessagesNotifications() {
   return (
     <Box direction="Column" gap="100">
       <Box alignItems="Center" justifyContent="SpaceBetween" gap="200">
-        <Text size="L400">Special Messages</Text>
+        <Text size="L400">{t('Settings.SpecialMessages.specialMessages')}</Text>
         <Box gap="100">
-          <Text size="T200">Badge: </Text>
+          <Text size="T200">{t('Settings.SpecialMessages.badge')}</Text>
           <Badge radii="300" variant="Success" fill="Solid">
             <Text size="L400">1</Text>
           </Badge>
@@ -160,7 +162,7 @@ export function SpecialMessagesNotifications() {
         gap="400"
       >
         <SettingTile
-          title={`Mention User ID ("${userId}")`}
+          title={t('Settings.SpecialMessages.mentionUserId', { userId })}
           after={
             pushRules && (
               <MentionModeSwitcher
@@ -179,7 +181,11 @@ export function SpecialMessagesNotifications() {
         gap="400"
       >
         <SettingTile
-          title={`Contains Displayname ${displayName ? `("${displayName}")` : ''}`}
+          title={
+            displayName
+              ? t('Settings.SpecialMessages.containsDisplaynameValue', { displayName })
+              : t('Settings.SpecialMessages.containsDisplayname')
+          }
           after={
             pushRules && (
               <MentionModeSwitcher
@@ -198,7 +204,9 @@ export function SpecialMessagesNotifications() {
         gap="400"
       >
         <SettingTile
-          title={`Contains Username ("${getMxIdLocalPart(userId)}")`}
+          title={t('Settings.SpecialMessages.containsUsername', {
+            username: getMxIdLocalPart(userId),
+          })}
           after={
             pushRules && (
               <MentionModeSwitcher
@@ -217,7 +225,7 @@ export function SpecialMessagesNotifications() {
         gap="400"
       >
         <SettingTile
-          title="Mention @room"
+          title={t('Settings.SpecialMessages.mentionAtRoom')}
           after={
             pushRules && (
               <MentionModeSwitcher
@@ -236,7 +244,7 @@ export function SpecialMessagesNotifications() {
         gap="400"
       >
         <SettingTile
-          title="Contains @room"
+          title={t('Settings.SpecialMessages.containsAtRoom')}
           after={
             pushRules && (
               <MentionModeSwitcher
