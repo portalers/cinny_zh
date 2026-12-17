@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import React, { MouseEventHandler, forwardRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Box, Icon, Icons, Menu, MenuItem, PopOut, RectCords, Text, config, toRem } from 'folds';
 import { useAtomValue } from 'jotai';
 import FocusTrap from 'focus-trap-react';
@@ -47,6 +48,7 @@ type HomeMenuProps = {
 };
 const HomeMenu = forwardRef<HTMLDivElement, HomeMenuProps>(
   ({ homeRooms, roomToNotifications, notifications, unreadRooms, requestClose }, ref) => {
+    const { t } = useTranslation();
     const unreadOrNotification = (notifications && notifications.count > 0) || unreadRooms.size > 0;
 
     const markAsRead = useMarkMultipleRoomsAsRead(homeRooms, roomToNotifications, unreadRooms);
@@ -67,7 +69,7 @@ const HomeMenu = forwardRef<HTMLDivElement, HomeMenuProps>(
             aria-disabled={!unreadOrNotification}
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Mark as Read
+              {t('ClientSidebar.HomeTab.mark_as_read')}
             </Text>
           </MenuItem>
         </Box>
@@ -77,6 +79,7 @@ const HomeMenu = forwardRef<HTMLDivElement, HomeMenuProps>(
 );
 
 export function HomeTab() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const screenSize = useScreenSizeContext();
   const navToActivePath = useAtomValue(useNavToActivePathAtom());
@@ -111,7 +114,7 @@ export function HomeTab() {
 
   return (
     <SidebarItem active={homeSelected}>
-      <SidebarItemTooltip tooltip="Home">
+      <SidebarItemTooltip tooltip={t('ClientSidebar.HomeTab.home')}>
         {(triggerRef) => (
           <SidebarAvatar
             as="button"

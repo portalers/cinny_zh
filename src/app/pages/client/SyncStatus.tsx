@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { ReactNode, useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, config, ContainerColor as ContainerColorType, Line, Text } from 'folds';
 import { ContainerColor } from '../../styles/ContainerColor.css';
 import { SyncValue } from '../../../client/sync';
@@ -38,9 +39,12 @@ function RecoverCountdownMessage({
   afterSeconds: number;
   onEnd: () => void;
 }) {
+  const { t } = useTranslation();
   const countdownSec = useSecondsCountdown(afterSeconds, onEnd);
 
-  return <span>Reconnecting after {countdownSec} seconds...</span>;
+  return (
+    <span>{t('SyncStatus.reconnecting_after', { count: countdownSec })}</span>
+  );
 }
 
 // undefined | OK        | undefined | Error     | undefined | OK        | undefined | OK
@@ -51,6 +55,7 @@ type StateData = {
 };
 
 export function SyncStatus() {
+  const { t } = useTranslation();
   const ct = useClient();
 
   const [stateData, setStateData] = useState<StateData>({
@@ -91,7 +96,7 @@ export function SyncStatus() {
       <StatusBar variant="Success">
         <Box grow="Yes" alignItems="Center" justifyContent="Center">
           <Text size="T200">
-            <b>Connecting...</b>
+            <b>{t('SyncStatus.connecting')}</b>
           </Text>
         </Box>
       </StatusBar>
@@ -103,7 +108,7 @@ export function SyncStatus() {
       <StatusBar variant="Warning">
         <Box grow="Yes" alignItems="Center" justifyContent="Center">
           <Text size="T200">
-            <b>Connection Lost! Reconnecting...</b>
+            <b>{t('SyncStatus.connection_lost_reconnecting')}</b>
           </Text>
         </Box>
       </StatusBar>
@@ -115,7 +120,7 @@ export function SyncStatus() {
       <StatusBar variant="Critical">
         <Box grow="Yes" alignItems="Center" justifyContent="Center" gap="400">
           <Text size="T200">
-            Connection Lost!{' '}
+            {t('SyncStatus.connection_lost')}{' '}
             <RecoverCountdownMessage
               afterSeconds={getAttemptDelaySec(recoverAttempt)}
               onEnd={handleRecover}
@@ -129,7 +134,7 @@ export function SyncStatus() {
             onClick={() => handleRecover()}
           >
             <Text as="a" size="B300">
-              Retry
+              {t('Common.retry')}
             </Text>
           </Box>
         </Box>

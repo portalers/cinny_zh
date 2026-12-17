@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAtomValue } from 'jotai';
 import { useNavigate } from 'react-router-dom';
 import { useSetting } from '../../state/hooks/settings';
@@ -67,6 +68,7 @@ function FaviconUpdater() {
 }
 
 function InviteNotifications() {
+  const { t } = useTranslation();
   const ct = useClient();
   const navigate = useNavigate();
 
@@ -79,10 +81,10 @@ function InviteNotifications() {
 
   const notify = useCallback(
     (count: number) => {
-      const noti = new window.Notification('Invitation', {
+      const noti = new window.Notification(t('ClientNonUIFeatures.invitation_title'), {
         icon: LogoSVG,
         badge: LogoSVG,
-        body: `You have ${count} new invitation request.`,
+        body: t('ClientNonUIFeatures.invitation_body', { count }),
         silent: true,
       });
 
@@ -91,7 +93,7 @@ function InviteNotifications() {
         noti.close();
       };
     },
-    [navigate]
+    [navigate, t]
   );
 
   useEffect(() => {
@@ -119,6 +121,7 @@ function InviteNotifications() {
 }
 
 function MessageNotifications() {
+  const { t } = useTranslation();
   const ct = useClient();
   const navigate = useNavigate();
   const notifRef = useRef<Notification>();
@@ -139,10 +142,10 @@ function MessageNotifications() {
 
   const notify = useCallback(
     (total: number) => {
-      const noti = new window.Notification(total === 1 ? 'New message' : `${total} new messages`, {
+      const noti = new window.Notification(t('ClientNonUIFeatures.new_message', { count: total }), {
         icon: LogoSVG,
         badge: LogoSVG,
-        body: 'You have unread notifications in Cinny.',
+        body: t('ClientNonUIFeatures.unread_body'),
         silent: true,
         tag: 'cinny-messages',
       });
@@ -156,7 +159,7 @@ function MessageNotifications() {
       notifRef.current?.close();
       notifRef.current = noti;
     },
-    [navigate]
+    [navigate, t]
   );
 
   useEffect(() => {

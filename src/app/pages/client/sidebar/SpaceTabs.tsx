@@ -19,6 +19,7 @@ import React, {
   useState,
 } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Icon,
@@ -129,6 +130,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(
     { spaceId, requestClose, onUnpin, childRooms, notifications, roomToNotifications, unreadRooms },
     ref
   ) => {
+    const { t } = useTranslation();
     const ct = useClient();
     const powerLevelState = usePowerLevelsState(spaceId);
     const powerLevels = usePowerLevels(powerLevelState.value);
@@ -190,7 +192,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(
             aria-disabled={!unreadOrNotification}
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Mark as Read
+              {t('ClientSidebar.SpaceTabs.mark_as_read')}
             </Text>
           </MenuItem>
           {onUnpin && (
@@ -201,7 +203,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(
               after={<Icon size="100" src={Icons.Pin} />}
             >
               <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                Unpin
+                {t('ClientSidebar.SpaceTabs.unpin')}
               </Text>
             </MenuItem>
           )}
@@ -219,7 +221,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(
             disabled={!canInvite}
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Invite
+              {t('ClientSidebar.SpaceTabs.invite')}
             </Text>
           </MenuItem>
           <MenuItem
@@ -229,7 +231,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(
             radii="300"
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Copy Link
+              {t('ClientSidebar.SpaceTabs.copy_link')}
             </Text>
           </MenuItem>
           <MenuItem
@@ -239,7 +241,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(
             radii="300"
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Space Settings
+              {t('ClientSidebar.SpaceTabs.space_settings')}
             </Text>
           </MenuItem>
         </Box>

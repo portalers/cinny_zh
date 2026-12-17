@@ -149,6 +149,213 @@
     "failed_to_load": "Failed to load client configuration file.",
     "loading": "Loading Configurations"
   },
+  "ClientCreate": {
+    "subtitle": "Build a space for your community.",
+    "title": "Create Space"
+  },
+  "ClientDirect": {
+    "Create": {
+      "subtitle": "Start a private, encrypted chat by entering a user ID.",
+      "title": "Create Chat"
+    },
+    "Direct": {
+      "chats": "Chats",
+      "create_chat": "Create Chat",
+      "direct_message": "Direct Message",
+      "direct_messages": "Direct Messages",
+      "mark_as_read": "Mark as Read",
+      "no_direct_messages": "No Direct Messages",
+      "no_direct_messages_sub": "You do not have any direct messages yet.",
+      "unknown_room": "Unknown"
+    }
+  },
+  "ClientExplore": {
+    "Explore": {
+      "add_server": "Add Server",
+      "add_server_description": "Add server name to explore public communities.",
+      "featured": "Featured",
+      "load_failed": "Failed to load public rooms. Please try again.",
+      "server_name": "Server Name",
+      "servers": "Servers",
+      "title": "Explore Community",
+      "view": "View"
+    },
+    "Featured": {
+      "featured_rooms": "Featured Rooms",
+      "featured_spaces": "Featured Spaces",
+      "no_featured": "No rooms or spaces featured by client provider.",
+      "subtitle": "Find and explore public rooms and spaces featured by client provider.",
+      "title": "Featured by Client"
+    },
+    "Server": {
+      "change_limit": "Change Limit",
+      "clear": "Clear",
+      "custom_limit": "Custom Limit",
+      "enter": "Enter",
+      "filter_all": "All",
+      "filter_rooms": "Rooms",
+      "filter_spaces": "Spaces",
+      "next_page": "Next Page",
+      "no_communities": "No communities found!",
+      "page_limit": "Page Limit: {{limit}}",
+      "per_page_limit": "Per Page Item Limit",
+      "popular_communities": "Popular Communities",
+      "presets": "Presets",
+      "previous_page": "Previous Page",
+      "protocols": "Protocols",
+      "results_for": "Results for \"{{term}}\"",
+      "search_placeholder": "Search for keyword"
+    }
+  },
+  "ClientHome": {
+    "CreateRoom": {
+      "subtitle": "Build a Room for Real-Time Conversations.",
+      "title": "Create Room"
+    },
+    "Home": {
+      "create_room": "Create Room",
+      "explore_rooms": "Explore Community Rooms",
+      "home": "Home",
+      "join_with_address": "Join with Address",
+      "mark_as_read": "Mark as Read",
+      "message_search": "Message Search",
+      "no_rooms": "No Rooms",
+      "no_rooms_sub": "You do not have any rooms yet.",
+      "rooms": "Rooms",
+      "unknown_room": "Unknown"
+    },
+    "Search": {
+      "home": "Home",
+      "message_search": "Message Search"
+    }
+  },
+  "ClientInbox": {
+    "Inbox": {
+      "inbox": "Inbox",
+      "invites": "Invites",
+      "notifications": "Notifications"
+    },
+    "Invites": {
+      "accept": "Accept",
+      "block_all": "Block All",
+      "decline": "Decline",
+      "decline_all": "Decline All",
+      "direct_message": "Direct Message",
+      "encrypted": "Encrypted",
+      "filter": "Filter",
+      "from": "From: <b>{{senderId}}</b>",
+      "hide_all": "Hide All",
+      "no_invites": "No Invites",
+      "no_invites_known_sub": "When someone you share a room with sends you an invite, it’ll show up here.",
+      "no_invites_public_sub": "Invites from people outside your rooms will appear here.",
+      "no_spam_invites": "No Spam Invites",
+      "no_spam_invites_sub": "Invites detected as spam appear here.",
+      "primary": "Primary",
+      "public": "Public",
+      "reason": "Reason: {{reason}}",
+      "report_all": "Report All",
+      "space": "Space",
+      "spam": "Spam",
+      "spam_invites_one": "{{count}} Spam Invite",
+      "spam_invites_other": "{{count}} Spam Invites",
+      "spam_sub": "Some of the following invites may contain harmful content or have been sent by banned users.",
+      "title": "Invites",
+      "unknown_error": "Unknown Error",
+      "view_all": "View All"
+    },
+    "Notifications": {
+      "all_notifications": "All Notifications",
+      "filter": "Filter",
+      "highlighted": "Highlighted",
+      "homeserver_not_supported": "This feature is not supported by your homeserver!",
+      "mark_as_read": "Mark as Read",
+      "no_notifications": "No Notifications",
+      "no_notifications_sub": "You don't have any new notifications to display yet.",
+      "open": "Open",
+      "scroll_to_top": "Scroll to Top",
+      "title": "Notification Messages",
+      "unknown_error": "Unknown Error",
+      "unknown_room": "Unknown"
+    }
+  },
+  "ClientNonUIFeatures": {
+    "invitation_body_one": "You have {{count}} new invitation request.",
+    "invitation_body_other": "You have {{count}} new invitation requests.",
+    "invitation_title": "Invitation",
+    "new_message_one": "New message",
+    "new_message_other": "{{count}} new messages",
+    "unread_body": "You have unread notifications in Cinny."
+  },
+  "ClientRoot": {
+    "failed_to_load": "Failed to load. {{message}}",
+    "sparking": "Sparking..."
+  },
+  "ClientRootOptions": {
+    "clear_cache_and_reload": "Clear Cache and Reload",
+    "logout": "Logout"
+  },
+  "ClientSidebar": {
+    "CreateTab": {
+      "add_space": "Add Space",
+      "create_space": "Create Space",
+      "create_space_description": "Build a space for your community.",
+      "join_with_address": "Join with Address",
+      "join_with_address_description": "Become a part of existing community."
+    },
+    "DirectTab": {
+      "direct_messages": "Direct Messages",
+      "mark_as_read": "Mark as Read"
+    },
+    "ExploreTab": {
+      "explore_community": "Explore Community"
+    },
+    "HomeTab": {
+      "home": "Home",
+      "mark_as_read": "Mark as Read"
+    },
+    "InboxTab": {
+      "inbox": "Inbox"
+    },
+    "SettingsTab": {
+      "manage_accounts": "Manage Accounts",
+      "switch_accounts": "Switch Accounts",
+      "user_menu": "User Menu",
+      "user_settings": "User Settings"
+    },
+    "SpaceTabs": {
+      "copy_link": "Copy Link",
+      "invite": "Invite",
+      "mark_as_read": "Mark as Read",
+      "space_settings": "Space Settings",
+      "unpin": "Unpin"
+    },
+    "UnverifiedTab": {
+      "unverified_device": "Unverified Device",
+      "unverified_devices": "Unverified Devices"
+    }
+  },
+  "ClientSpace": {
+    "Search": {
+      "message_search": "Message Search",
+      "unknown_space": "Unknown Space"
+    },
+    "Space": {
+      "copy_link": "Copy Link",
+      "invite": "Invite",
+      "join_new_space": "Join New Space",
+      "join_replacement_failed": "Failed to join replacement space!",
+      "leave_space": "Leave Space",
+      "lobby": "Lobby",
+      "mark_as_read": "Mark as Read",
+      "message_search": "Message Search",
+      "open_new_space": "Open New Space",
+      "rooms": "Rooms",
+      "space_settings": "Space Settings",
+      "space_upgraded": "Space Upgraded",
+      "tombstone_description": "This space has been replaced and is no longer active.",
+      "unknown_room": "Unknown"
+    }
+  },
   "Common": {
     "add": "Add",
     "back": "Back",
@@ -829,6 +1036,9 @@
     "no_rooms_yet": "You do not have any Rooms to display yet.",
     "search_hint": "Type <b>#</b> for rooms, <b>@</b> for DMs and <b>*</b> for spaces. Hotkey: <b>{{hotkey}}</b>",
     "unknown": "Unknown"
+  },
+  "ImageEditor": {
+    "title": "Image Editor"
   },
   "ImagePackView": {
     "Content": {
@@ -1626,8 +1836,23 @@
       "permissions": "Permissions"
     }
   },
+  "SpecVersions": {
+    "continue_btn": "Continue",
+    "looking_for_server": "Looking for server...",
+    "unable_to_connect": "Unable to connect to the homeserver. The homeserver or your internet connection may be down."
+  },
   "SplashScreen": {
-    "cinny_logo": "Cinny Logo"
+    "cinny_logo": "Cinny Logo",
+    "download_complete": "Download complete. Saving conversations...",
+    "downloading": "Downloading conversations ({{size}})",
+    "preparing": "Preparing to download your conversations..."
+  },
+  "SyncStatus": {
+    "connecting": "Connecting...",
+    "connection_lost": "Connection Lost!",
+    "connection_lost_reconnecting": "Connection Lost! Reconnecting...",
+    "reconnecting_after_one": "Reconnecting after {{count}} second...",
+    "reconnecting_after_other": "Reconnecting after {{count}} seconds..."
   },
   "TextViewer": {
     "copy_all": "Copy All"
@@ -1792,5 +2017,12 @@
     "RoomProfile": {
       "message": "Message"
     }
+  },
+  "WelcomePage": {
+    "cinny_logo": "Cinny Logo",
+    "source_code": "Source Code",
+    "sub_title": "Yet another matrix client.",
+    "support": "Support",
+    "welcome_title": "Welcome to Cinny"
   }
 }

@@ -31,6 +31,7 @@ import {
   toRem,
 } from 'folds';
 import { useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useAtomValue } from 'jotai';
 import {
@@ -159,6 +160,7 @@ const useNotificationTimeline = (
   paginationLimit: number,
   onlyHighlight?: boolean
 ): [NotificationTimeline, LoadTimeline, SilentReloadTimeline] => {
+  const { t } = useTranslation();
   const ct = useClient();
   const allRooms = useAtomValue(allRoomsAtom);
   const allJoinedRooms = useMemo(() => new Set(allRooms), [allRooms]);
@@ -175,14 +177,14 @@ const useNotificationTimeline = (
       const [err, result] = await parseMatrixResp<GetNotificationsOK>(resp);
       if (err) {
         if (err.data.errcode === ErrorCode.M_UNRECOGNIZED) {
-          throw new Error('This feature is not supported by your homeserver!');
+          throw new Error(t('ClientInbox.Notifications.homeserver_not_supported'));
         }
         throw new Error(err.data.error ?? err.data.errcode);
       }
 
       return result;
     },
-    [ct]
+    [ct, t]
   );
 
   const loadTimeline: LoadTimeline = useCallback(
@@ -303,6 +305,7 @@ function RoomNotifications({
   getRoomName,
   onOpen,
 }: RoomNotificationsProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const membersAPI = useRoomMembersAPI();
   const useAuthentication = useMediaAuthentication();
@@ -405,7 +408,7 @@ function RoomNotifications({
                     variant="Secondary"
                     radii="400"
                   >
-                    <Text size="T200">Open</Text>
+                    <Text size="T200">{t('ClientInbox.Notifications.open')}</Text>
                   </Chip>
                 </Box>
               </Box>
@@ -457,6 +460,7 @@ function RoomNotificationsGroupComp({
   getRoomAvatar,
   children,
 }: RoomNotificationsGroupProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const unread = useRoomUnread(roomId, unreadRoomsAtom);
@@ -515,7 +519,7 @@ function RoomNotificationsGroupComp({
             />
           </Avatar>
           <Text size="H4" truncate>
-            {getRoomName(roomId) ?? 'Unknown'}
+            {getRoomName(roomId) ?? t('ClientInbox.Notifications.unknown_room')}
           </Text>
           {threadId && <Icon src={Icons.Thread} size="50" />}
         </Box>
@@ -527,7 +531,7 @@ function RoomNotificationsGroupComp({
               onClick={handleMarkAsRead}
               before={<Icon size="100" src={Icons.CheckTwice} />}
             >
-              <Text size="T200">Mark as Read</Text>
+              <Text size="T200">{t('ClientInbox.Notifications.mark_as_read')}</Text>
             </Chip>
           )}
         </Box>
@@ -557,6 +561,7 @@ const useNotificationsSearchParams = (
 const DEFAULT_REFRESH_MS = 7000;
 
 export function Notifications() {
+  const { t } = useTranslation();
   const ct = useClient();
 
   const { mediaAutoLoad, urlPreview, legacyUsernameColor, hour24Clock, dateFormatString } =
@@ -646,7 +651,7 @@ export function Notifications() {
           <Box alignItems="Center" gap="200">
             {screenSize !== ScreenSize.Mobile && <Icon size="400" src={Icons.Message} />}
             <Text size="H3" truncate>
-              Notification Messages
+              {t('ClientInbox.Notifications.title')}
             </Text>
           </Box>
           <Box grow="Yes" basis="No" />
@@ -660,7 +665,7 @@ export function Notifications() {
               <Box direction="Column" gap="200">
                 <Box ref={scrollTopAnchorRef} direction="Column" gap="100">
                   <span data-spacing-node />
-                  <Text size="L400">Filter</Text>
+                  <Text size="L400">{t('ClientInbox.Notifications.filter')}</Text>
                   <Box gap="200">
                     <Chip
                       onClick={() => setOnlyHighlighted(false)}
@@ -669,7 +674,7 @@ export function Notifications() {
                       before={!onlyHighlight && <Icon size="100" src={Icons.Check} />}
                       outlined
                     >
-                      <Text size="T200">All Notifications</Text>
+                      <Text size="T200">{t('ClientInbox.Notifications.all_notifications')}</Text>
                     </Chip>
                     <Chip
                       onClick={() => setOnlyHighlighted(true)}
@@ -678,7 +683,7 @@ export function Notifications() {
                       before={onlyHighlight && <Icon size="100" src={Icons.Check} />}
                       outlined
                     >
-                      <Text size="T200">Highlighted</Text>
+                      <Text size="T200">{t('ClientInbox.Notifications.highlighted')}</Text>
                     </Chip>
                   </Box>
                 </Box>
@@ -693,7 +698,7 @@ export function Notifications() {
                     radii="Pill"
                     outlined
                     size="300"
-                    aria-label="Scroll to Top"
+                    aria-label={t('ClientInbox.Notifications.scroll_to_top')}
                   >
                     <Icon src={Icons.ChevronTop} size="300" />
                   </IconButton>
@@ -751,10 +756,8 @@ export function Notifications() {
                       direction="Column"
                       gap="200"
                     >
-                      <Text>No Notifications</Text>
-                      <Text size="T200">
-                        You don&apos;t have any new notifications to display yet.
-                      </Text>
+                      <Text>{t('ClientInbox.Notifications.no_notifications')}</Text>
+                      <Text size="T200">{t('ClientInbox.Notifications.no_notifications_sub')}</Text>
                     </Box>
                   )}
 
@@ -782,7 +785,7 @@ export function Notifications() {
                     <Text size="L400">
                       {timelineState.error instanceof Error
                         ? timelineState.error.message
-                        : 'Unknown Error'}
+                        : t('ClientInbox.Notifications.unknown_error')}
                     </Text>
                   </Box>
                 )}

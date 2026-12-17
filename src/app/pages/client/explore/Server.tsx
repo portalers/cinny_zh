@@ -37,6 +37,7 @@ import {
   toRem,
 } from 'folds';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import { useAtomValue } from 'jotai';
 import { postPublicRooms, PostPublicRoomsOK } from 'neurone/lib/api/matrix/client/v3/publicRooms';
@@ -76,24 +77,26 @@ type RoomTypeFilter = {
   title: string;
   value: string | undefined;
 };
-const useRoomTypeFilters = (): RoomTypeFilter[] =>
-  useMemo(
+const useRoomTypeFilters = (): RoomTypeFilter[] => {
+  const { t } = useTranslation();
+  return useMemo(
     () => [
       {
-        title: 'All',
+        title: t('ClientExplore.Server.filter_all'),
         value: undefined,
       },
       {
-        title: 'Spaces',
+        title: t('ClientExplore.Server.filter_spaces'),
         value: RoomType.Space,
       },
       {
-        title: 'Rooms',
+        title: t('ClientExplore.Server.filter_rooms'),
         value: 'null',
       },
     ],
-    []
+    [t]
   );
+};
 
 const FALLBACK_ROOMS_LIMIT = 24;
 
@@ -105,6 +108,7 @@ type SearchProps = {
   onReset: () => void;
 };
 function Search({ active, loading, searchInputRef, onSearch, onReset }: SearchProps) {
+  const { t } = useTranslation();
   const handleSearchSubmit: FormEventHandler<HTMLFormElement> = (evt) => {
     evt.preventDefault();
     const { searchInput } = evt.target as HTMLFormElement & {
@@ -120,14 +124,14 @@ function Search({ active, loading, searchInputRef, onSearch, onReset }: SearchPr
   return (
     <Box as="form" direction="Column" gap="100" onSubmit={handleSearchSubmit}>
       <span data-spacing-node />
-      <Text size="L400">Search</Text>
+      <Text size="L400">{t('Common.search')}</Text>
       <Input
         ref={searchInputRef}
         style={{ paddingRight: config.space.S300 }}
         name="searchInput"
         size="500"
         variant="Background"
-        placeholder="Search for keyword"
+        placeholder={t('ClientExplore.Server.search_placeholder')}
         before={
           active && loading ? (
             <Spinner variant="Secondary" size="200" />
@@ -146,11 +150,11 @@ function Search({ active, loading, searchInputRef, onSearch, onReset }: SearchPr
               after={<Icon size="50" src={Icons.Cross} />}
               onClick={onReset}
             >
-              <Text size="B300">Clear</Text>
+              <Text size="B300">{t('ClientExplore.Server.clear')}</Text>
             </Chip>
           ) : (
             <Chip type="submit" variant="Primary" size="400" radii="Pill" outlined>
-              <Text size="B300">Enter</Text>
+              <Text size="B300">{t('ClientExplore.Server.enter')}</Text>
             </Chip>
           )
         }
@@ -167,6 +171,7 @@ function ThirdPartyProtocolsSelector({
   instanceId?: string;
   onChange: (instanceId?: string) => void;
 }) {
+  const { t } = useTranslation();
   const ct = useClient();
   const [menuAnchor, setMenuAnchor] = useState<RectCords>();
 
@@ -215,7 +220,7 @@ function ThirdPartyProtocolsSelector({
               style={{ padding: config.space.S100, minWidth: toRem(100) }}
             >
               <Text style={{ padding: config.space.S100 }} size="L400" truncate>
-                Protocols
+                {t('ClientExplore.Server.protocols')}
               </Text>
               <Box direction="Column">
                 <MenuItem
@@ -271,6 +276,7 @@ type LimitButtonProps = {
   onLimitChange: (limit: string) => void;
 };
 function LimitButton({ limit, onLimitChange }: LimitButtonProps) {
+  const { t } = useTranslation();
   const [menuAnchor, setMenuAnchor] = useState<RectCords>();
 
   const handleLimitSubmit: FormEventHandler<HTMLFormElement> = (evt) => {
@@ -307,7 +313,7 @@ function LimitButton({ limit, onLimitChange }: LimitButtonProps) {
           <Menu variant="Surface">
             <Box direction="Column" gap="400" style={{ padding: config.space.S300 }}>
               <Box direction="Column" gap="100">
-                <Text size="L400">Presets</Text>
+                <Text size="L400">{t('ClientExplore.Server.presets')}</Text>
                 <Box gap="100" wrap="Wrap">
                   <Chip variant="SurfaceVariant" onClick={() => setLimit('24')} radii="Pill">
                     <Text size="T200">24</Text>
@@ -322,7 +328,7 @@ function LimitButton({ limit, onLimitChange }: LimitButtonProps) {
               </Box>
               <Box as="form" onSubmit={handleLimitSubmit} direction="Column" gap="300">
                 <Box direction="Column" gap="100">
-                  <Text size="L400">Custom Limit</Text>
+                  <Text size="L400">{t('ClientExplore.Server.custom_limit')}</Text>
                   <Input
                     name="limitInput"
                     size="300"
@@ -334,11 +340,11 @@ function LimitButton({ limit, onLimitChange }: LimitButtonProps) {
                     outlined
                     type="number"
                     radii="400"
-                    aria-label="Per Page Item Limit"
+                    aria-label={t('ClientExplore.Server.per_page_limit')}
                   />
                 </Box>
                 <Button type="submit" size="300" variant="Primary" radii="400">
-                  <Text size="B300">Change Limit</Text>
+                  <Text size="B300">{t('ClientExplore.Server.change_limit')}</Text>
                 </Button>
               </Box>
             </Box>
@@ -354,13 +360,14 @@ function LimitButton({ limit, onLimitChange }: LimitButtonProps) {
         variant="SurfaceVariant"
         after={<Icon size="100" src={Icons.ChevronBottom} />}
       >
-        <Text size="T200" truncate>{`Page Limit: ${limit}`}</Text>
+        <Text size="T200" truncate>{t('ClientExplore.Server.page_limit', { limit })}</Text>
       </Chip>
     </PopOut>
   );
 }
 
 export function PublicRooms() {
+  const { t } = useTranslation();
   const { server } = useParams();
   const ct = useClient();
   const { userId } = ct.session;
@@ -520,7 +527,7 @@ export function PublicRooms() {
             <Box grow="No" justifyContent="Center" alignItems="Center" gap="200">
               {screenSize !== ScreenSize.Mobile && <Icon size="400" src={Icons.Search} />}
               <Text size="H3" truncate>
-                Search
+                {t('Common.search')}
               </Text>
             </Box>
             <Box grow="Yes" basis="No" />
@@ -564,9 +571,11 @@ export function PublicRooms() {
                 <Box direction="Column" gap="400">
                   <Box direction="Column" gap="300">
                     {isSearch ? (
-                      <Text size="H4">{`Results for "${serverSearchParams.term}"`}</Text>
+                      <Text size="H4">
+                        {t('ClientExplore.Server.results_for', { term: serverSearchParams.term })}
+                      </Text>
                     ) : (
-                      <Text size="H4">Popular Communities</Text>
+                      <Text size="H4">{t('ClientExplore.Server.popular_communities')}</Text>
                     )}
                     <Box gap="200">
                       {roomTypeFilters.map((filter) => (
@@ -656,7 +665,7 @@ export function PublicRooms() {
                               disabled={!data.prev_batch}
                             >
                               <Text size="B300" truncate>
-                                Previous Page
+                                {t('ClientExplore.Server.previous_page')}
                               </Text>
                             </Button>
                             <Box data-spacing-node grow="Yes" />
@@ -667,7 +676,7 @@ export function PublicRooms() {
                               disabled={!data.next_batch}
                             >
                               <Text size="B300" truncate>
-                                Next Page
+                                {t('ClientExplore.Server.next_page')}
                               </Text>
                             </Button>
                           </Box>
@@ -683,7 +692,7 @@ export function PublicRooms() {
                       >
                         <Icon size="400" src={Icons.Info} />
                         <Text size="T300" align="Center">
-                          No communities found!
+                          {t('ClientExplore.Server.no_communities')}
                         </Text>
                       </Box>
                     ))}

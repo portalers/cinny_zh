@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Icon, Icons, Text, Scroll, IconButton } from 'folds';
 import { useAtomValue } from 'jotai';
 import { Page, PageContent, PageContentCenter, PageHeader } from '../../../components/page';
@@ -22,6 +23,7 @@ import { BackRouteHandler } from '../../../components/BackRouteHandler';
 import { useClient } from '../../../hooks/useClient';
 
 export function SpaceSearch() {
+  const { t } = useTranslation();
   const ct = useClient();
   const scrollRef = useRef<HTMLDivElement>(null);
   const spaceId = useSpace();
@@ -53,7 +55,7 @@ export function SpaceSearch() {
           <Box justifyContent="Center" alignItems="Center" gap="200">
             {screenSize !== ScreenSize.Mobile && <Icon size="400" src={Icons.Search} />}
             <Text size="H3" truncate>
-              Message Search
+              {t('ClientSpace.Search.message_search')}
             </Text>
           </Box>
           <Box grow="Yes" basis="No" />
@@ -67,7 +69,7 @@ export function SpaceSearch() {
                 defaultRoomsFilterName={
                   ct.roomToName.read.get(spaceId) ??
                   ct.roomToAlias.read.get(spaceId) ??
-                  'Unknown Space'
+                  t('ClientSpace.Search.unknown_space')
                 }
                 allowGlobal
                 rooms={rooms}

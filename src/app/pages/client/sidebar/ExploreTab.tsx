@@ -10,6 +10,7 @@ Please see LICENSE file in root of repository for full details.
 import React from 'react';
 import { Icon, Icons } from 'folds';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAtomValue } from 'jotai';
 import { SidebarAvatar, SidebarItem, SidebarItemTooltip } from '../../../components/sidebar';
 import { useExploreSelected } from '../../../hooks/router/useExploreSelected';
@@ -26,6 +27,7 @@ import { useNavToActivePathAtom } from '../../../state/hooks/navToActivePath';
 import { useClient } from '../../../hooks/useClient';
 
 export function ExploreTab() {
+  const { t } = useTranslation();
   const ct = useClient();
   const screenSize = useScreenSizeContext();
   const clientConfig = useClientConfig();
@@ -61,7 +63,7 @@ export function ExploreTab() {
 
   return (
     <SidebarItem active={exploreSelected}>
-      <SidebarItemTooltip tooltip="Explore Community">
+      <SidebarItemTooltip tooltip={t('ClientSidebar.ExploreTab.explore_community')}>
         {(triggerRef) => (
           <SidebarAvatar as="button" ref={triggerRef} outlined onClick={handleExploreClick}>
             <Icon src={Icons.Explore} filled={exploreSelected} />

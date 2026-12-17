@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Icon, Icons } from 'folds';
 import { useAtomValue } from 'jotai';
 import {
@@ -31,6 +32,7 @@ import { useObservableValue } from '../../../hooks/useObservableValue';
 import { useClient } from '../../../hooks/useClient';
 
 export function InboxTab() {
+  const { t } = useTranslation();
   const ct = useClient();
   const screenSize = useScreenSizeContext();
   const navigate = useNavigate();
@@ -56,7 +58,7 @@ export function InboxTab() {
 
   return (
     <SidebarItem active={inboxSelected}>
-      <SidebarItemTooltip tooltip="Inbox">
+      <SidebarItemTooltip tooltip={t('ClientSidebar.InboxTab.inbox')}>
         {(triggerRef) => (
           <SidebarAvatar as="button" ref={triggerRef} outlined onClick={handleInboxClick}>
             <Icon src={Icons.Inbox} filled={inboxSelected} />

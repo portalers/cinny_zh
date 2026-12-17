@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Avatar, Box, Icon, Icons, Text } from 'folds';
 import { NavCategory, NavItem, NavItemContent, NavLink } from '../../../components/nav';
 import { getInboxInvitesPath, getInboxNotificationsPath } from '../../pathUtils';
@@ -22,6 +23,7 @@ import { useClient } from '../../../hooks/useClient';
 import { useObservableValue } from '../../../hooks/useObservableValue';
 
 function InvitesNavItem() {
+  const { t } = useTranslation();
   const ct = useClient();
   const invitesSelected = useInboxInvitesSelected();
   const allInvites = useObservableValue(ct.rooms.invite);
@@ -42,7 +44,7 @@ function InvitesNavItem() {
             </Avatar>
             <Box as="span" grow="Yes">
               <Text as="span" size="Inherit" truncate>
-                Invites
+                {t('ClientInbox.Inbox.invites')}
               </Text>
             </Box>
             {inviteCount > 0 && <UnreadBadge highlight count={inviteCount} />}
@@ -54,6 +56,7 @@ function InvitesNavItem() {
 }
 
 export function Inbox() {
+  const { t } = useTranslation();
   useNavToActivePathMapper('inbox');
   const notificationsSelected = useInboxNotificationsSelected();
 
@@ -63,7 +66,7 @@ export function Inbox() {
         <Box grow="Yes" gap="300">
           <Box grow="Yes">
             <Text size="H4" truncate>
-              Inbox
+              {t('ClientInbox.Inbox.inbox')}
             </Text>
           </Box>
         </Box>
@@ -81,7 +84,7 @@ export function Inbox() {
                     </Avatar>
                     <Box as="span" grow="Yes">
                       <Text as="span" size="Inherit" truncate>
-                        Notifications
+                        {t('ClientInbox.Inbox.notifications')}
                       </Text>
                     </Box>
                   </Box>

@@ -149,6 +149,210 @@
     "failed_to_load": "客户端配置文件加载失败。",
     "loading": "正在加载配置"
   },
+  "ClientCreate": {
+    "subtitle": "为你的社区创建一个空间。",
+    "title": "创建空间"
+  },
+  "ClientDirect": {
+    "Create": {
+      "subtitle": "输入用户 ID,开始私密加密聊天。",
+      "title": "新建聊天"
+    },
+    "Direct": {
+      "chats": "聊天",
+      "create_chat": "新建聊天",
+      "direct_message": "发起私聊",
+      "direct_messages": "私聊",
+      "mark_as_read": "标记为已读",
+      "no_direct_messages": "暂无私聊",
+      "no_direct_messages_sub": "你还没有任何私聊。",
+      "unknown_room": "未知"
+    }
+  },
+  "ClientExplore": {
+    "Explore": {
+      "add_server": "添加服务器",
+      "add_server_description": "输入服务器名称以探索公开社区。",
+      "featured": "精选",
+      "load_failed": "加载公开房间失败,请重试。",
+      "server_name": "服务器名称",
+      "servers": "服务器",
+      "title": "探索社区",
+      "view": "查看"
+    },
+    "Featured": {
+      "featured_rooms": "精选房间",
+      "featured_spaces": "精选空间",
+      "no_featured": "客户端提供方未精选任何房间或空间。",
+      "subtitle": "发现并探索由客户端提供方精选的公开房间和空间。",
+      "title": "客户端精选"
+    },
+    "Server": {
+      "change_limit": "更改上限",
+      "clear": "清除",
+      "custom_limit": "自定义上限",
+      "enter": "搜索",
+      "filter_all": "全部",
+      "filter_rooms": "房间",
+      "filter_spaces": "空间",
+      "next_page": "下一页",
+      "no_communities": "未找到社区!",
+      "page_limit": "每页数量:{{limit}}",
+      "per_page_limit": "每页条目数上限",
+      "popular_communities": "热门社区",
+      "presets": "预设",
+      "previous_page": "上一页",
+      "protocols": "协议",
+      "results_for": "“{{term}}”的搜索结果",
+      "search_placeholder": "搜索关键词"
+    }
+  },
+  "ClientHome": {
+    "CreateRoom": {
+      "subtitle": "创建一个用于实时对话的房间。",
+      "title": "创建房间"
+    },
+    "Home": {
+      "create_room": "创建房间",
+      "explore_rooms": "探索社区房间",
+      "home": "主页",
+      "join_with_address": "通过地址加入",
+      "mark_as_read": "标记为已读",
+      "message_search": "消息搜索",
+      "no_rooms": "暂无房间",
+      "no_rooms_sub": "你还没有加入任何房间。",
+      "rooms": "房间",
+      "unknown_room": "未知"
+    },
+    "Search": {
+      "home": "主页",
+      "message_search": "消息搜索"
+    }
+  },
+  "ClientInbox": {
+    "Inbox": {
+      "inbox": "收件箱",
+      "invites": "邀请",
+      "notifications": "通知"
+    },
+    "Invites": {
+      "accept": "接受",
+      "block_all": "全部屏蔽",
+      "decline": "拒绝",
+      "decline_all": "全部拒绝",
+      "direct_message": "私聊",
+      "encrypted": "已加密",
+      "filter": "筛选",
+      "from": "来自:<b>{{senderId}}</b>",
+      "hide_all": "全部收起",
+      "no_invites": "暂无邀请",
+      "no_invites_known_sub": "当你同房间的人向你发出邀请时,会显示在这里。",
+      "no_invites_public_sub": "来自你所在房间之外的人的邀请会显示在这里。",
+      "no_spam_invites": "暂无垃圾邀请",
+      "no_spam_invites_sub": "被识别为垃圾的邀请会显示在这里。",
+      "primary": "主要",
+      "public": "公开",
+      "reason": "原因:{{reason}}",
+      "report_all": "全部举报",
+      "space": "空间",
+      "spam": "垃圾",
+      "spam_invites_other": "{{count}} 条垃圾邀请",
+      "spam_sub": "以下部分邀请可能包含有害内容,或来自已被封禁的用户。",
+      "title": "邀请",
+      "unknown_error": "未知错误",
+      "view_all": "查看全部"
+    },
+    "Notifications": {
+      "all_notifications": "全部通知",
+      "filter": "筛选",
+      "highlighted": "高亮",
+      "homeserver_not_supported": "你的 homeserver 不支持此功能!",
+      "mark_as_read": "标记为已读",
+      "no_notifications": "暂无通知",
+      "no_notifications_sub": "你还没有需要显示的新通知。",
+      "open": "打开",
+      "scroll_to_top": "回到顶部",
+      "title": "通知消息",
+      "unknown_error": "未知错误",
+      "unknown_room": "未知"
+    }
+  },
+  "ClientNonUIFeatures": {
+    "invitation_body_other": "你有 {{count}} 个新邀请。",
+    "invitation_title": "邀请",
+    "new_message_other": "{{count}} 条新消息",
+    "unread_body": "你在 Cinny 中有未读消息。"
+  },
+  "ClientRoot": {
+    "failed_to_load": "加载失败。{{message}}",
+    "sparking": "正在启动..."
+  },
+  "ClientRootOptions": {
+    "clear_cache_and_reload": "清除缓存并重新加载",
+    "logout": "退出登录"
+  },
+  "ClientSidebar": {
+    "CreateTab": {
+      "add_space": "添加空间",
+      "create_space": "创建空间",
+      "create_space_description": "为你的社区搭建一个空间。",
+      "join_with_address": "通过地址加入",
+      "join_with_address_description": "加入已有社区。"
+    },
+    "DirectTab": {
+      "direct_messages": "私信",
+      "mark_as_read": "标记为已读"
+    },
+    "ExploreTab": {
+      "explore_community": "探索社区"
+    },
+    "HomeTab": {
+      "home": "主页",
+      "mark_as_read": "标记为已读"
+    },
+    "InboxTab": {
+      "inbox": "收件箱"
+    },
+    "SettingsTab": {
+      "manage_accounts": "管理账户",
+      "switch_accounts": "切换账户",
+      "user_menu": "用户菜单",
+      "user_settings": "用户设置"
+    },
+    "SpaceTabs": {
+      "copy_link": "复制链接",
+      "invite": "邀请",
+      "mark_as_read": "标记为已读",
+      "space_settings": "空间设置",
+      "unpin": "取消固定"
+    },
+    "UnverifiedTab": {
+      "unverified_device": "设备未验证",
+      "unverified_devices": "存在未验证设备"
+    }
+  },
+  "ClientSpace": {
+    "Search": {
+      "message_search": "消息搜索",
+      "unknown_space": "未知空间"
+    },
+    "Space": {
+      "copy_link": "复制链接",
+      "invite": "邀请",
+      "join_new_space": "加入新空间",
+      "join_replacement_failed": "加入替换空间失败!",
+      "leave_space": "离开空间",
+      "lobby": "大厅",
+      "mark_as_read": "标记为已读",
+      "message_search": "消息搜索",
+      "open_new_space": "打开新空间",
+      "rooms": "房间",
+      "space_settings": "空间设置",
+      "space_upgraded": "空间已升级",
+      "tombstone_description": "此空间已被替换,不再活跃。",
+      "unknown_room": "未知"
+    }
+  },
   "Common": {
     "add": "添加",
     "back": "返回",
@@ -825,6 +1029,9 @@
     "no_rooms_yet": "你还没有可显示的房间。",
     "search_hint": "输入 <b>#</b> 搜索房间、<b>@</b> 搜索私聊、<b>*</b> 搜索空间。快捷键：<b>{{hotkey}}</b>",
     "unknown": "未知"
+  },
+  "ImageEditor": {
+    "title": "图片编辑器"
   },
   "ImagePackView": {
     "Content": {
@@ -1610,8 +1817,22 @@
       "permissions": "权限"
     }
   },
+  "SpecVersions": {
+    "continue_btn": "继续",
+    "looking_for_server": "正在查找服务器...",
+    "unable_to_connect": "无法连接到 homeserver。homeserver 或你的网络连接可能已中断。"
+  },
   "SplashScreen": {
-    "cinny_logo": "Cinny 标志"
+    "cinny_logo": "Cinny 标志",
+    "download_complete": "下载完成,正在保存会话...",
+    "downloading": "正在下载会话({{size}})",
+    "preparing": "正在准备下载你的会话..."
+  },
+  "SyncStatus": {
+    "connecting": "正在连接...",
+    "connection_lost": "连接中断!",
+    "connection_lost_reconnecting": "连接中断!正在重新连接...",
+    "reconnecting_after_other": "{{count}} 秒后重新连接..."
   },
   "TextViewer": {
     "copy_all": "复制全部"
@@ -1775,5 +1996,12 @@
     "RoomProfile": {
       "message": "发消息"
     }
+  },
+  "WelcomePage": {
+    "cinny_logo": "Cinny 标志",
+    "source_code": "源代码",
+    "sub_title": "又一款 Matrix 客户端。",
+    "support": "支持",
+    "welcome_title": "欢迎使用 Cinny"
   }
 }

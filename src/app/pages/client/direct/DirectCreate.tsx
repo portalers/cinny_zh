@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import React, { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Box, Icon, IconButton, Icons, Scroll } from 'folds';
 import { getDirectCreateSearchParams } from '../../pathSearchParam';
 import { getDirectRoomPath } from '../../pathUtils';
@@ -27,6 +28,7 @@ import { CreateChat } from '../../../features/create-chat';
 import { useClient } from '../../../hooks/useClient';
 
 export function DirectCreate() {
+  const { t } = useTranslation();
   const ct = useClient();
   const screenSize = useScreenSizeContext();
 
@@ -67,8 +69,8 @@ export function DirectCreate() {
                 <Box direction="Column" gap="700">
                   <PageHero
                     icon={<Icon size="600" src={Icons.Mention} />}
-                    title="Create Chat"
-                    subTitle="Start a private, encrypted chat by entering a user ID."
+                    title={t('ClientDirect.Create.title')}
+                    subTitle={t('ClientDirect.Create.subtitle')}
                   />
                   <CreateChat defaultUserId={userId} />
                 </Box>
