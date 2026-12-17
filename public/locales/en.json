@@ -1127,6 +1127,19 @@
     "verify_failed": "Failed to verify. Signature upload request failed.",
     "verify_manually": "Verify Manually"
   },
+  "MemberFilter": {
+    "banned": "Banned",
+    "invited": "Invited",
+    "joined": "Joined",
+    "kicked": "Kicked",
+    "left": "Left"
+  },
+  "MemberSort": {
+    "a_to_z": "A to Z",
+    "newest": "Newest",
+    "oldest": "Oldest",
+    "z_to_a": "Z to A"
+  },
   "Message": {
     "AudioContent": {
       "pause": "Pause",

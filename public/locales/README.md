@@ -29,8 +29,22 @@ const { t } = useTranslation();
 - 变量使用双花括号:`"joined_count": "{{count}} members joined"` → `t('Room.People.joined_count', { count })`
 - 复数使用 `_one` / `_other` 后缀(i18next 自动按语言规则选择;中文只有 `_other`)
 
+## 术语表(homeserver → 主服务器 等)
+
+| 英文 | 中文 |
+|---|---|
+| Homeserver | 主服务器 |
+| Room | 房间 |
+| Space | 空间 |
+| Thread | 话题 |
+| Direct Message | 私信 |
+| Timeline | 时间线 |
+| Reply | 回复 |
+| Reaction | 回应 |
+| Verify | 验证 |
+
 ## 不翻译的内容
 
-- 品牌与技术名词:Cinny、Matrix、Homeserver、SSO、E2EE、Access Token 等
+- 品牌与技术名词:Cinny、Matrix、SSO、E2EE、Access Token 等
 - 日志/`console.*` 输出、内部错误码
 - 语言名称本身(English / 简体中文 保持原样,便于母语者识别)
