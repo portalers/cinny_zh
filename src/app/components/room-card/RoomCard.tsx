@@ -26,6 +26,7 @@ import {
   config,
 } from 'folds';
 import classNames from 'classnames';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import { postJoin, PostJoinOK } from 'neurone/lib/api/matrix/client/v3/join';
 import { parseMatrixResp, printMatrixError } from 'neurone/lib/matrix-request';
@@ -104,6 +105,7 @@ function ErrorDialog({
   message: string;
   children: (openError: () => void) => ReactNode;
 }) {
+  const { t } = useTranslation();
   const [viewError, setViewError] = useState(false);
   const closeError = () => setViewError(false);
   const openError = () => setViewError(true);
@@ -130,7 +132,7 @@ function ErrorDialog({
                   </Text>
                 </Box>
                 <Button size="400" variant="Secondary" fill="Soft" onClick={closeError}>
-                  <Text size="B400">Cancel</Text>
+                  <Text size="B400">{t('Common.cancel')}</Text>
                 </Button>
               </Box>
             </Dialog>
@@ -171,6 +173,7 @@ export const RoomCard = as<'div', RoomCardProps>(
     },
     ref
   ) => {
+    const { t } = useTranslation();
     const ct = useClient();
     const { baseUrl } = ct.session;
     const useAuthentication = useMediaAuthentication();
@@ -230,7 +233,7 @@ export const RoomCard = as<'div', RoomCardProps>(
           </Avatar>
           {(roomType === RoomType.Space || localSummary.roomType === RoomType.Space) && (
             <Badge variant="Secondary" fill="Soft" outlined>
-              <Text size="L400">Space</Text>
+              <Text size="L400">{t('RoomCard.space')}</Text>
             </Badge>
           )}
         </Box>
@@ -258,7 +261,9 @@ export const RoomCard = as<'div', RoomCardProps>(
         {typeof joinedMemberCount === 'number' && (
           <Box gap="100">
             <Icon size="50" src={Icons.User} />
-            <Text size="T200">{`${millify(joinedMemberCount)} Members`}</Text>
+            <Text size="T200">
+              {t('RoomCard.member_count', { formatted: millify(joinedMemberCount) })}
+            </Text>
           </Box>
         )}
         {typeof joinedRoomId === 'string' && (
@@ -269,7 +274,7 @@ export const RoomCard = as<'div', RoomCardProps>(
             size="300"
           >
             <Text size="B300" truncate>
-              View
+              {t('RoomCard.view')}
             </Text>
           </Button>
         )}
@@ -282,7 +287,7 @@ export const RoomCard = as<'div', RoomCardProps>(
             before={joining && <Spinner size="50" variant="Secondary" fill="Solid" />}
           >
             <Text size="B300" truncate>
-              {joining ? 'Joining' : 'Join'}
+              {joining ? t('RoomCard.joining') : t('RoomCard.join')}
             </Text>
           </Button>
         )}
@@ -296,12 +301,12 @@ export const RoomCard = as<'div', RoomCardProps>(
               size="300"
             >
               <Text size="B300" truncate>
-                Retry
+                {t('Common.retry')}
               </Text>
             </Button>
             <ErrorDialog
-              title="Join Error"
-              message={joinState.error.message || 'Failed to join. Unknown Error.'}
+              title={t('RoomCard.join_error')}
+              message={joinState.error.message || t('RoomCard.join_error_unknown')}
             >
               {(openError) => (
                 <Button
@@ -313,7 +318,7 @@ export const RoomCard = as<'div', RoomCardProps>(
                   size="300"
                 >
                   <Text size="B300" truncate>
-                    View Error
+                    {t('RoomCard.view_error')}
                   </Text>
                 </Button>
               )}

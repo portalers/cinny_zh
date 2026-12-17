@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { MouseEventHandler, ReactNode, useCallback, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Avatar,
   Badge,
@@ -56,6 +57,7 @@ type RoomJoinButtonProps = {
   via?: string[];
 };
 function RoomJoinButton({ roomId, via }: RoomJoinButtonProps) {
+  const { t } = useTranslation();
   const ct = useClient();
 
   const [joinState, join] = useAsyncCallback(
@@ -89,7 +91,7 @@ function RoomJoinButton({ roomId, via }: RoomJoinButtonProps) {
                 <Text className={BreakWord} size="T400">
                   {typeof joinState.error === 'object' && joinState.error instanceof Error
                     ? joinState.error.message
-                    : 'Unknown error'}
+                    : t('FeatureLobby.RoomItem.unknown_error')}
                 </Text>
               </Box>
             </Tooltip>
@@ -102,7 +104,7 @@ function RoomJoinButton({ roomId, via }: RoomJoinButtonProps) {
               size="200"
               filled
               tabIndex={0}
-              aria-label="Join room error message"
+              aria-label={t('FeatureLobby.RoomItem.join_error_label')}
             />
           </IconButton>
         </PopOut>
@@ -118,7 +120,7 @@ function RoomJoinButton({ roomId, via }: RoomJoinButtonProps) {
         onClick={join}
         disabled={!canJoin}
       >
-        <Text size="B300">Join</Text>
+        <Text size="B300">{t('FeatureLobby.RoomItem.join')}</Text>
       </Chip>
     </Box>
   );
@@ -154,6 +156,7 @@ type RoomProfileErrorProps = {
   via?: string[];
 };
 function RoomProfileError({ roomId, suggested, inaccessibleRoom, via }: RoomProfileErrorProps) {
+  const { t } = useTranslation();
   return (
     <Box grow="Yes" gap="300">
       <Avatar>
@@ -169,12 +172,12 @@ function RoomProfileError({ roomId, suggested, inaccessibleRoom, via }: RoomProf
       <Box grow="Yes" direction="Column" className={css.ErrorNameContainer}>
         <Box gap="200" alignItems="Center">
           <Text size="H5" truncate>
-            Unknown
+            {t('FeatureLobby.RoomItem.unknown')}
           </Text>
           {suggested && (
             <Box shrink="No" alignItems="Center">
               <Badge variant="Success" fill="Soft" radii="Pill" outlined>
-                <Text size="L400">Suggested</Text>
+                <Text size="L400">{t('FeatureLobby.RoomItem.suggested')}</Text>
               </Badge>
             </Box>
           )}
@@ -182,7 +185,7 @@ function RoomProfileError({ roomId, suggested, inaccessibleRoom, via }: RoomProf
         <Box gap="200" alignItems="Center">
           {inaccessibleRoom ? (
             <Badge variant="Secondary" fill="Soft" radii="300" size="500">
-              <Text size="L400">Inaccessible</Text>
+              <Text size="L400">{t('FeatureLobby.RoomItem.inaccessible')}</Text>
             </Badge>
           ) : (
             <Text size="T200" truncate>
@@ -218,6 +221,7 @@ function RoomProfile({
   joinRule,
   options,
 }: RoomProfileProps) {
+  const { t } = useTranslation();
   return (
     <Box grow="Yes" gap="300">
       <Avatar>
@@ -236,7 +240,7 @@ function RoomProfile({
           {suggested && (
             <Box shrink="No" alignItems="Center">
               <Badge variant="Success" fill="Soft" radii="Pill" outlined>
-                <Text size="L400">Suggested</Text>
+                <Text size="L400">{t('FeatureLobby.RoomItem.suggested')}</Text>
               </Badge>
             </Box>
           )}
@@ -244,7 +248,12 @@ function RoomProfile({
         <Box gap="200" alignItems="Center">
           {memberCount && (
             <Box shrink="No" gap="200">
-              <Text size="T200" priority="300">{`${millify(memberCount)} Members`}</Text>
+              <Text size="T200" priority="300">
+                {t('FeatureLobby.RoomItem.members_count', {
+                  count: memberCount,
+                  formatted: millify(memberCount),
+                })}
+              </Text>
             </Box>
           )}
           {memberCount && topic && (
@@ -332,6 +341,7 @@ export const RoomItemCard = as<'div', RoomItemCardProps>(
     },
     ref
   ) => {
+    const { t } = useTranslation();
     const ct = useClient();
     const useAuthentication = useMediaAuthentication();
     const { roomId, content } = item;
@@ -357,7 +367,7 @@ export const RoomItemCard = as<'div', RoomItemCardProps>(
                 <RoomProfile
                   roomId={roomId}
                   roomType={localSummary.roomType}
-                  name={localSummary.name ?? 'Unknown'}
+                  name={localSummary.name ?? t('FeatureLobby.RoomItem.unknown')}
                   topic={localSummary.topic}
                   avatarUrl={
                     localSummary.avatarUrl
@@ -385,7 +395,7 @@ export const RoomItemCard = as<'div', RoomItemCardProps>(
                           fill="None"
                           size="400"
                           radii="Pill"
-                          aria-label="Open Room"
+                          aria-label={t('FeatureLobby.RoomItem.open_room')}
                         >
                           <Icon size="50" src={Icons.ArrowRight} />
                         </Chip>

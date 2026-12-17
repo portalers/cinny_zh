@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { FormEventHandler, useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Button,
@@ -62,6 +63,7 @@ type CreateSpaceFormProps = {
   onCreate?: (roomId: string) => void;
 };
 export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpaceFormProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const alive = useAlive();
 
@@ -151,7 +153,7 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
   return (
     <Box as="form" onSubmit={handleSubmit} grow="Yes" direction="Column" gap="500">
       <Box direction="Column" gap="100">
-        <Text size="L400">Access</Text>
+        <Text size="L400">{t('FeatureCreateSpace.Space.access')}</Text>
         <CreateRoomAccessSelector
           value={access}
           onSelect={setAccess}
@@ -161,7 +163,7 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
         />
       </Box>
       <Box shrink="No" direction="Column" gap="100">
-        <Text size="L400">Name</Text>
+        <Text size="L400">{t('FeatureCreateSpace.Space.name')}</Text>
         <Input
           required
           before={<Icon size="100" src={getCreateSpaceAccessToIcon(access)} />}
@@ -175,7 +177,7 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
         />
       </Box>
       <Box shrink="No" direction="Column" gap="100">
-        <Text size="L400">Topic (Optional)</Text>
+        <Text size="L400">{t('FeatureCreateSpace.Space.topic_optional')}</Text>
         <TextArea
           name="topicTextAria"
           size="500"
@@ -189,7 +191,7 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
 
       <Box shrink="No" direction="Column" gap="100">
         <Box gap="200" alignItems="End">
-          <Text size="L400">Options</Text>
+          <Text size="L400">{t('FeatureCreateSpace.Space.options')}</Text>
           <Box grow="Yes" justifyContent="End">
             <Chip
               radii="Pill"
@@ -197,7 +199,7 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
               onClick={() => setAdvance(!advance)}
               type="button"
             >
-              <Text size="T200">Advanced Options</Text>
+              <Text size="T200">{t('FeatureCreateSpace.Space.advanced_options')}</Text>
             </Chip>
           </Box>
         </Box>
@@ -223,8 +225,8 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
             gap="500"
           >
             <SettingTile
-              title="Knock to Join"
-              description="Anyone can send request to join this space."
+              title={t('FeatureCreateSpace.Space.knock_to_join')}
+              description={t('FeatureCreateSpace.Space.knock_space_description')}
               after={
                 <Switch variant="Primary" value={knock} onChange={setKnock} disabled={disabled} />
               }
@@ -239,8 +241,8 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
           gap="500"
         >
           <SettingTile
-            title="Allow Federation"
-            description="Users from other servers can join."
+            title={t('FeatureCreateSpace.Space.allow_federation')}
+            description={t('FeatureCreateSpace.Space.federation_description')}
             after={
               <Switch
                 variant="Primary"
@@ -265,12 +267,13 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
         <Box style={{ color: color.Critical.Main }} alignItems="Center" gap="200">
           <Icon src={Icons.Warning} filled size="100" />
           <Text size="T300" style={{ color: color.Critical.Main }}>
-            {error && <b>error.message</b>}
+            {error && <b>{error.message}</b>}
             {respError &&
               (respError.data.errcode === ErrorCode.M_LIMIT_EXCEEDED ? (
                 <b>
-                  Server rate-limited your request for{' '}
-                  {millisecondsToMinutes(rError.retryAfterMs(respError.data) ?? 0)} minutes!
+                  {t('FeatureCreateSpace.Space.rate_limited', {
+                    minutes: millisecondsToMinutes(rError.retryAfterMs(respError.data) ?? 0),
+                  })}
                 </b>
               ) : (
                 <b>{printMatrixError(respError)}</b>
@@ -287,7 +290,7 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
           disabled={disabled}
           before={loading && <Spinner variant="Primary" fill="Solid" size="200" />}
         >
-          <Text size="B500">Create</Text>
+          <Text size="B500">{t('Common.create')}</Text>
         </Button>
       </Box>
     </Box>

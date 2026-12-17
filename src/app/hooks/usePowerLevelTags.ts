@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import { createContext, useContext, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { PendingObservableResult } from 'neurone/lib/utils/observable';
 import { IPowerLevels } from './usePowerLevels';
 import { MemberPowerTag, StateEventType } from '../../types/matrix/room';
@@ -87,14 +88,31 @@ const DEFAULT_TAGS: PowerLevelTags = {
   },
 };
 
-const generateFallbackTag = (powerLevelTags: PowerLevelTags, power: number): MemberPowerTag => {
+// map of DEFAULT_TAGS powers to i18n keys in PowerLevelTags.*
+const DEFAULT_TAG_NAME_KEYS: Record<number, string> = {
+  9001: 'goku',
+  150: 'manager',
+  101: 'founder',
+  100: 'admin',
+  50: 'moderator',
+  0: 'member',
+  [-1]: 'muted',
+};
+
+type TranslateFn = (key: string, options?: Record<string, unknown>) => string;
+
+const generateFallbackTag = (
+  powerLevelTags: PowerLevelTags,
+  power: number,
+  translate?: TranslateFn
+): MemberPowerTag => {
   const highToLow = sortPowers(getPowers(powerLevelTags));
 
   const tagPower = highToLow.find((p) => p < power);
   const tag = typeof tagPower === 'number' ? powerLevelTags[tagPower] : undefined;
 
   return {
-    name: tag ? `${tag.name} ${power}` : `Team ${power}`,
+    name: tag ? `${tag.name} ${power}` : (translate?.('PowerLevelTags.team', { power }) ?? `Team ${power}`),
   };
 };
 
@@ -128,6 +146,7 @@ export const usePowerLevelTags = (
   powerLevels: IPowerLevels,
   eventObj: JoinRoomStateObject | undefined
 ): PowerLevelTags => {
+  const { t } = useTranslation();
   const powerLevelTags: PowerLevelTags = useMemo(() => {
     const { content } = eventObj?.event ?? {};
     const powerToTags: PowerLevelTags = { ...content };
@@ -135,12 +154,21 @@ export const usePowerLevelTags = (
     const powers = getUsedPowers(powerLevels);
     Array.from(powers).forEach((power) => {
       if (powerToTags[power]?.name === undefined) {
-        powerToTags[power] = DEFAULT_TAGS[power] ?? generateFallbackTag(DEFAULT_TAGS, power);
+        const defaultTag = DEFAULT_TAGS[power];
+        if (defaultTag) {
+          const nameKey = DEFAULT_TAG_NAME_KEYS[power];
+          powerToTags[power] = {
+            ...defaultTag,
+            name: nameKey ? t(`PowerLevelTags.${nameKey}`) : defaultTag.name,
+          };
+        } else {
+          powerToTags[power] = generateFallbackTag(DEFAULT_TAGS, power, t);
+        }
       }
     });
 
     return powerToTags;
-  }, [powerLevels, eventObj]);
+  }, [powerLevels, eventObj, t]);
 
   return powerLevelTags;
 };

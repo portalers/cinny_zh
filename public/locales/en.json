@@ -1,4 +1,10 @@
 {
+  "AccountDataEditor": {
+    "account_data": "Account Data",
+    "developer_tools": "Developer Tools",
+    "json_content": "JSON Content",
+    "unknown_error": "Unknown Error"
+  },
   "AccountSelector": {
     "accounts": "Accounts",
     "add_account": "Add Account",
@@ -7,6 +13,12 @@
     "no_account": "Do not have an account?",
     "register": "Register",
     "welcome": "Welcome to Cinny"
+  },
+  "ActionUIA": {
+    "authentication": "Authentication",
+    "choose_method": "Choose an authentication method to perform this action.",
+    "continue_with_password": "Continue with Password",
+    "continue_with_sso": "Continue with SSO"
   },
   "Auth": {
     "Login": {
@@ -112,6 +124,25 @@
   },
   "AuthLayout": {
     "logoAlt": "Cinny Logo"
+  },
+  "BackupRestore": {
+    "backup_details": "Backup Details",
+    "backup_not_verified": "Cannot start key backup because the backup could not be verified.",
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "downloading": "Downloading",
+    "keys": "Keys: {{total}}",
+    "no_backup_configured": "No key backup has been configured.",
+    "restore_backup": "Restore Backup",
+    "restoring": "Restoring: {{percent}}%",
+    "syncing": "Syncing ({{remaining}})",
+    "title": "Encryption Backup",
+    "version": "Version: {{version}}"
+  },
+  "BetaNoticeBadge": {
+    "beta": "Beta",
+    "notice": "Notice",
+    "under_testing": "This feature is under testing and may change over time."
   },
   "ClientConfig": {
     "continue": "Continue",
@@ -432,6 +463,82 @@
       "upgrade_space": "Upgrade Space"
     }
   },
+  "CreateRoom": {
+    "AccessSelector": {
+      "private": "Private",
+      "private_description": "Only people with invite can join.",
+      "public": "Public",
+      "public_description": "Anyone with the address can join.",
+      "restricted": "Restricted",
+      "restricted_description": "Only member of parent space can join."
+    },
+    "AdditionalCreator": {
+      "enter": "Enter",
+      "founders": "Founders",
+      "founders_description": "Special privileged users can be assigned during creation. These users have elevated control and can only be modified during a upgrade.",
+      "no_suggestions": "No Suggestions",
+      "provide_user_id_hint": "Please provide the user ID and hit Enter."
+    },
+    "AliasInput": {
+      "address_optional": "Address (Optional)",
+      "address_taken": "This address is already taken. Please select a different one.",
+      "discoverable_hint": "Pick an unique address to make it discoverable."
+    },
+    "TypeSelector": {
+      "chat_room": "Chat Room",
+      "chat_room_description": "Messages, photos, and videos.",
+      "voice_room": "Voice Room",
+      "voice_room_description": "Live audio and video conversations."
+    },
+    "VersionSelector": {
+      "version": "Version",
+      "versions": "Versions"
+    }
+  },
+  "DeviceVerification": {
+    "accept": "Accept",
+    "accept_instruction": "Click accept to start the verification process.",
+    "canceled": "Verification has been canceled. {{reason}}",
+    "compare_emoji_instruction": "Confirm the emoji below are displayed on both devices, in the same order:",
+    "device_verified": "Your device is verified.",
+    "request_accepted": "Verification request has been accepted.",
+    "starting_emoji": "Starting verification using emoji comparison...",
+    "they_match": "They Match",
+    "they_not_match": "Do not Match",
+    "title": "Device Verification",
+    "unexpected_verifier": "Unexpected Error! Verification is started but verifier is missing.",
+    "wait_accept_instruction": "Please accept the request from other device.",
+    "wait_accept_waiting": "Waiting for request to be accepted...",
+    "wait_start_waiting": "Waiting for the response from other device..."
+  },
+  "DeviceVerificationSetup": {
+    "continue": "Continue",
+    "cross_signing_reset_failed": "Failed to reset cross signing. No cross signing keys available.",
+    "hide": "Hide",
+    "passphrase_optional": "Passphrase (Optional)",
+    "recovery_key": "Recovery Key",
+    "reset": "Reset",
+    "reset_title": "Reset Device Verification",
+    "reset_warning": "Resetting device verification is permanent.",
+    "reset_warning_detail": "Anyone you have verified with will see security alerts and your encryption backup will be lost. You almost certainly do not want to do this, unless you have lost <b>Recovery Key</b> or <b>Recovery Passphrase</b> and every device you can verify from.",
+    "setup_intro": "Generate a <b>Recovery Key</b> for verifying identity if you do not have access to other devices. Additionally, setup a passphrase as a memorable alternative.",
+    "setup_progress": "Setup progress",
+    "setup_title": "Setup Device Verification",
+    "show": "Show",
+    "step_create_backup": "Creating your secure backup",
+    "step_cross_signing": "Setting up cross-signing",
+    "step_master_key": "Securing your master signing key",
+    "step_save_recovery_key": "Saving your recovery key information",
+    "step_secure_backup_key": "Securing your backup key",
+    "step_self_key": "Securing your self signing key",
+    "step_setup_recovery_key": "Setting up your recovery key",
+    "step_user_key": "Securing your user signing key",
+    "step_verify_device": "Verifying this device",
+    "store_key_instruction": "Store the Recovery Key in a safe place for future use, as you will need it to verify your identity if you do not have access to other devices.",
+    "uia_unsupported": "Authentication steps to perform this action are not supported by client.",
+    "unexpected_error": "Unexpected Error!",
+    "verify_failed": "Failed to verify. Signature upload request failed."
+  },
   "Editor": {
     "EmoticonAutocomplete": {
       "emojis": "Emojis"
@@ -488,10 +595,307 @@
       "sticker": "Sticker"
     }
   },
+  "EncryptedEvent": {
+    "decrypt_to_view": "Decrypt message event to view.",
+    "pending": "Waiting for message to be decrypted...",
+    "unknown_error": "Unknown error occurs while decrypting message."
+  },
+  "EventReaders": {
+    "seen_by": "Seen by"
+  },
+  "FeatureAddExisting": {
+    "add_existing": "Add Existing",
+    "apply_changes": "Apply Changes",
+    "apply_hint_count": "Apply when ready. ({{count}} Selected)",
+    "failed_to_apply": "Failed to apply changes! Please try again.",
+    "no_match_for_query": "No match found for \"{{query}}\".",
+    "no_match_found": "No Match Found",
+    "no_rooms": "No Rooms",
+    "no_rooms_yet": "You do not have any Rooms to display yet.",
+    "no_spaces": "No Spaces",
+    "no_spaces_yet": "You do not have any Spaces to display yet.",
+    "reset": "Reset",
+    "unknown": "Unknown"
+  },
+  "FeatureCall": {
+    "CameraPreview": {
+      "camera_denied": "Camera permission denied",
+      "camera_error": "Unable to access camera",
+      "camera_in_use": "Camera is in use by another app",
+      "camera_not_found": "No camera found",
+      "camera_off": "Camera off",
+      "camera_starting": "Starting camera…"
+    },
+    "Controls": {
+      "end": "End",
+      "grid_view": "Grid View",
+      "reactions": "Reactions",
+      "settings": "Settings",
+      "spotlight_view": "Spotlight View"
+    },
+    "ControlsUI": {
+      "camera_start": "Start Camera",
+      "camera_stop": "Stop Camera",
+      "chat_close": "Close Chat",
+      "chat_open": "Open Chat",
+      "mic_off": "Turn Off Microphone",
+      "mic_on": "Turn On Microphone",
+      "screenshare_start": "Start Screenshare",
+      "screenshare_stop": "Stop Screenshare",
+      "sound_off": "Turn Off Sound",
+      "sound_on": "Turn On Sound"
+    },
+    "MemberCard": {
+      "collapse": "Collapse",
+      "others_one": "+{{count}} Other",
+      "others_other": "+{{count}} Others"
+    },
+    "Prescreen": {
+      "join": "Join"
+    },
+    "View": {
+      "already_in_call": "Already in another call — End the current call to join!",
+      "empty_call": "Voice chat’s empty — Be the first to hop in!",
+      "homeserver_no_calling": "Your homeserver does not support calling.",
+      "live_count": "{{count}} Live",
+      "no_permission_join": "You don't have permission to join!",
+      "participants": "Participant",
+      "webrtc_not_supported": "Your browser does not support WebRTC, which is required for calling."
+    }
+  },
+  "FeatureCallStatus": {
+    "Control": {
+      "camera_start": "Start Camera",
+      "camera_stop": "Stop Camera",
+      "end": "End",
+      "mic_off": "Turn Off Microphone",
+      "mic_on": "Turn On Microphone",
+      "screenshare_start": "Start Screenshare",
+      "screenshare_stop": "Stop Screenshare",
+      "sound_off": "Turn Off Sound",
+      "sound_on": "Turn On Sound"
+    },
+    "LiveChip": {
+      "live_count": "{{count}} Live"
+    },
+    "MemberSpeaking": {
+      "speaking_many": "<b>{{name1}}</b><span>, </span><b>{{name2}}</b><span>, </span><b>{{name3}}</b><span> and </span><b>{{count}} others</b><span> are speaking...</span>",
+      "speaking_one": "<b>{{name}}</b><span> is speaking...</span>",
+      "speaking_three": "<b>{{name1}}</b><span>, </span><b>{{name2}}</b><span> and </span><b>{{name3}}</b><span> are speaking...</span>",
+      "speaking_two": "<b>{{name1}}</b><span> and </span><b>{{name2}}</b><span> are speaking...</span>"
+    }
+  },
   "FeatureCheck": {
     "idb_not_supported": "No IndexedDB support found. This application requires IndexedDB to store session data locally. Please make sure your browser support IndexedDB and have it enabled.",
     "missing_browser_feature": "Missing Browser Feature",
     "what_is_idb": "What is IndexedDB?"
+  },
+  "FeatureCreateChat": {
+    "e2ee_description": "Once this feature is enabled, it can't be disabled after the room is created.",
+    "e2ee_title": "End-to-End Encryption",
+    "invalid_user_id": "Please enter a valid User ID.",
+    "options": "Options",
+    "rate_limited": "Server rate-limited your request for {{minutes}} minutes!",
+    "user_id": "User ID"
+  },
+  "FeatureCreateRoom": {
+    "Modal": {
+      "new_chat_room": "New Chat Room",
+      "new_voice_room": "New Voice Room"
+    },
+    "Room": {
+      "access": "Access",
+      "advanced_options": "Advanced Options",
+      "allow_federation": "Allow Federation",
+      "e2ee_description": "Once this feature is enabled, it can't be disabled after the room is created.",
+      "e2ee_title": "End-to-End Encryption",
+      "federation_description": "Users from other servers can join.",
+      "knock_room_description": "Anyone can send request to join this room.",
+      "knock_to_join": "Knock to Join",
+      "name": "Name",
+      "options": "Options",
+      "rate_limited": "Server rate-limited your request for {{minutes}} minutes!",
+      "topic_optional": "Topic (Optional)",
+      "type": "Type"
+    }
+  },
+  "FeatureCreateSpace": {
+    "Modal": {
+      "new_space": "New Space"
+    },
+    "Space": {
+      "access": "Access",
+      "advanced_options": "Advanced Options",
+      "allow_federation": "Allow Federation",
+      "federation_description": "Users from other servers can join.",
+      "knock_space_description": "Anyone can send request to join this space.",
+      "knock_to_join": "Knock to Join",
+      "name": "Name",
+      "options": "Options",
+      "rate_limited": "Server rate-limited your request for {{minutes}} minutes!",
+      "topic_optional": "Topic (Optional)"
+    }
+  },
+  "FeatureLobby": {
+    "Header": {
+      "invite": "Invite",
+      "leave_space": "Leave Space",
+      "members": "Members",
+      "more_options": "More Options",
+      "space_settings": "Space Settings",
+      "unknown": "Unknown"
+    },
+    "Hero": {
+      "unknown": "Unknown"
+    },
+    "Hierarchy": {
+      "no_rooms": "No Rooms",
+      "no_rooms_description": "This space does not contains rooms yet."
+    },
+    "ItemMenu": {
+      "invite": "Invite",
+      "pin_to_sidebar": "Pin to Sidebar",
+      "set_suggested": "Set Suggested",
+      "settings": "Settings",
+      "unpin_from_sidebar": "Unpin from Sidebar",
+      "unset_suggested": "Unset Suggested"
+    },
+    "Lobby": {
+      "reordering": "Reordering",
+      "scroll_to_top": "Scroll to Top"
+    },
+    "RoomItem": {
+      "inaccessible": "Inaccessible",
+      "join": "Join",
+      "join_error_label": "Join room error message",
+      "members_count_one": "{{formatted}} Member",
+      "members_count_other": "{{formatted}} Members",
+      "open_room": "Open Room",
+      "suggested": "Suggested",
+      "unknown": "Unknown",
+      "unknown_error": "Unknown error"
+    },
+    "SpaceItem": {
+      "add_room": "Add Room",
+      "add_space": "Add Space",
+      "chat_room": "Chat Room",
+      "error": "Error",
+      "existing_room": "Existing Room",
+      "existing_space": "Existing Space",
+      "inaccessible": "Inaccessible",
+      "new_space": "New Space",
+      "rooms": "Rooms",
+      "suggested": "Suggested",
+      "unknown": "Unknown",
+      "voice_room": "Voice Room"
+    }
+  },
+  "FeatureMessageSearch": {
+    "Filters": {
+      "deselect_all": "Deselect All",
+      "filter": "Filter",
+      "global": "Global",
+      "no_match_found": "No match found!",
+      "recent": "Recent",
+      "relevance": "Relevance",
+      "rooms": "Rooms",
+      "rooms_for_query": "Rooms for \"{{query}}\"",
+      "save_count": "Save ({{count}})",
+      "select_rooms": "Select Rooms",
+      "sort_by": "Sort by",
+      "unknown": "Unknown"
+    },
+    "Input": {
+      "clear": "Clear",
+      "enter": "Enter",
+      "search_for_keyword": "Search for keyword"
+    },
+    "ResultGroup": {
+      "open": "Open",
+      "unknown": "Unknown"
+    },
+    "Search": {
+      "hero_sub_title": "Find helpful messages in your community by searching with related keywords.",
+      "no_results_for": "No results found for <b>\"{{term}}\"</b>",
+      "results_for": "Results for \"{{term}}\"",
+      "scroll_to_top": "Scroll to Top",
+      "search_messages": "Search Messages"
+    }
+  },
+  "FeatureSearch": {
+    "no_match_for_query": "No match found for \"{{query}}\".",
+    "no_match_found": "No Match Found",
+    "no_rooms": "No Rooms",
+    "no_rooms_yet": "You do not have any Rooms to display yet.",
+    "search_hint": "Type <b>#</b> for rooms, <b>@</b> for DMs and <b>*</b> for spaces. Hotkey: <b>{{hotkey}}</b>",
+    "unknown": "Unknown"
+  },
+  "ImagePackView": {
+    "Content": {
+      "apply_changes": "Apply Changes",
+      "apply_failed": "Failed to apply changes! Please try again.",
+      "changes_saved": "Changes saved! Apply when ready.",
+      "images": "Images",
+      "images_usage": "Images Usage",
+      "images_usage_desc": "Select how the images are being used: as emojis, as stickers, or as both.",
+      "pack": "Pack",
+      "reset": "Reset",
+      "select": "Select",
+      "upload_images": "Upload Images",
+      "upload_images_desc": "Select images from your storage to upload them in pack."
+    },
+    "Meta": {
+      "attribution": "Attribution",
+      "name": "Name",
+      "pack_avatar": "Pack Avatar",
+      "reset": "Reset",
+      "unknown": "Unknown",
+      "upload": "Upload"
+    },
+    "Tile": {
+      "body": "Body:",
+      "shortcode": "Shortcode:",
+      "undo": "Undo"
+    },
+    "UsageSwitcher": {
+      "usage_both": "Both",
+      "usage_emoji": "Emoji",
+      "usage_sticker": "Sticker"
+    },
+    "View": {
+      "emojis_stickers": "Emojis & Stickers"
+    }
+  },
+  "ImageViewer": {
+    "zoom_in": "Zoom In",
+    "zoom_out": "Zoom Out"
+  },
+  "InviteUserPrompt": {
+    "invite": "Invite",
+    "reason_optional": "Reason (Optional)",
+    "user_id": "User ID"
+  },
+  "JoinAddressPrompt": {
+    "address": "Address",
+    "enter_address_hint": "Enter public address to join the community. Addresses looks like:",
+    "invalid_address": "Invalid Address",
+    "join_with_address": "Join with Address",
+    "open": "Open"
+  },
+  "JoinRulesSwitcher": {
+    "unsupported": "Unsupported"
+  },
+  "LeaveRoomPrompt": {
+    "confirm_room": "Are you sure you want to leave this room?",
+    "failed_to_leave": "Failed to leave room! {{error}}",
+    "leave_room": "Leave Room",
+    "leaving": "Leaving..."
+  },
+  "LeaveSpacePrompt": {
+    "confirm_space": "Are you sure you want to leave this space?",
+    "failed_to_leave": "Failed to leave space! {{error}}",
+    "leave_space": "Leave Space",
+    "leaving": "Leaving..."
   },
   "LogoutDialog": {
     "alert": "Alert",
@@ -502,6 +906,16 @@
     "title": "Logout",
     "unverifiedDevice": "Unverified Device",
     "unverifiedDeviceDescription": "Verify your device before logging out to save your encrypted messages."
+  },
+  "ManualVerification": {
+    "device_verified": "Device verified!",
+    "import_keys_failed": "Failed to import to CrossSigningSecrets keys!",
+    "provide_key": "Provide recovery key.",
+    "recovery_key": "Recovery Key",
+    "recovery_passphrase": "Recovery Passphrase",
+    "select_method": "Select a verification method.",
+    "verify_failed": "Failed to verify. Signature upload request failed.",
+    "verify_manually": "Verify Manually"
   },
   "Message": {
     "AudioContent": {
@@ -560,10 +974,45 @@
       "watch": "Watch"
     }
   },
+  "OrDivider": {
+    "or": "OR"
+  },
   "Organisms": {
     "RoomCommon": {
       "changed_room_name": " changed room name"
     }
+  },
+  "PdfViewer": {
+    "failed_to_load": "Failed to load PDF",
+    "jump_to_page": "Jump To Page",
+    "page_number": "Page Number",
+    "previous": "Previous",
+    "zoom_in": "Zoom In",
+    "zoom_out": "Zoom Out"
+  },
+  "PowerLevelTags": {
+    "admin": "Admin",
+    "founder": "Founder",
+    "goku": "Goku",
+    "manager": "Manager",
+    "member": "Member",
+    "moderator": "Moderator",
+    "muted": "Muted",
+    "team": "Team {{power}}"
+  },
+  "Presence": {
+    "Labels": {
+      "offline": "Away",
+      "online": "Active",
+      "unavailable": "Busy"
+    }
+  },
+  "RenderInlineContent": {
+    "audio": "Audio",
+    "file": "File",
+    "image": "Image",
+    "sticker": "Sticker",
+    "video": "Video"
   },
   "Room": {
     "CallChatView": {
@@ -757,6 +1206,31 @@
       "others_other": "{{count}} others"
     }
   },
+  "RoomAccess": {
+    "Labels": {
+      "invite_only": "Invite Only",
+      "knock": "Knock & Invite",
+      "knock_restricted": "Space Members or Knock",
+      "public": "Public",
+      "space_members": "Space Members"
+    }
+  },
+  "RoomCard": {
+    "join": "Join",
+    "join_error": "Join Error",
+    "join_error_unknown": "Failed to join. Unknown Error.",
+    "joining": "Joining",
+    "member_count": "{{formatted}} Members",
+    "space": "Space",
+    "view": "View",
+    "view_error": "View Error"
+  },
+  "RoomIntro": {
+    "beginning_of_conversation": "This is the beginning of conversation.",
+    "created_by": "Created by <b>@{{creatorName}}</b> on {{date}} {{time}}",
+    "invite_member": "Invite Member",
+    "open_old_room": "Open Old Room"
+  },
   "RoomNav": {
     "Item": {
       "copy_link": "Copy Link",
@@ -774,12 +1248,53 @@
       "view_more": "View {{count}} More"
     }
   },
+  "RoomNotificationSwitcher": {
+    "all_messages": "All Messages",
+    "default": "Default",
+    "mention_keywords": "Mention & Keywords",
+    "mute": "Mute"
+  },
   "RoomSettings": {
     "General": {
       "addresses": "Addresses",
       "advanced_options": "Advanced Options",
       "general": "General",
       "options": "Options"
+    },
+    "PermissionItems": {
+      "ban": "Ban",
+      "calls": "Calls",
+      "change_all_permission": "Change All Permission",
+      "change_room_access": "Change Room Access",
+      "change_server_acls": "Change Server ACLs",
+      "delete_others_messages": "Delete Others Messages",
+      "delete_self_messages": "Delete Self Messages",
+      "edit_power_levels": "Edit Power Levels",
+      "enable_encryption": "Enable Encryption",
+      "history_visibility": "History Visibility",
+      "invite": "Invite",
+      "kick": "Kick",
+      "manage_emojis_stickers": "Manage Emojis & Stickers",
+      "messages": "Messages",
+      "moderation": "Moderation",
+      "modify_widgets": "Modify Widgets",
+      "other": "Other",
+      "other_message_events": "Other Message Events",
+      "other_settings": "Other Settings",
+      "pin_messages": "Pin Messages",
+      "ping_room": "Ping @room",
+      "publish_address": "Publish Address",
+      "room_avatar": "Room Avatar",
+      "room_name": "Room Name",
+      "room_overview": "Room Overview",
+      "room_topic": "Room Topic",
+      "send_encrypted_messages": "Send Encrypted Messages",
+      "send_messages": "Send Messages",
+      "send_reactions": "Send Reactions",
+      "send_stickers": "Send Stickers",
+      "settings": "Settings",
+      "start_or_join_call": "Start or Join Call",
+      "upgrade_room": "Upgrade Room"
     },
     "Permissions": {
       "permissions": "Permissions"
@@ -792,6 +1307,13 @@
       "members": "Members",
       "permissions": "Permissions"
     }
+  },
+  "SecretStorage": {
+    "invalid_key": "Invalid recovery key.",
+    "invalid_passphrase": "Invalid recovery passphrase.",
+    "recovery_key": "Recovery Key",
+    "recovery_passphrase": "Recovery Passphrase",
+    "verify": "Verify"
   },
   "Settings": {
     "About": {
@@ -1069,6 +1591,29 @@
       "general": "General",
       "options": "Options"
     },
+    "PermissionItems": {
+      "ban": "Ban",
+      "change_all_permission": "Change All Permission",
+      "change_server_acls": "Change Server ACLs",
+      "change_space_access": "Change Space Access",
+      "edit_power_levels": "Edit Power Levels",
+      "invite": "Invite",
+      "kick": "Kick",
+      "manage": "Manage",
+      "manage_emojis_stickers": "Manage Emojis & Stickers",
+      "manage_space_rooms": "Manage space rooms",
+      "message_events": "Message Events",
+      "moderation": "Moderation",
+      "other": "Other",
+      "other_settings": "Other Settings",
+      "publish_address": "Publish Address",
+      "settings": "Settings",
+      "space_avatar": "Space Avatar",
+      "space_name": "Space Name",
+      "space_overview": "Space Overview",
+      "space_topic": "Space Topic",
+      "upgrade_space": "Upgrade Space"
+    },
     "Permissions": {
       "permissions": "Permissions"
     },
@@ -1083,6 +1628,39 @@
   },
   "SplashScreen": {
     "cinny_logo": "Cinny Logo"
+  },
+  "TextViewer": {
+    "copy_all": "Copy All"
+  },
+  "TimeDate": {
+    "DatePicker": {
+      "day": "Day",
+      "month": "Month",
+      "month_1": "Jan",
+      "month_10": "Oct",
+      "month_11": "Nov",
+      "month_12": "Dec",
+      "month_2": "Feb",
+      "month_3": "Mar",
+      "month_4": "Apr",
+      "month_5": "May",
+      "month_6": "Jun",
+      "month_7": "Jul",
+      "month_8": "Aug",
+      "month_9": "Sep",
+      "year": "Year"
+    },
+    "TimePicker": {
+      "am": "AM",
+      "hour": "Hour",
+      "minutes": "Minutes",
+      "period": "Period",
+      "pm": "PM"
+    }
+  },
+  "UIAFlowOverlay": {
+    "exit": "Exit",
+    "step_of": "Step {{current}}/{{total}}"
   },
   "UiaStages": {
     "DummyStage": {
@@ -1134,6 +1712,85 @@
     },
     "TermsStage": {
       "submitFailed": "Failed to submit Terms and Condition Acceptance."
+    }
+  },
+  "UploadBoard": {
+    "files": "Files",
+    "remove_all": "Remove All",
+    "send": "Send",
+    "upload_failed": "Upload Failed"
+  },
+  "UploadCard": {
+    "CompactRenderer": {
+      "cancel_upload": "Cancel Upload",
+      "file_size_exceeded": "The file size exceeds the limit. Maximum allowed size is <b>{{maxSize}}</b>, but the uploaded file is <b>{{fileSize}}</b>.",
+      "retry_upload": "Retry Upload"
+    },
+    "Renderer": {
+      "cancel_upload": "Cancel Upload",
+      "file_size_exceeded": "The file size exceeds the limit. Maximum allowed size is <b>{{maxSize}}</b>, but the uploaded file is <b>{{fileSize}}</b>.",
+      "retry_upload": "Retry Upload",
+      "spoiler": "Spoiler"
+    }
+  },
+  "UserProfile": {
+    "Chips": {
+      "activity": "Activity",
+      "blocked_user": "Blocked User",
+      "blocked_user_desc": "You do not receive any messages or invites from this user.",
+      "copy_server": "Copy Server",
+      "copy_user_id": "Copy User ID",
+      "copy_user_link": "Copy User Link",
+      "direct_messages": "Direct Messages",
+      "explore_community": "Explore Community",
+      "mutual_rooms": "Mutual Rooms",
+      "mutual_rooms_count_one": "{{count}} Mutual Room",
+      "mutual_rooms_count_other": "{{count}} Mutual Rooms",
+      "open_in_browser": "Open in Browser",
+      "rooms": "Rooms",
+      "spaces": "Spaces",
+      "unknown": "Unknown"
+    },
+    "CreatorChip": {
+      "manage_powers": "Manage Powers"
+    },
+    "Hero": {
+      "bio": "Bio",
+      "local_time": "{{time}} local time · {{timezone}}",
+      "local_time_offset": " ({{offset}})"
+    },
+    "Moderation": {
+      "ban_from_room": "Ban from Room",
+      "banned_by": "Banned by: <b>{{bannedBy}}</b>",
+      "banned_user": "Banned User",
+      "block_user": "Block User",
+      "cancel_invite": "Cancel Invite",
+      "invite_to_room": "Invite to Room",
+      "invited_by": "Invited by: <b>{{invitedBy}}</b>",
+      "invited_user": "Invited User",
+      "kick_from_room": "Kick from Room",
+      "kicked_by": "Kicked by: <b>{{kickedBy}}</b>",
+      "kicked_user": "Kicked User",
+      "moderation": "Moderation",
+      "no_reason": "<i>No Reason Provided.</i>",
+      "reason": "Reason: <b>{{reason}}</b>",
+      "reason_optional": "Reason (Optional)",
+      "unban": "Unban",
+      "unblock_user": "Unblock User",
+      "unknown_error": "Unknown error."
+    },
+    "PowerChip": {
+      "demote": "Demote",
+      "error_title": "Error: {{name}}",
+      "manage_powers": "Manage Powers",
+      "promote": "Promote",
+      "self_demotion": "Self Demotion",
+      "self_demotion_desc": "You are about to demote yourself! You will not be able to regain this power yourself. Are you sure?",
+      "shared_power": "Shared Power",
+      "shared_power_desc": "You are promoting the user to have the same power as yourself! You will not be able to change their power afterward. Are you sure?"
+    },
+    "RoomProfile": {
+      "message": "Message"
     }
   }
 }

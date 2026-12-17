@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { RefObject, useMemo, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Badge, Box, color, Header, Scroll, Text, toRem } from 'folds';
 import { useCallEmbed, useCallJoined, useCallEmbedPlacementSync } from '../../hooks/useCallEmbed';
 import { ContainerColor } from '../../styles/ContainerColor.css';
@@ -27,17 +28,19 @@ import { useClient } from '../../hooks/useClient';
 import { CameraPreview } from './CameraPreview';
 
 function LivekitServerMissingMessage() {
+  const { t } = useTranslation();
   return (
     <Text style={{ margin: 'auto', color: color.Critical.Main }} size="L400" align="Center">
-      Your homeserver does not support calling.
+      {t('FeatureCall.View.homeserver_no_calling')}
     </Text>
   );
 }
 
 function WebRTCMissingError() {
+  const { t } = useTranslation();
   return (
     <Text style={{ margin: 'auto', color: color.Critical.Main }} size="L400" align="Center">
-      Your browser does not support WebRTC, which is required for calling.
+      {t('FeatureCall.View.webrtc_not_supported')}
     </Text>
   );
 }
@@ -51,6 +54,7 @@ function JoinMessage({
   livekitSupported?: boolean;
   rtcSupported?: boolean;
 }) {
+  const { t } = useTranslation();
   if (rtcSupported === false) {
     return <WebRTCMissingError />;
   }
@@ -63,28 +67,31 @@ function JoinMessage({
 
   return (
     <Text style={{ margin: 'auto' }} size="L400" align="Center">
-      Voice chat’s empty — Be the first to hop in!
+      {t('FeatureCall.View.empty_call')}
     </Text>
   );
 }
 
 function NoPermissionMessage() {
+  const { t } = useTranslation();
   return (
     <Text style={{ margin: 'auto' }} size="L400" align="Center">
-      You don&#39;t have permission to join!
+      {t('FeatureCall.View.no_permission_join')}
     </Text>
   );
 }
 
 function AlreadyInCallMessage() {
+  const { t } = useTranslation();
   return (
     <Text style={{ margin: 'auto', color: color.Warning.Main }} size="L400" align="Center">
-      Already in another call — End the current call to join!
+      {t('FeatureCall.View.already_in_call')}
     </Text>
   );
 }
 
 function CallPrescreen() {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const livekitSupported = useLivekitSupport();
@@ -115,11 +122,11 @@ function CallPrescreen() {
           {hasParticipant && (
             <Header size="300">
               <Box grow="Yes" alignItems="Center">
-                <Text size="L400">Participant</Text>
+                <Text size="L400">{t('FeatureCall.View.participants')}</Text>
               </Box>
               <Badge variant="Critical" fill="Solid" size="400">
                 <Text as="span" size="L400" truncate>
-                  {users.length} Live
+                  {t('FeatureCall.View.live_count', { count: users.length })}
                 </Text>
               </Badge>
             </Header>

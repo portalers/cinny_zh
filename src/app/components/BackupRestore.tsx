@@ -26,6 +26,7 @@ import {
   Text,
 } from 'folds';
 import FocusTrap from 'focus-trap-react';
+import { useTranslation } from 'react-i18next';
 import { InfoCard } from './info-card';
 import { stopPropagation } from '../utils/keyboard';
 import { bytesToSize } from '../utils/common';
@@ -37,6 +38,7 @@ type BackupStatusProps = {
   active: boolean;
 };
 function BackupStatus({ active }: BackupStatusProps) {
+  const { t } = useTranslation();
   return (
     <Box as="span" gap="100" alignItems="Center">
       <Badge variant={active ? 'Success' : 'Critical'} fill="Solid" size="200" radii="Pill" />
@@ -45,13 +47,14 @@ function BackupStatus({ active }: BackupStatusProps) {
         size="L400"
         style={{ color: active ? color.Success.Main : color.Critical.Main }}
       >
-        {active ? 'Connected' : 'Disconnected'}
+        {active ? t('BackupRestore.connected') : t('BackupRestore.disconnected')}
       </Text>
     </Box>
   );
 }
 
 function BackupSyncing() {
+  const { t } = useTranslation();
   const ct = useClient();
   const [countState] = useAsyncCallbackValue(useCallback(() => ct.machine.roomKeys.count(), [ct]));
 
@@ -63,7 +66,7 @@ function BackupSyncing() {
     <Box as="span" gap="100" alignItems="Center">
       <Spinner size="50" variant="Primary" fill="Soft" />
       <Text as="span" size="L400" style={{ color: color.Primary.Main }}>
-        Syncing ({remaining ?? '...'})
+        {t('BackupRestore.syncing', { remaining: remaining ?? '...' })}
       </Text>
     </Box>
   );
@@ -76,13 +79,14 @@ function BackupProgressFetching({
   receivedBytes: number;
   totalBytes?: number;
 }) {
+  const { t } = useTranslation();
   const receviedStr = bytesToSize(receivedBytes);
   const totalStr = totalBytes ? bytesToSize(totalBytes) : undefined;
 
   return (
     <Box grow="Yes" gap="200" alignItems="Center">
       <Badge variant="Secondary" fill="Solid" radii="300">
-        <Text size="L400">Downloading</Text>
+        <Text size="L400">{t('BackupRestore.downloading')}</Text>
       </Badge>
       <Box grow="Yes" direction="Column">
         <ProgressBar
@@ -105,12 +109,12 @@ type BackupProgressProps = {
   imported: number;
 };
 function BackupProgress({ total, imported }: BackupProgressProps) {
+  const { t } = useTranslation();
+  const percentStr = total ? `${Math.round(percent(0, total, imported))}%` : '0%';
   return (
     <Box grow="Yes" gap="200" alignItems="Center">
       <Badge variant="Secondary" fill="Solid" radii="300">
-        <Text size="L400">
-          Restoring: {total ? `${Math.round(percent(0, total, imported))}%` : '0%'}
-        </Text>
+        <Text size="L400">{t('BackupRestore.restoring', { percent: percentStr })}</Text>
       </Badge>
       <Box grow="Yes" direction="Column">
         <ProgressBar variant="Secondary" size="300" min={0} max={total} value={imported} />
@@ -127,6 +131,7 @@ function BackupProgress({ total, imported }: BackupProgressProps) {
 }
 
 export function BackupRestoreTile() {
+  const { t } = useTranslation();
   const ct = useClient();
   const backupInfo = useObservableValue(ct.backupInfo);
   const keyBackup = useObservableValue(ct.megolmBackup.keyBackup);
@@ -150,7 +155,7 @@ export function BackupRestoreTile() {
   return (
     <InfoCard
       variant="Surface"
-      title="Encryption Backup"
+      title={t('BackupRestore.title')}
       after={
         <Box alignItems="Center" gap="200">
           {backupInfo && (
@@ -188,12 +193,14 @@ export function BackupRestoreTile() {
                         <Box direction="Column" gap="200">
                           <InfoCard
                             variant="SurfaceVariant"
-                            title="Backup Details"
+                            title={t('BackupRestore.backup_details')}
                             description={
                               <>
-                                <span>Version: {backupInfo.version}</span>
+                                <span>
+                                  {t('BackupRestore.version', { version: backupInfo.version })}
+                                </span>
                                 <br />
-                                <span>Keys: {backupInfo.count}</span>
+                                <span>{t('BackupRestore.keys', { total: backupInfo.count })}</span>
                               </>
                             }
                           />
@@ -206,7 +213,7 @@ export function BackupRestoreTile() {
                           onClick={restoring ? undefined : handleRestore}
                           before={<Icon size="100" src={Icons.Download} />}
                         >
-                          <Text size="B300">Restore Backup</Text>
+                          <Text size="B300">{t('BackupRestore.restore_backup')}</Text>
                         </Button>
                       </Box>
                     </Menu>
@@ -220,13 +227,13 @@ export function BackupRestoreTile() {
     >
       {!backupInfo && (
         <Text size="T200" style={{ color: color.Critical.Main }}>
-          <b>No key backup has been configured.</b>
+          <b>{t('BackupRestore.no_backup_configured')}</b>
         </Text>
       )}
 
       {backupInfo && !keyBackup && (
         <Text size="T200" style={{ color: color.Critical.Main }}>
-          <b>Cannot start key backup because the backup could not be verified.</b>
+          <b>{t('BackupRestore.backup_not_verified')}</b>
         </Text>
       )}
       {restoreState.type === 'download' && (

@@ -1,4 +1,10 @@
 {
+  "AccountDataEditor": {
+    "account_data": "账户数据",
+    "developer_tools": "开发者工具",
+    "json_content": "JSON 内容",
+    "unknown_error": "未知错误"
+  },
   "AccountSelector": {
     "accounts": "账户",
     "add_account": "添加账户",
@@ -7,6 +13,12 @@
     "no_account": "还没有账户?",
     "register": "注册",
     "welcome": "欢迎使用 Cinny"
+  },
+  "ActionUIA": {
+    "authentication": "身份验证",
+    "choose_method": "请选择执行此操作的身份验证方式。",
+    "continue_with_password": "使用密码继续",
+    "continue_with_sso": "使用 SSO 继续"
   },
   "Auth": {
     "Login": {
@@ -112,6 +124,25 @@
   },
   "AuthLayout": {
     "logoAlt": "Cinny 标志"
+  },
+  "BackupRestore": {
+    "backup_details": "备份详情",
+    "backup_not_verified": "无法启动密钥备份,因为该备份未通过验证。",
+    "connected": "已连接",
+    "disconnected": "未连接",
+    "downloading": "正在下载",
+    "keys": "密钥:{{total}}",
+    "no_backup_configured": "尚未配置密钥备份。",
+    "restore_backup": "恢复备份",
+    "restoring": "正在恢复:{{percent}}%",
+    "syncing": "正在同步({{remaining}})",
+    "title": "加密备份",
+    "version": "版本:{{version}}"
+  },
+  "BetaNoticeBadge": {
+    "beta": "Beta",
+    "notice": "提示",
+    "under_testing": "此功能处于测试阶段，后续可能会发生变化。"
   },
   "ClientConfig": {
     "continue": "继续",
@@ -430,6 +461,82 @@
       "upgrade_space": "升级空间"
     }
   },
+  "CreateRoom": {
+    "AccessSelector": {
+      "private": "私密",
+      "private_description": "仅受邀者可以加入。",
+      "public": "公开",
+      "public_description": "任何知道地址的人都可以加入。",
+      "restricted": "受限",
+      "restricted_description": "仅父空间的成员可以加入。"
+    },
+    "AdditionalCreator": {
+      "enter": "添加",
+      "founders": "创建者",
+      "founders_description": "可在创建时指派特殊权限用户。这些用户拥有更高的控制权,且只能在房间升级时修改。",
+      "no_suggestions": "没有建议",
+      "provide_user_id_hint": "请提供用户 ID 并按 Enter。"
+    },
+    "AliasInput": {
+      "address_optional": "地址(可选)",
+      "address_taken": "该地址已被占用,请选择其他地址。",
+      "discoverable_hint": "设置一个唯一地址,方便他人发现。"
+    },
+    "TypeSelector": {
+      "chat_room": "聊天房间",
+      "chat_room_description": "消息、照片和视频。",
+      "voice_room": "语音房间",
+      "voice_room_description": "实时音视频对话。"
+    },
+    "VersionSelector": {
+      "version": "版本",
+      "versions": "版本列表"
+    }
+  },
+  "DeviceVerification": {
+    "accept": "接受",
+    "accept_instruction": "点击“接受”以开始验证流程。",
+    "canceled": "验证已取消。{{reason}}",
+    "compare_emoji_instruction": "请确认以下表情以相同的顺序显示在两台设备上:",
+    "device_verified": "你的设备已验证。",
+    "request_accepted": "验证请求已被接受。",
+    "starting_emoji": "正在通过表情比对启动验证…",
+    "they_match": "表情一致",
+    "they_not_match": "表情不一致",
+    "title": "设备验证",
+    "unexpected_verifier": "意外错误!验证已开始,但验证器缺失。",
+    "wait_accept_instruction": "请在另一台设备上接受此请求。",
+    "wait_accept_waiting": "正在等待请求被接受…",
+    "wait_start_waiting": "正在等待另一台设备的响应…"
+  },
+  "DeviceVerificationSetup": {
+    "continue": "继续",
+    "cross_signing_reset_failed": "重置交叉签名失败,没有可用的交叉签名密钥。",
+    "hide": "隐藏",
+    "passphrase_optional": "口令(可选)",
+    "recovery_key": "Recovery Key",
+    "reset": "重置",
+    "reset_title": "重置设备验证",
+    "reset_warning": "重置设备验证的操作不可撤销。",
+    "reset_warning_detail": "所有与你完成验证的人都会收到安全提醒,你的加密备份也将丢失。除非你已经丢失了 <b>Recovery Key</b> 或 <b>恢复口令</b> 以及所有可用于验证的设备,否则几乎可以确定你并不想这样做。",
+    "setup_intro": "如果你无法访问其他设备,可生成一个 <b>Recovery Key</b> 用于验证身份。此外,还可以设置一个便于记忆的口令作为替代方式。",
+    "setup_progress": "设置进度",
+    "setup_title": "设置设备验证",
+    "show": "显示",
+    "step_create_backup": "正在创建你的安全备份",
+    "step_cross_signing": "正在设置交叉签名",
+    "step_master_key": "正在保护你的主签名密钥",
+    "step_save_recovery_key": "正在保存你的 Recovery Key 信息",
+    "step_secure_backup_key": "正在保护你的备份密钥",
+    "step_self_key": "正在保护你的自身签名密钥",
+    "step_setup_recovery_key": "正在设置你的 Recovery Key",
+    "step_user_key": "正在保护你的用户签名密钥",
+    "step_verify_device": "正在验证此设备",
+    "store_key_instruction": "请将 Recovery Key 妥善保存在安全的地方,当你无法访问其他设备时,需要用它来验证身份。",
+    "uia_unsupported": "当前客户端不支持执行此操作所需的身份验证步骤。",
+    "unexpected_error": "意外错误!",
+    "verify_failed": "验证失败,签名上传请求失败。"
+  },
   "Editor": {
     "EmoticonAutocomplete": {
       "emojis": "表情符号"
@@ -486,10 +593,305 @@
       "sticker": "贴纸"
     }
   },
+  "EncryptedEvent": {
+    "decrypt_to_view": "解密消息事件后可查看。",
+    "pending": "正在等待消息解密…",
+    "unknown_error": "解密消息时发生未知错误。"
+  },
+  "EventReaders": {
+    "seen_by": "已读"
+  },
+  "FeatureAddExisting": {
+    "add_existing": "添加已有",
+    "apply_changes": "应用更改",
+    "apply_hint_count": "准备好后即可应用（已选择 {{count}} 个）",
+    "failed_to_apply": "应用更改失败！请重试。",
+    "no_match_for_query": "未找到与“{{query}}”匹配的内容。",
+    "no_match_found": "未找到匹配项",
+    "no_rooms": "没有房间",
+    "no_rooms_yet": "你还没有可显示的房间。",
+    "no_spaces": "没有空间",
+    "no_spaces_yet": "你还没有可显示的空间。",
+    "reset": "重置",
+    "unknown": "未知"
+  },
+  "FeatureCall": {
+    "CameraPreview": {
+      "camera_denied": "摄像头权限被拒绝",
+      "camera_error": "无法访问摄像头",
+      "camera_in_use": "摄像头正被其他应用使用",
+      "camera_not_found": "未找到摄像头",
+      "camera_off": "摄像头已关闭",
+      "camera_starting": "正在启动摄像头…"
+    },
+    "Controls": {
+      "end": "挂断",
+      "grid_view": "网格视图",
+      "reactions": "表情回应",
+      "settings": "设置",
+      "spotlight_view": "聚焦视图"
+    },
+    "ControlsUI": {
+      "camera_start": "开启摄像头",
+      "camera_stop": "关闭摄像头",
+      "chat_close": "关闭聊天",
+      "chat_open": "打开聊天",
+      "mic_off": "关闭麦克风",
+      "mic_on": "开启麦克风",
+      "screenshare_start": "开始共享屏幕",
+      "screenshare_stop": "停止共享屏幕",
+      "sound_off": "关闭声音",
+      "sound_on": "开启声音"
+    },
+    "MemberCard": {
+      "collapse": "收起",
+      "others_other": "+{{count}} 人"
+    },
+    "Prescreen": {
+      "join": "加入"
+    },
+    "View": {
+      "already_in_call": "你已在另一个通话中——先结束当前通话再加入!",
+      "empty_call": "语音通话还没有人——快来当第一个吧!",
+      "homeserver_no_calling": "你的 Homeserver 不支持通话",
+      "live_count": "{{count}} 人在线",
+      "no_permission_join": "你没有权限加入!",
+      "participants": "参与者",
+      "webrtc_not_supported": "你的浏览器不支持通话所需的 WebRTC"
+    }
+  },
+  "FeatureCallStatus": {
+    "Control": {
+      "camera_start": "开启摄像头",
+      "camera_stop": "关闭摄像头",
+      "end": "挂断",
+      "mic_off": "关闭麦克风",
+      "mic_on": "开启麦克风",
+      "screenshare_start": "开始共享屏幕",
+      "screenshare_stop": "停止共享屏幕",
+      "sound_off": "关闭声音",
+      "sound_on": "开启声音"
+    },
+    "LiveChip": {
+      "live_count": "{{count}} 人在线"
+    },
+    "MemberSpeaking": {
+      "speaking_many": "<b>{{name1}}</b><span>、</span><b>{{name2}}</b><span>、</span><b>{{name3}}</b><span>和</span><b>其他 {{count}} 人</b><span>正在发言...</span>",
+      "speaking_one": "<b>{{name}}</b><span>正在发言...</span>",
+      "speaking_three": "<b>{{name1}}</b><span>、</span><b>{{name2}}</b><span>和</span><b>{{name3}}</b><span>正在发言...</span>",
+      "speaking_two": "<b>{{name1}}</b><span>和</span><b>{{name2}}</b><span>正在发言...</span>"
+    }
+  },
   "FeatureCheck": {
     "idb_not_supported": "未检测到 IndexedDB 支持。本应用需要 IndexedDB 在本地存储会话数据。请确保你的浏览器支持并已启用 IndexedDB。",
     "missing_browser_feature": "缺少浏览器功能",
     "what_is_idb": "什么是 IndexedDB?"
+  },
+  "FeatureCreateChat": {
+    "e2ee_description": "此功能一旦启用,房间创建后将无法关闭。",
+    "e2ee_title": "端到端加密",
+    "invalid_user_id": "请输入有效的用户 ID。",
+    "options": "选项",
+    "rate_limited": "服务器已将你的请求限流,请 {{minutes}} 分钟后再试。",
+    "user_id": "用户 ID"
+  },
+  "FeatureCreateRoom": {
+    "Modal": {
+      "new_chat_room": "新建聊天房间",
+      "new_voice_room": "新建语音房间"
+    },
+    "Room": {
+      "access": "访问权限",
+      "advanced_options": "高级选项",
+      "allow_federation": "允许联邦",
+      "e2ee_description": "此功能一旦启用,房间创建后将无法关闭。",
+      "e2ee_title": "端到端加密",
+      "federation_description": "其他服务器的用户也可以加入。",
+      "knock_room_description": "任何人都可以发送加入此房间的申请。",
+      "knock_to_join": "敲门加入",
+      "name": "名称",
+      "options": "选项",
+      "rate_limited": "服务器已将你的请求限流,请 {{minutes}} 分钟后再试。",
+      "topic_optional": "主题(可选)",
+      "type": "类型"
+    }
+  },
+  "FeatureCreateSpace": {
+    "Modal": {
+      "new_space": "新建空间"
+    },
+    "Space": {
+      "access": "访问权限",
+      "advanced_options": "高级选项",
+      "allow_federation": "允许联邦",
+      "federation_description": "其他服务器的用户也可以加入。",
+      "knock_space_description": "任何人都可以发送加入此空间的申请。",
+      "knock_to_join": "敲门加入",
+      "name": "名称",
+      "options": "选项",
+      "rate_limited": "服务器已将你的请求限流,请 {{minutes}} 分钟后再试。",
+      "topic_optional": "主题(可选)"
+    }
+  },
+  "FeatureLobby": {
+    "Header": {
+      "invite": "邀请",
+      "leave_space": "离开空间",
+      "members": "成员",
+      "more_options": "更多选项",
+      "space_settings": "空间设置",
+      "unknown": "未知"
+    },
+    "Hero": {
+      "unknown": "未知"
+    },
+    "Hierarchy": {
+      "no_rooms": "暂无房间",
+      "no_rooms_description": "此空间还没有任何房间。"
+    },
+    "ItemMenu": {
+      "invite": "邀请",
+      "pin_to_sidebar": "固定到侧边栏",
+      "set_suggested": "设为推荐",
+      "settings": "设置",
+      "unpin_from_sidebar": "从侧边栏取消固定",
+      "unset_suggested": "取消推荐"
+    },
+    "Lobby": {
+      "reordering": "正在排序",
+      "scroll_to_top": "滚动到顶部"
+    },
+    "RoomItem": {
+      "inaccessible": "不可访问",
+      "join": "加入",
+      "join_error_label": "加入房间错误信息",
+      "members_count_other": "{{formatted}} 名成员",
+      "open_room": "打开房间",
+      "suggested": "推荐",
+      "unknown": "未知",
+      "unknown_error": "未知错误"
+    },
+    "SpaceItem": {
+      "add_room": "添加房间",
+      "add_space": "添加空间",
+      "chat_room": "聊天房间",
+      "error": "错误",
+      "existing_room": "已有房间",
+      "existing_space": "已有空间",
+      "inaccessible": "不可访问",
+      "new_space": "新建空间",
+      "rooms": "房间",
+      "suggested": "推荐",
+      "unknown": "未知",
+      "voice_room": "语音房间"
+    }
+  },
+  "FeatureMessageSearch": {
+    "Filters": {
+      "deselect_all": "取消全选",
+      "filter": "筛选",
+      "global": "全局",
+      "no_match_found": "未找到匹配项！",
+      "recent": "最近",
+      "relevance": "相关度",
+      "rooms": "房间",
+      "rooms_for_query": "“{{query}}”相关的房间",
+      "save_count": "保存（{{count}}）",
+      "select_rooms": "选择房间",
+      "sort_by": "排序方式",
+      "unknown": "未知"
+    },
+    "Input": {
+      "clear": "清除",
+      "enter": "搜索",
+      "search_for_keyword": "搜索关键词"
+    },
+    "ResultGroup": {
+      "open": "打开",
+      "unknown": "未知"
+    },
+    "Search": {
+      "hero_sub_title": "使用相关关键词进行搜索，在社区中找到有用的消息。",
+      "no_results_for": "未找到与 <b>“{{term}}”</b> 相关的结果",
+      "results_for": "“{{term}}”的搜索结果",
+      "scroll_to_top": "回到顶部",
+      "search_messages": "搜索消息"
+    }
+  },
+  "FeatureSearch": {
+    "no_match_for_query": "未找到与“{{query}}”匹配的内容。",
+    "no_match_found": "未找到匹配项",
+    "no_rooms": "没有房间",
+    "no_rooms_yet": "你还没有可显示的房间。",
+    "search_hint": "输入 <b>#</b> 搜索房间、<b>@</b> 搜索私聊、<b>*</b> 搜索空间。快捷键：<b>{{hotkey}}</b>",
+    "unknown": "未知"
+  },
+  "ImagePackView": {
+    "Content": {
+      "apply_changes": "应用更改",
+      "apply_failed": "应用更改失败!请重试。",
+      "changes_saved": "更改已保存!准备好后点击应用。",
+      "images": "图片",
+      "images_usage": "图片用途",
+      "images_usage_desc": "选择图片的使用方式:作为表情、作为贴纸,或两者皆可。",
+      "pack": "图片包",
+      "reset": "重置",
+      "select": "选择",
+      "upload_images": "上传图片",
+      "upload_images_desc": "从本地存储中选择图片并上传到图片包。"
+    },
+    "Meta": {
+      "attribution": "来源署名",
+      "name": "名称",
+      "pack_avatar": "图片包头像",
+      "reset": "重置",
+      "unknown": "未知",
+      "upload": "上传"
+    },
+    "Tile": {
+      "body": "正文:",
+      "shortcode": "短代码:",
+      "undo": "撤销"
+    },
+    "UsageSwitcher": {
+      "usage_both": "两者",
+      "usage_emoji": "表情",
+      "usage_sticker": "贴纸"
+    },
+    "View": {
+      "emojis_stickers": "表情与贴纸"
+    }
+  },
+  "ImageViewer": {
+    "zoom_in": "放大",
+    "zoom_out": "缩小"
+  },
+  "InviteUserPrompt": {
+    "invite": "邀请",
+    "reason_optional": "原因（可选）",
+    "user_id": "用户 ID"
+  },
+  "JoinAddressPrompt": {
+    "address": "地址",
+    "enter_address_hint": "输入公开地址以加入社区。地址格式如下：",
+    "invalid_address": "地址无效",
+    "join_with_address": "通过地址加入",
+    "open": "打开"
+  },
+  "JoinRulesSwitcher": {
+    "unsupported": "不支持"
+  },
+  "LeaveRoomPrompt": {
+    "confirm_room": "确定要退出这个房间吗？",
+    "failed_to_leave": "退出房间失败！{{error}}",
+    "leave_room": "退出房间",
+    "leaving": "正在退出…"
+  },
+  "LeaveSpacePrompt": {
+    "confirm_space": "确定要退出这个空间吗？",
+    "failed_to_leave": "退出空间失败！{{error}}",
+    "leave_space": "退出空间",
+    "leaving": "正在退出…"
   },
   "LogoutDialog": {
     "alert": "警告",
@@ -500,6 +902,16 @@
     "title": "退出登录",
     "unverifiedDevice": "设备未验证",
     "unverifiedDeviceDescription": "退出登录前请先验证你的设备,以保存你的加密消息。"
+  },
+  "ManualVerification": {
+    "device_verified": "设备已验证!",
+    "import_keys_failed": "导入 CrossSigningSecrets 密钥失败!",
+    "provide_key": "请提供 Recovery Key。",
+    "recovery_key": "Recovery Key",
+    "recovery_passphrase": "恢复口令",
+    "select_method": "选择一种验证方式。",
+    "verify_failed": "验证失败,签名上传请求失败。",
+    "verify_manually": "手动验证"
   },
   "Message": {
     "AudioContent": {
@@ -557,10 +969,45 @@
       "watch": "观看"
     }
   },
+  "OrDivider": {
+    "or": "或"
+  },
   "Organisms": {
     "RoomCommon": {
       "changed_room_name": " 修改了房间名称"
     }
+  },
+  "PdfViewer": {
+    "failed_to_load": "PDF 加载失败",
+    "jump_to_page": "跳转到该页",
+    "page_number": "页码",
+    "previous": "上一页",
+    "zoom_in": "放大",
+    "zoom_out": "缩小"
+  },
+  "PowerLevelTags": {
+    "admin": "管理员",
+    "founder": "创始人",
+    "goku": "Goku",
+    "manager": "管理者",
+    "member": "成员",
+    "moderator": "版主",
+    "muted": "已禁言",
+    "team": "团队 {{power}}"
+  },
+  "Presence": {
+    "Labels": {
+      "offline": "离开",
+      "online": "在线",
+      "unavailable": "忙碌"
+    }
+  },
+  "RenderInlineContent": {
+    "audio": "音频",
+    "file": "文件",
+    "image": "图片",
+    "sticker": "贴纸",
+    "video": "视频"
   },
   "Room": {
     "CallChatView": {
@@ -744,6 +1191,31 @@
       "others_other": "另外 {{count}} 人"
     }
   },
+  "RoomAccess": {
+    "Labels": {
+      "invite_only": "仅邀请",
+      "knock": "敲门或邀请",
+      "knock_restricted": "空间成员或敲门",
+      "public": "公开",
+      "space_members": "空间成员"
+    }
+  },
+  "RoomCard": {
+    "join": "加入",
+    "join_error": "加入出错",
+    "join_error_unknown": "加入失败，未知错误。",
+    "joining": "加入中",
+    "member_count": "{{formatted}} 名成员",
+    "space": "空间",
+    "view": "查看",
+    "view_error": "查看错误"
+  },
+  "RoomIntro": {
+    "beginning_of_conversation": "这是对话的开始。",
+    "created_by": "由 <b>@{{creatorName}}</b> 创建于 {{date}} {{time}}",
+    "invite_member": "邀请成员",
+    "open_old_room": "打开旧房间"
+  },
   "RoomNav": {
     "Item": {
       "copy_link": "复制链接",
@@ -761,12 +1233,53 @@
       "view_more": "显示另外 {{count}} 条"
     }
   },
+  "RoomNotificationSwitcher": {
+    "all_messages": "所有消息",
+    "default": "默认",
+    "mention_keywords": "提及与关键词",
+    "mute": "静音"
+  },
   "RoomSettings": {
     "General": {
       "addresses": "地址",
       "advanced_options": "高级选项",
       "general": "通用",
       "options": "选项"
+    },
+    "PermissionItems": {
+      "ban": "封禁",
+      "calls": "通话",
+      "change_all_permission": "更改所有权限",
+      "change_room_access": "更改房间访问权限",
+      "change_server_acls": "更改服务器 ACL",
+      "delete_others_messages": "删除他人消息",
+      "delete_self_messages": "删除自己的消息",
+      "edit_power_levels": "编辑权限等级",
+      "enable_encryption": "启用加密",
+      "history_visibility": "历史消息可见性",
+      "invite": "邀请",
+      "kick": "移除",
+      "manage_emojis_stickers": "管理表情与贴纸",
+      "messages": "消息",
+      "moderation": "管理",
+      "modify_widgets": "修改小组件",
+      "other": "其他",
+      "other_message_events": "其他消息事件",
+      "other_settings": "其他设置",
+      "pin_messages": "置顶消息",
+      "ping_room": "提及 @room",
+      "publish_address": "发布地址",
+      "room_avatar": "房间头像",
+      "room_name": "房间名称",
+      "room_overview": "房间概览",
+      "room_topic": "房间主题",
+      "send_encrypted_messages": "发送加密消息",
+      "send_messages": "发送消息",
+      "send_reactions": "发送表情回应",
+      "send_stickers": "发送贴纸",
+      "settings": "设置",
+      "start_or_join_call": "发起或加入通话",
+      "upgrade_room": "升级房间"
     },
     "Permissions": {
       "permissions": "权限"
@@ -779,6 +1292,13 @@
       "members": "成员",
       "permissions": "权限"
     }
+  },
+  "SecretStorage": {
+    "invalid_key": "Recovery Key 无效。",
+    "invalid_passphrase": "恢复口令无效。",
+    "recovery_key": "Recovery Key",
+    "recovery_passphrase": "恢复口令",
+    "verify": "验证"
   },
   "Settings": {
     "About": {
@@ -1055,6 +1575,29 @@
       "general": "通用",
       "options": "选项"
     },
+    "PermissionItems": {
+      "ban": "封禁",
+      "change_all_permission": "更改所有权限",
+      "change_server_acls": "更改服务器 ACL",
+      "change_space_access": "更改空间访问权限",
+      "edit_power_levels": "编辑权限等级",
+      "invite": "邀请",
+      "kick": "移除",
+      "manage": "管理",
+      "manage_emojis_stickers": "管理表情与贴纸",
+      "manage_space_rooms": "管理空间中的房间",
+      "message_events": "消息事件",
+      "moderation": "管理",
+      "other": "其他",
+      "other_settings": "其他设置",
+      "publish_address": "发布地址",
+      "settings": "设置",
+      "space_avatar": "空间头像",
+      "space_name": "空间名称",
+      "space_overview": "空间概览",
+      "space_topic": "空间主题",
+      "upgrade_space": "升级空间"
+    },
     "Permissions": {
       "permissions": "权限"
     },
@@ -1069,6 +1612,39 @@
   },
   "SplashScreen": {
     "cinny_logo": "Cinny 标志"
+  },
+  "TextViewer": {
+    "copy_all": "复制全部"
+  },
+  "TimeDate": {
+    "DatePicker": {
+      "day": "日",
+      "month": "月",
+      "month_1": "1月",
+      "month_10": "10月",
+      "month_11": "11月",
+      "month_12": "12月",
+      "month_2": "2月",
+      "month_3": "3月",
+      "month_4": "4月",
+      "month_5": "5月",
+      "month_6": "6月",
+      "month_7": "7月",
+      "month_8": "8月",
+      "month_9": "9月",
+      "year": "年"
+    },
+    "TimePicker": {
+      "am": "上午",
+      "hour": "时",
+      "minutes": "分",
+      "period": "时段",
+      "pm": "下午"
+    }
+  },
+  "UIAFlowOverlay": {
+    "exit": "退出",
+    "step_of": "第 {{current}}/{{total}} 步"
   },
   "UiaStages": {
     "DummyStage": {
@@ -1120,6 +1696,84 @@
     },
     "TermsStage": {
       "submitFailed": "提交条款接受失败。"
+    }
+  },
+  "UploadBoard": {
+    "files": "文件",
+    "remove_all": "全部移除",
+    "send": "发送",
+    "upload_failed": "上传失败"
+  },
+  "UploadCard": {
+    "CompactRenderer": {
+      "cancel_upload": "取消上传",
+      "file_size_exceeded": "文件大小超出限制。最大允许大小为 <b>{{maxSize}}</b>，但上传的文件为 <b>{{fileSize}}</b>。",
+      "retry_upload": "重试上传"
+    },
+    "Renderer": {
+      "cancel_upload": "取消上传",
+      "file_size_exceeded": "文件大小超出限制。最大允许大小为 <b>{{maxSize}}</b>，但上传的文件为 <b>{{fileSize}}</b>。",
+      "retry_upload": "重试上传",
+      "spoiler": "剧透"
+    }
+  },
+  "UserProfile": {
+    "Chips": {
+      "activity": "活动",
+      "blocked_user": "已屏蔽用户",
+      "blocked_user_desc": "你不会再收到此用户的消息或邀请。",
+      "copy_server": "复制服务器",
+      "copy_user_id": "复制用户 ID",
+      "copy_user_link": "复制用户链接",
+      "direct_messages": "私聊",
+      "explore_community": "探索社区",
+      "mutual_rooms": "共同房间",
+      "mutual_rooms_count_other": "{{count}} 个共同房间",
+      "open_in_browser": "在浏览器中打开",
+      "rooms": "房间",
+      "spaces": "空间",
+      "unknown": "未知"
+    },
+    "CreatorChip": {
+      "manage_powers": "管理权限"
+    },
+    "Hero": {
+      "bio": "简介",
+      "local_time": "{{time}} 本地时间 · {{timezone}}",
+      "local_time_offset": "({{offset}})"
+    },
+    "Moderation": {
+      "ban_from_room": "封禁出房间",
+      "banned_by": "封禁者:<b>{{bannedBy}}</b>",
+      "banned_user": "已封禁用户",
+      "block_user": "屏蔽用户",
+      "cancel_invite": "取消邀请",
+      "invite_to_room": "邀请加入房间",
+      "invited_by": "邀请者:<b>{{invitedBy}}</b>",
+      "invited_user": "已邀请用户",
+      "kick_from_room": "移出房间",
+      "kicked_by": "踢出者:<b>{{kickedBy}}</b>",
+      "kicked_user": "已踢出用户",
+      "moderation": "管理操作",
+      "no_reason": "<i>未提供原因。</i>",
+      "reason": "原因:<b>{{reason}}</b>",
+      "reason_optional": "原因(可选)",
+      "unban": "解除封禁",
+      "unblock_user": "取消屏蔽",
+      "unknown_error": "未知错误"
+    },
+    "PowerChip": {
+      "demote": "降级",
+      "error_title": "错误:{{name}}",
+      "manage_powers": "管理权限",
+      "promote": "提升",
+      "self_demotion": "自我降级",
+      "self_demotion_desc": "你即将降低自己的权限,且无法自行恢复。确定吗?",
+      "shared_power": "相同权限",
+      "shared_power_desc": "你将把该用户提升到与你相同的权限,之后你将无法再更改其权限。确定吗?"
+    },
+    "RoomProfile": {
+      "message": "发消息"
     }
   }
 }

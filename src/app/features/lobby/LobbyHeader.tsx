@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { MouseEventHandler, forwardRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Avatar,
   Box,
@@ -55,6 +56,7 @@ type LobbyMenuProps = {
 };
 const LobbyMenu = forwardRef<HTMLDivElement, LobbyMenuProps>(
   ({ powerLevels, requestClose }, ref) => {
+    const { t } = useTranslation();
     const ct = useClient();
     const spaceId = useSpace();
     const creators = useRoomCreators(spaceId);
@@ -97,7 +99,7 @@ const LobbyMenu = forwardRef<HTMLDivElement, LobbyMenuProps>(
             disabled={!canInvite}
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Invite
+              {t('FeatureLobby.Header.invite')}
             </Text>
           </MenuItem>
           <MenuItem
@@ -107,7 +109,7 @@ const LobbyMenu = forwardRef<HTMLDivElement, LobbyMenuProps>(
             radii="300"
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Space Settings
+              {t('FeatureLobby.Header.space_settings')}
             </Text>
           </MenuItem>
         </Box>
@@ -126,7 +128,7 @@ const LobbyMenu = forwardRef<HTMLDivElement, LobbyMenuProps>(
                   aria-pressed={promptLeave}
                 >
                   <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                    Leave Space
+                    {t('FeatureLobby.Header.leave_space')}
                   </Text>
                 </MenuItem>
                 {promptLeave && (
@@ -150,6 +152,7 @@ type LobbyHeaderProps = {
   powerLevels: IPowerLevels;
 };
 export function LobbyHeader({ showProfile, powerLevels }: LobbyHeaderProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const spaceId = useSpace();
@@ -170,7 +173,7 @@ export function LobbyHeader({ showProfile, powerLevels }: LobbyHeaderProps) {
       })
     : undefined;
 
-  const name = getRoomName(spaceId) ?? 'Unknown';
+  const name = getRoomName(spaceId) ?? t('FeatureLobby.Header.unknown');
 
   const handleOpenMenu: MouseEventHandler<HTMLButtonElement> = (evt) => {
     setMenuAnchor(evt.currentTarget.getBoundingClientRect());
@@ -232,7 +235,7 @@ export function LobbyHeader({ showProfile, powerLevels }: LobbyHeaderProps) {
               offset={4}
               tooltip={
                 <Tooltip>
-                  <Text>Members</Text>
+                  <Text>{t('FeatureLobby.Header.members')}</Text>
                 </Tooltip>
               }
             >
@@ -253,7 +256,7 @@ export function LobbyHeader({ showProfile, powerLevels }: LobbyHeaderProps) {
             offset={4}
             tooltip={
               <Tooltip>
-                <Text>More Options</Text>
+                <Text>{t('FeatureLobby.Header.more_options')}</Text>
               </Tooltip>
             }
           >

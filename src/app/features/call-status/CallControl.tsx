@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import { Box, Chip, Icon, IconButton, Icons, Spinner, Text, Tooltip, TooltipProvider } from 'folds';
 import React, { useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSetAtom } from 'jotai';
 import { StatusDivider } from './components';
 import { CallEmbed, useCallControlState } from '../../plugins/call';
@@ -21,6 +22,7 @@ type MicrophoneButtonProps = {
   disabled?: boolean;
 };
 function MicrophoneButton({ enabled, onToggle, disabled }: MicrophoneButtonProps) {
+  const { t } = useTranslation();
   const [micState, toggleMic] = useAsyncCallback(onToggle);
   const loading = micState.status === AsyncStatus.Loading;
   
@@ -29,7 +31,13 @@ function MicrophoneButton({ enabled, onToggle, disabled }: MicrophoneButtonProps
       position="Top"
       tooltip={
         <Tooltip>
-          <Text size="T200">{enabled ? 'Turn Off Microphone' : 'Turn On Microphone'}</Text>
+          <Text size="T200">
+            {t(
+              enabled
+                ? 'FeatureCallStatus.Control.mic_off'
+                : 'FeatureCallStatus.Control.mic_on'
+            )}
+          </Text>
         </Tooltip>
       }
     >
@@ -57,12 +65,19 @@ type SoundButtonProps = {
   disabled?: boolean;
 };
 function SoundButton({ enabled, onToggle, disabled }: SoundButtonProps) {
+  const { t } = useTranslation();
   return (
     <TooltipProvider
       position="Top"
       tooltip={
         <Tooltip>
-          <Text size="T200">{enabled ? 'Turn Off Sound' : 'Turn On Sound'}</Text>
+          <Text size="T200">
+            {t(
+              enabled
+                ? 'FeatureCallStatus.Control.sound_off'
+                : 'FeatureCallStatus.Control.sound_on'
+            )}
+          </Text>
         </Tooltip>
       }
     >
@@ -94,6 +109,7 @@ type VideoButtonProps = {
   disabled?: boolean;
 };
 function VideoButton({ enabled, onToggle, disabled }: VideoButtonProps) {
+  const { t } = useTranslation();
   const [videoState, toggleVideo] = useAsyncCallback(onToggle);
   const loading = videoState.status === AsyncStatus.Loading;
 
@@ -102,7 +118,13 @@ function VideoButton({ enabled, onToggle, disabled }: VideoButtonProps) {
       position="Top"
       tooltip={
         <Tooltip>
-          <Text size="T200">{enabled ? 'Stop Camera' : 'Start Camera'}</Text>
+          <Text size="T200">
+            {t(
+              enabled
+                ? 'FeatureCallStatus.Control.camera_stop'
+                : 'FeatureCallStatus.Control.camera_start'
+            )}
+          </Text>
         </Tooltip>
       }
     >
@@ -134,12 +156,19 @@ type ScreenShareButtonProps = {
   disabled?: boolean;
 };
 function ScreenShareButton({ enabled, onToggle, disabled }: ScreenShareButtonProps) {
+  const { t } = useTranslation();
   return (
     <TooltipProvider
       position="Top"
       tooltip={
         <Tooltip>
-          <Text size="T200">{enabled ? 'Stop Screenshare' : 'Start Screenshare'}</Text>
+          <Text size="T200">
+            {t(
+              enabled
+                ? 'FeatureCallStatus.Control.screenshare_stop'
+                : 'FeatureCallStatus.Control.screenshare_start'
+            )}
+          </Text>
         </Tooltip>
       }
     >
@@ -170,6 +199,7 @@ export function CallControl({
   compact: boolean;
   callJoined: boolean;
 }) {
+  const { t } = useTranslation();
   const { microphone, video, sound, screenshare } = useCallControlState(callEmbed.control);
   const setCallEmbed = useSetAtom(callEmbedAtom);
 
@@ -235,7 +265,7 @@ export function CallControl({
       >
         {!compact && (
           <Text as="span" size="L400">
-            End
+            {t('FeatureCallStatus.Control.end')}
           </Text>
         )}
       </Chip>

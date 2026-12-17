@@ -23,6 +23,7 @@ import {
   OverlayCenter,
 } from 'folds';
 import FocusTrap from 'focus-trap-react';
+import { useTranslation } from 'react-i18next';
 import { AuthResponse, AuthType, getUIAFlowForStages, UIAFlow } from '../utils/matrix-uia';
 import { useSupportedUIAFlows, useUIACompleted, useUIAFlow } from '../hooks/useUIAFlows';
 import { UIAFlowOverlay } from './UIAFlowOverlay';
@@ -90,6 +91,7 @@ function UIAFlowPicker({
   onCancel: () => void;
   onSelect: (flow: UIAFlow) => void;
 }) {
+  const { t } = useTranslation();
   const passwordFlow = getUIAFlowForStages(flows, [AuthType.Password]);
   const ssoFlow = getUIAFlowForStages(flows, [AuthType.Sso]);
 
@@ -106,7 +108,7 @@ function UIAFlowPicker({
               size="500"
             >
               <Box grow="Yes">
-                <Text size="H4">Authentication</Text>
+                <Text size="H4">{t('ActionUIA.authentication')}</Text>
               </Box>
               <IconButton size="300" onClick={onCancel} radii="300">
                 <Icon src={Icons.Cross} />
@@ -119,13 +121,13 @@ function UIAFlowPicker({
               gap="400"
             >
               <Box direction="Column" gap="400">
-                <Text size="T200">Choose an authentication method to perform this action.</Text>
+                <Text size="T200">{t('ActionUIA.choose_method')}</Text>
               </Box>
               <Box direction="Column" gap="200">
                 {passwordFlow && (
                   <Button variant="Primary" type="button" onClick={() => onSelect(passwordFlow)}>
                     <Text as="span" size="B400">
-                      Continue with Password
+                      {t('ActionUIA.continue_with_password')}
                     </Text>
                   </Button>
                 )}
@@ -137,7 +139,7 @@ function UIAFlowPicker({
                     onClick={() => onSelect(ssoFlow)}
                   >
                     <Text as="span" size="B400">
-                      Continue with SSO
+                      {t('ActionUIA.continue_with_sso')}
                     </Text>
                   </Button>
                 )}

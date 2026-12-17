@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { MouseEventHandler, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import FocusTrap from 'focus-trap-react';
 import { isKeyHotkey } from 'is-hotkey';
@@ -59,6 +60,7 @@ import { SpaceSettingsPage } from '../../state/spaceSettings';
 import { RoomSettingsPage } from '../../state/roomSettings';
 
 export function ServerChip({ server }: { server: string }) {
+  const { t } = useTranslation();
   const ct = useClient();
   const myServer = getMxIdServer(ct.session.userId);
   const navigate = useNavigate();
@@ -103,7 +105,7 @@ export function ServerChip({ server }: { server: string }) {
                   close();
                 }}
               >
-                <Text size="B300">Copy Server</Text>
+                <Text size="B300">{t('UserProfile.Chips.copy_server')}</Text>
               </MenuItem>
               <MenuItem
                 variant="Surface"
@@ -115,7 +117,7 @@ export function ServerChip({ server }: { server: string }) {
                   closeProfile();
                 }}
               >
-                <Text size="B300">Explore Community</Text>
+                <Text size="B300">{t('UserProfile.Chips.explore_community')}</Text>
               </MenuItem>
             </div>
             <Line size="300" />
@@ -130,7 +132,7 @@ export function ServerChip({ server }: { server: string }) {
                   close();
                 }}
               >
-                <Text size="B300">Open in Browser</Text>
+                <Text size="B300">{t('UserProfile.Chips.open_in_browser')}</Text>
               </MenuItem>
             </div>
           </Menu>
@@ -159,6 +161,7 @@ export function ServerChip({ server }: { server: string }) {
 }
 
 export function ShareChip({ userId }: { userId: string }) {
+  const { t } = useTranslation();
   const [cords, setCords] = useState<RectCords>();
 
   const [copied, setCopied] = useTimeoutToggle();
@@ -199,7 +202,7 @@ export function ShareChip({ userId }: { userId: string }) {
                   close();
                 }}
               >
-                <Text size="B300">Copy User ID</Text>
+                <Text size="B300">{t('UserProfile.Chips.copy_user_id')}</Text>
               </MenuItem>
               <MenuItem
                 variant="Surface"
@@ -212,7 +215,7 @@ export function ShareChip({ userId }: { userId: string }) {
                   close();
                 }}
               >
-                <Text size="B300">Copy User Link</Text>
+                <Text size="B300">{t('UserProfile.Chips.copy_user_link')}</Text>
               </MenuItem>
             </div>
           </Menu>
@@ -233,7 +236,7 @@ export function ShareChip({ userId }: { userId: string }) {
         aria-pressed={!!cords}
       >
         <Text size="B300" truncate>
-          Share
+          {t('Common.share')}
         </Text>
       </Chip>
     </PopOut>
@@ -247,6 +250,7 @@ type MutualRoomsData = {
 };
 
 export function MutualRoomsChip({ userId }: { userId: string }) {
+  const { t } = useTranslation();
   const ct = useClient();
   const mutualRoomsState = useMutualRooms(userId);
   const [showAvatar] = useSetting('roomListShowAvatar');
@@ -302,7 +306,7 @@ export function MutualRoomsChip({ userId }: { userId: string }) {
     const space = ct.spaceRooms.read.has(roomId);
 
     const avatarUrl = getRoomAvatar(roomId);
-    const roomName = getRoomName(roomId) ?? 'Unknown';
+    const roomName = getRoomName(roomId) ?? t('UserProfile.Chips.unknown');
 
     return (
       <MenuItem
@@ -393,7 +397,7 @@ export function MutualRoomsChip({ userId }: { userId: string }) {
                     {mutual.spaces.length > 0 && (
                       <Box direction="Column" gap="100">
                         <Text style={{ paddingLeft: config.space.S100 }} size="L400">
-                          Spaces
+                          {t('UserProfile.Chips.spaces')}
                         </Text>
                         {mutual.spaces.map(renderItem)}
                       </Box>
@@ -401,7 +405,7 @@ export function MutualRoomsChip({ userId }: { userId: string }) {
                     {mutual.rooms.length > 0 && (
                       <Box direction="Column" gap="100">
                         <Text style={{ paddingLeft: config.space.S100 }} size="L400">
-                          Rooms
+                          {t('UserProfile.Chips.rooms')}
                         </Text>
                         {mutual.rooms.map(renderItem)}
                       </Box>
@@ -409,7 +413,7 @@ export function MutualRoomsChip({ userId }: { userId: string }) {
                     {mutual.directs.length > 0 && (
                       <Box direction="Column" gap="100">
                         <Text style={{ paddingLeft: config.space.S100 }} size="L400">
-                          Direct Messages
+                          {t('UserProfile.Chips.direct_messages')}
                         </Text>
                         {mutual.directs.map(renderItem)}
                       </Box>
@@ -434,8 +438,8 @@ export function MutualRoomsChip({ userId }: { userId: string }) {
       >
         <Text size="B300">
           {mutualRoomsState.status === AsyncStatus.Success &&
-            `${mutualRoomsState.data.length} Mutual Rooms`}
-          {mutualRoomsState.status === AsyncStatus.Loading && 'Mutual Rooms'}
+            t('UserProfile.Chips.mutual_rooms_count', { count: mutualRoomsState.data.length })}
+          {mutualRoomsState.status === AsyncStatus.Loading && t('UserProfile.Chips.mutual_rooms')}
         </Text>
       </Chip>
     </PopOut>
@@ -443,15 +447,16 @@ export function MutualRoomsChip({ userId }: { userId: string }) {
 }
 
 export function IgnoredUserAlert() {
+  const { t } = useTranslation();
   return (
     <CutoutCard style={{ padding: config.space.S200 }} variant="Critical">
       <SettingTile>
         <Box direction="Column" gap="200">
           <Box gap="200" justifyContent="SpaceBetween">
-            <Text size="L400">Blocked User</Text>
+            <Text size="L400">{t('UserProfile.Chips.blocked_user')}</Text>
           </Box>
           <Box direction="Column">
-            <Text size="T200">You do not receive any messages or invites from this user.</Text>
+            <Text size="T200">{t('UserProfile.Chips.blocked_user_desc')}</Text>
           </Box>
         </Box>
       </SettingTile>
@@ -460,6 +465,7 @@ export function IgnoredUserAlert() {
 }
 
 export function ActivityChip({ userId }: { userId: string }) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const spaceId = useSpaceOptionally();
@@ -490,7 +496,7 @@ export function ActivityChip({ userId }: { userId: string }) {
       }}
     >
       <Text size="B300" truncate>
-        Activity
+        {t('UserProfile.Chips.activity')}
       </Text>
     </Chip>
   );

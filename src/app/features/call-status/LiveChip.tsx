@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { MouseEventHandler, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Avatar,
   Badge,
@@ -42,6 +43,7 @@ type LiveChipProps = {
   membersAPI: RoomMembersAPI;
 };
 export function LiveChip({ count, roomId, users, membersAPI }: LiveChipProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const openUserProfile = useOpenUserRoomProfile();
@@ -138,7 +140,7 @@ export function LiveChip({ count, roomId, users, membersAPI }: LiveChipProps) {
         onClick={handleOpenMenu}
       >
         <Text className={css.LiveChipText} as="span" size="L400" truncate>
-          {count} Live
+          {t('FeatureCallStatus.LiveChip.live_count', { count })}
         </Text>
       </Chip>
     </PopOut>

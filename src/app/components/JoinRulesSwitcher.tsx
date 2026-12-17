@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { MouseEventHandler, useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   config,
   Box,
@@ -45,18 +46,20 @@ export const useJoinRuleIcons = (roomType?: string): JoinRuleIcons =>
   );
 
 type JoinRuleLabels = Record<JoinRule, string>;
-export const useRoomJoinRuleLabel = (): JoinRuleLabels =>
-  useMemo(
+export const useRoomJoinRuleLabel = (): JoinRuleLabels => {
+  const { t } = useTranslation();
+  return useMemo(
     () => ({
-      invite: 'Invite Only',
-      knock: 'Knock & Invite',
-      knock_restricted: 'Space Members or Knock',
-      restricted: 'Space Members',
-      public: 'Public',
-      private: 'Invite Only',
+      invite: t('RoomAccess.Labels.invite_only'),
+      knock: t('RoomAccess.Labels.knock'),
+      knock_restricted: t('RoomAccess.Labels.knock_restricted'),
+      restricted: t('RoomAccess.Labels.space_members'),
+      public: t('RoomAccess.Labels.public'),
+      private: t('RoomAccess.Labels.invite_only'),
     }),
-    []
+    [t]
   );
+};
 
 type JoinRulesSwitcherProps<T extends JoinRule[]> = {
   icons: JoinRuleIcons;
@@ -76,6 +79,7 @@ export function JoinRulesSwitcher<T extends JoinRule[]>({
   disabled,
   changing,
 }: JoinRulesSwitcherProps<T>) {
+  const { t } = useTranslation();
   const [cords, setCords] = useState<RectCords>();
 
   const handleOpenMenu: MouseEventHandler<HTMLButtonElement> = (evt) => {
@@ -146,7 +150,7 @@ export function JoinRulesSwitcher<T extends JoinRule[]>({
         onClick={handleOpenMenu}
         disabled={disabled}
       >
-        <Text size="B300">{labels[value] ?? 'Unsupported'}</Text>
+        <Text size="B300">{labels[value] ?? t('JoinRulesSwitcher.unsupported')}</Text>
       </Button>
     </PopOut>
   );

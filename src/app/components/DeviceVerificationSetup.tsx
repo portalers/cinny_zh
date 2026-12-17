@@ -31,6 +31,7 @@ import {
   ProgressBar,
 } from 'folds';
 import FileSaver from 'file-saver';
+import { Trans, useTranslation } from 'react-i18next';
 import { BackupManager } from 'neurone/lib/crypto/machine/backup';
 import { putAccountData } from 'neurone/lib/api/matrix/client/v3/user';
 import {
@@ -80,6 +81,7 @@ type SetupVerificationProps = {
   onComplete: (recoveryKey: string) => void;
 };
 function SetupVerification({ onComplete }: SetupVerificationProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const uia = useMemo(() => new MatrixUIAHandler(), []);
   const [uiaData, setUIAData] = useState<MatrixUIAData>();
@@ -126,7 +128,7 @@ function SetupVerification({ onComplete }: SetupVerificationProps) {
         await ct.machine.crossSigning.bootstrapCrossSigning(uploadDeviceSigningKeys);
         const crossSigning = await ct.machine.crossSigning.exportKeys();
         if (!crossSigning || !crossSigning.master || !crossSigning.self || !crossSigning.user) {
-          throw new Error('Failed to reset cross signing. No cross signing keys available.');
+          throw new Error(t('DeviceVerificationSetup.cross_signing_reset_failed'));
         }
         if (alive()) setSetupProgress((v) => ({ ...v, bootstrapCrossSinging: true }));
 
@@ -186,7 +188,7 @@ function SetupVerification({ onComplete }: SetupVerificationProps) {
           const resp = await device.verify();
           const [err] = await parseMatrixResp(resp);
           if (err) {
-            throw new Error(err.data.error ?? 'Failed to verify. Signature upload request failed.');
+            throw new Error(err.data.error ?? t('DeviceVerificationSetup.verify_failed'));
           }
           await ct.machine.outgoingRequests.queryKeys([ct.session.userId]);
         }
@@ -257,7 +259,7 @@ function SetupVerification({ onComplete }: SetupVerificationProps) {
 
         onComplete(RecoveryKey.encode(recoveryKey));
       },
-      [ct, uia, onComplete, alive]
+      [ct, uia, onComplete, alive, t]
     )
   );
 
@@ -282,17 +284,20 @@ function SetupVerification({ onComplete }: SetupVerificationProps) {
     label: string;
   }[] = useMemo(
     () => [
-      { key: 'bootstrapCrossSinging', label: 'Setting up cross-signing' },
-      { key: 'putMasterAccountData', label: 'Securing your master signing key' },
-      { key: 'putSelfAccountData', label: 'Securing your self signing key' },
-      { key: 'putUserAcountData', label: 'Securing your user signing key' },
-      { key: 'verfiyOwnDevice', label: 'Verifying this device' },
-      { key: 'postBackupVersion', label: 'Creating your secure backup' },
-      { key: 'putBackupAccountData', label: 'Securing your backup key' },
-      { key: 'putRecoveryKeyAccountData', label: 'Saving your recovery key information' },
-      { key: 'putDefaultKeyAccountData', label: 'Setting up your recovery key' },
+      { key: 'bootstrapCrossSinging', label: t('DeviceVerificationSetup.step_cross_signing') },
+      { key: 'putMasterAccountData', label: t('DeviceVerificationSetup.step_master_key') },
+      { key: 'putSelfAccountData', label: t('DeviceVerificationSetup.step_self_key') },
+      { key: 'putUserAcountData', label: t('DeviceVerificationSetup.step_user_key') },
+      { key: 'verfiyOwnDevice', label: t('DeviceVerificationSetup.step_verify_device') },
+      { key: 'postBackupVersion', label: t('DeviceVerificationSetup.step_create_backup') },
+      { key: 'putBackupAccountData', label: t('DeviceVerificationSetup.step_secure_backup_key') },
+      {
+        key: 'putRecoveryKeyAccountData',
+        label: t('DeviceVerificationSetup.step_save_recovery_key'),
+      },
+      { key: 'putDefaultKeyAccountData', label: t('DeviceVerificationSetup.step_setup_recovery_key') },
     ],
-    []
+    [t]
   );
 
   const completedSteps = setupSteps.filter(({ key }) => setupProgress?.[key] === true).length;
@@ -301,7 +306,7 @@ function SetupVerification({ onComplete }: SetupVerificationProps) {
     <Box as="form" onSubmit={handleSubmit} direction="Column" gap="400">
       {setupProgress ? (
         <Box direction="Column" gap="400">
-          <Text size="L400">Setup progress</Text>
+          <Text size="L400">{t('DeviceVerificationSetup.setup_progress')}</Text>
           <Box style={{ paddingLeft: config.space.S200 }} direction="Column" gap="100">
             {setupSteps.map(({ key, label }) => (
               <Text size="T200" key={key}>
@@ -313,12 +318,13 @@ function SetupVerification({ onComplete }: SetupVerificationProps) {
         </Box>
       ) : (
         <>
-          <Text size="T300">
-            Generate a <b>Recovery Key</b> for verifying identity if you do not have access to other
-            devices. Additionally, setup a passphrase as a memorable alternative.
-          </Text>
+          <Trans
+            i18nKey="DeviceVerificationSetup.setup_intro"
+            components={{ b: <b /> }}
+            render={() => <Text size="T300" />}
+          />
           <Box direction="Column" gap="100">
-            <Text size="L400">Passphrase (Optional)</Text>
+            <Text size="L400">{t('DeviceVerificationSetup.passphrase_optional')}</Text>
             <PasswordInput name="passphraseInput" size="400" readOnly={loading} />
           </Box>
           <Button
@@ -326,13 +332,13 @@ function SetupVerification({ onComplete }: SetupVerificationProps) {
             disabled={loading}
             before={loading && <Spinner size="200" variant="Primary" fill="Solid" />}
           >
-            <Text size="B400">Continue</Text>
+            <Text size="B400">{t('DeviceVerificationSetup.continue')}</Text>
           </Button>
         </>
       )}
       {setupState.status === AsyncStatus.Error && (
         <Text size="T200" style={{ color: color.Critical.Main }}>
-          <b>{setupState.error ? setupState.error.message : 'Unexpected Error!'}</b>
+          <b>{setupState.error ? setupState.error.message : t('DeviceVerificationSetup.unexpected_error')}</b>
         </Text>
       )}
       {uiaData && (
@@ -341,7 +347,7 @@ function SetupVerification({ onComplete }: SetupVerificationProps) {
           onCancel={handleCancel}
           unsupported={() => (
             <Text size="T200" style={{ color: color.Critical.Main }}>
-              Authentication steps to perform this action are not supported by client.
+              {t('DeviceVerificationSetup.uia_unsupported')}
             </Text>
           )}
         >
@@ -363,6 +369,7 @@ type RecoveryKeyDisplayProps = {
   recoveryKey: string;
 };
 function RecoveryKeyDisplay({ recoveryKey }: RecoveryKeyDisplayProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const [show, setShow] = useState(false);
 
@@ -384,12 +391,9 @@ function RecoveryKeyDisplay({ recoveryKey }: RecoveryKeyDisplayProps) {
 
   return (
     <Box direction="Column" gap="400">
-      <Text size="T300">
-        Store the Recovery Key in a safe place for future use, as you will need it to verify your
-        identity if you do not have access to other devices.
-      </Text>
+      <Text size="T300">{t('DeviceVerificationSetup.store_key_instruction')}</Text>
       <Box direction="Column" gap="100">
-        <Text size="L400">Recovery Key</Text>
+        <Text size="L400">{t('DeviceVerificationSetup.recovery_key')}</Text>
         <Box
           className={ContainerColor({ variant: 'SurfaceVariant' })}
           style={{
@@ -404,16 +408,16 @@ function RecoveryKeyDisplay({ recoveryKey }: RecoveryKeyDisplayProps) {
             {safeToDisplayKey}
           </Text>
           <Chip onClick={() => setShow(!show)} variant="Secondary" radii="Pill">
-            <Text size="B300">{show ? 'Hide' : 'Show'}</Text>
+            <Text size="B300">{show ? t('DeviceVerificationSetup.hide') : t('DeviceVerificationSetup.show')}</Text>
           </Chip>
         </Box>
       </Box>
       <Box direction="Column" gap="200">
         <Button onClick={handleDownload}>
-          <Text size="B400">Download</Text>
+          <Text size="B400">{t('Common.download')}</Text>
         </Button>
         <Button onClick={handleCopy} fill="Soft">
-          <Text size="B400">Copy</Text>
+          <Text size="B400">{t('Common.copy')}</Text>
         </Button>
       </Box>
     </Box>
@@ -425,6 +429,7 @@ type DeviceVerificationSetupProps = {
 };
 export const DeviceVerificationSetup = forwardRef<HTMLDivElement, DeviceVerificationSetupProps>(
   ({ onCancel }, ref) => {
+    const { t } = useTranslation();
     const [recoveryKey, setRecoveryKey] = useState<string>();
 
     return (
@@ -438,7 +443,7 @@ export const DeviceVerificationSetup = forwardRef<HTMLDivElement, DeviceVerifica
           size="500"
         >
           <Box grow="Yes">
-            <Text size="H4">Setup Device Verification</Text>
+            <Text size="H4">{t('DeviceVerificationSetup.setup_title')}</Text>
           </Box>
           <IconButton size="300" radii="300" onClick={onCancel}>
             <Icon src={Icons.Cross} />
@@ -460,6 +465,7 @@ type DeviceVerificationResetProps = {
 };
 export const DeviceVerificationReset = forwardRef<HTMLDivElement, DeviceVerificationResetProps>(
   ({ onCancel }, ref) => {
+    const { t } = useTranslation();
     const [reset, setReset] = useState(false);
 
     return (
@@ -473,7 +479,7 @@ export const DeviceVerificationReset = forwardRef<HTMLDivElement, DeviceVerifica
           size="500"
         >
           <Box grow="Yes">
-            <Text size="H4">Reset Device Verification</Text>
+            <Text size="H4">{t('DeviceVerificationSetup.reset_title')}</Text>
           </Box>
           <IconButton size="300" radii="300" onClick={onCancel}>
             <Icon src={Icons.Cross} />
@@ -495,16 +501,15 @@ export const DeviceVerificationReset = forwardRef<HTMLDivElement, DeviceVerifica
           <Box style={{ padding: config.space.S400 }} direction="Column" gap="400">
             <Box direction="Column" gap="200">
               <Text size="H1">✋🧑‍🚒🤚</Text>
-              <Text size="T300">Resetting device verification is permanent.</Text>
-              <Text size="T300">
-                Anyone you have verified with will see security alerts and your encryption backup
-                will be lost. You almost certainly do not want to do this, unless you have lost{' '}
-                <b>Recovery Key</b> or <b>Recovery Passphrase</b> and every device you can verify
-                from.
-              </Text>
+              <Text size="T300">{t('DeviceVerificationSetup.reset_warning')}</Text>
+              <Trans
+                i18nKey="DeviceVerificationSetup.reset_warning_detail"
+                components={{ b: <b /> }}
+                render={() => <Text size="T300" />}
+              />
             </Box>
             <Button variant="Critical" onClick={() => setReset(true)}>
-              <Text size="B400">Reset</Text>
+              <Text size="B400">{t('DeviceVerificationSetup.reset')}</Text>
             </Button>
           </Box>
         )}
