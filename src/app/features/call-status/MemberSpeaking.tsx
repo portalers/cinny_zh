@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { Box, Icon, Icons, Text } from 'folds';
 import { RoomMembersAPI } from '../../hooks/useRoomMembers';
 
@@ -16,67 +17,58 @@ type MemberSpeakingProps = {
   speakers: Set<string>;
 };
 export function MemberSpeaking({ membersAPI, speakers }: MemberSpeakingProps) {
+  const { t } = useTranslation();
   const speakingNames = Array.from(speakers).map((userId) => membersAPI.getName(userId));
+
+  const components = {
+    b: <b />,
+    span: <Text as="span" size="Inherit" priority="300" />,
+  };
 
   return (
     <Box alignItems="Center" gap="100">
       <Icon size="100" src={Icons.Mic} filled />
       <Text size="T200" truncate>
         {speakingNames.length === 1 && (
-          <>
-            <b>{speakingNames[0]}</b>
-            <Text as="span" size="Inherit" priority="300">
-              {' is speaking...'}
-            </Text>
-          </>
+          <Trans
+            i18nKey="FeatureCallStatus.MemberSpeaking.speaking_one"
+            components={components}
+            values={{ name: speakingNames[0] }}
+            t={t}
+          />
         )}
         {speakingNames.length === 2 && (
-          <>
-            <b>{speakingNames[0]}</b>
-            <Text as="span" size="Inherit" priority="300">
-              {' and '}
-            </Text>
-            <b>{speakingNames[1]}</b>
-            <Text as="span" size="Inherit" priority="300">
-              {' are speaking...'}
-            </Text>
-          </>
+          <Trans
+            i18nKey="FeatureCallStatus.MemberSpeaking.speaking_two"
+            components={components}
+            values={{ name1: speakingNames[0], name2: speakingNames[1] }}
+            t={t}
+          />
         )}
         {speakingNames.length === 3 && (
-          <>
-            <b>{speakingNames[0]}</b>
-            <Text as="span" size="Inherit" priority="300">
-              {', '}
-            </Text>
-            <b>{speakingNames[1]}</b>
-            <Text as="span" size="Inherit" priority="300">
-              {' and '}
-            </Text>
-            <b>{speakingNames[2]}</b>
-            <Text as="span" size="Inherit" priority="300">
-              {' are speaking...'}
-            </Text>
-          </>
+          <Trans
+            i18nKey="FeatureCallStatus.MemberSpeaking.speaking_three"
+            components={components}
+            values={{
+              name1: speakingNames[0],
+              name2: speakingNames[1],
+              name3: speakingNames[2],
+            }}
+            t={t}
+          />
         )}
         {speakingNames.length > 3 && (
-          <>
-            <b>{speakingNames[0]}</b>
-            <Text as="span" size="Inherit" priority="300">
-              {', '}
-            </Text>
-            <b>{speakingNames[1]}</b>
-            <Text as="span" size="Inherit" priority="300">
-              {', '}
-            </Text>
-            <b>{speakingNames[2]}</b>
-            <Text as="span" size="Inherit" priority="300">
-              {' and '}
-            </Text>
-            <b>{speakingNames.length - 3} others</b>
-            <Text as="span" size="Inherit" priority="300">
-              {' are speaking...'}
-            </Text>
-          </>
+          <Trans
+            i18nKey="FeatureCallStatus.MemberSpeaking.speaking_many"
+            components={components}
+            values={{
+              name1: speakingNames[0],
+              name2: speakingNames[1],
+              name3: speakingNames[2],
+              count: speakingNames.length - 3,
+            }}
+            t={t}
+          />
         )}
       </Text>
     </Box>

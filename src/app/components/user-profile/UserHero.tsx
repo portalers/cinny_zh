@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { ReactNode, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Avatar,
   Badge,
@@ -149,6 +150,7 @@ export function UserHeroAvatar({ userId, avatarUrl, presence }: UserHeroAvatarPr
 }
 
 export function UserTimezone({ timezone }: { timezone: string }) {
+  const { t } = useTranslation();
   const [hour24Clock] = useSetting('hour24Clock');
 
   let time: string | undefined;
@@ -178,8 +180,8 @@ export function UserTimezone({ timezone }: { timezone: string }) {
     <Box as="span" alignItems="Center" gap="100">
       <Icon style={{ opacity: config.opacity.P300 }} size="50" src={Icons.Clock} />
       <Text as="span" size="T200" priority="300" truncate>
-        {time} local time · {timezone}
-        {offset ? ` (${offset})` : ''}
+        {t('UserProfile.Hero.local_time', { time, timezone })}
+        {offset ? t('UserProfile.Hero.local_time_offset', { offset }) : ''}
       </Text>
     </Box>
   );
@@ -223,6 +225,7 @@ export function UserHeroName({ displayName, userId, pronouns }: UserHeroNameProp
 }
 
 export function UserHeroBiography({ bio }: { bio: UserBiography }) {
+  const { t } = useTranslation();
   const [view, setView] = useState(false);
 
   return (
@@ -247,7 +250,11 @@ export function UserHeroBiography({ bio }: { bio: UserBiography }) {
             }}
           >
             {/* TODO: create new component to render formatted body */}
-            <RoomTopicViewer name="Bio" topic={bio.body} requestClose={() => setView(false)} />
+            <RoomTopicViewer
+              name={t('UserProfile.Hero.bio')}
+              topic={bio.body}
+              requestClose={() => setView(false)}
+            />
           </FocusTrap>
         </OverlayCenter>
       </Overlay>

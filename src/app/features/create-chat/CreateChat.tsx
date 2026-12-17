@@ -10,6 +10,7 @@ Please see LICENSE file in root of repository for full details.
 import { Box, Button, color, config, Icon, Icons, Input, Spinner, Switch, Text } from 'folds';
 import React, { FormEventHandler, useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   MatrixResponseResult,
   parseMatrixResp,
@@ -36,6 +37,7 @@ type CreateChatProps = {
   defaultUserId?: string;
 };
 export function CreateChat({ defaultUserId }: CreateChatProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const alive = useAlive();
   const navigate = useNavigate();
@@ -107,7 +109,7 @@ export function CreateChat({ defaultUserId }: CreateChatProps) {
   return (
     <Box as="form" onSubmit={handleSubmit} grow="Yes" direction="Column" gap="500">
       <Box direction="Column" gap="100">
-        <Text size="L400">User ID</Text>
+        <Text size="L400">{t('FeatureCreateChat.user_id')}</Text>
         <Input
           defaultValue={defaultUserId}
           placeholder="@username:server"
@@ -124,13 +126,13 @@ export function CreateChat({ defaultUserId }: CreateChatProps) {
           <Box style={{ color: color.Critical.Main }} alignItems="Center" gap="100">
             <Icon src={Icons.Warning} filled size="50" />
             <Text size="T200" style={{ color: color.Critical.Main }}>
-              <b>Please enter a valid User ID.</b>
+              <b>{t('FeatureCreateChat.invalid_user_id')}</b>
             </Text>
           </Box>
         )}
       </Box>
       <Box shrink="No" direction="Column" gap="100">
-        <Text size="L400">Options</Text>
+        <Text size="L400">{t('FeatureCreateChat.options')}</Text>
         <SequenceCard
           style={{ padding: config.space.S300 }}
           variant="SurfaceVariant"
@@ -138,8 +140,8 @@ export function CreateChat({ defaultUserId }: CreateChatProps) {
           gap="500"
         >
           <SettingTile
-            title="End-to-End Encryption"
-            description="Once this feature is enabled, it can't be disabled after the room is created."
+            title={t('FeatureCreateChat.e2ee_title')}
+            description={t('FeatureCreateChat.e2ee_description')}
             after={
               <Switch
                 variant="Primary"
@@ -155,12 +157,13 @@ export function CreateChat({ defaultUserId }: CreateChatProps) {
         <Box style={{ color: color.Critical.Main }} alignItems="Center" gap="200">
           <Icon src={Icons.Warning} filled size="100" />
           <Text size="T300" style={{ color: color.Critical.Main }}>
-            {error && <b>error.message</b>}
+            {error && <b>{error.message}</b>}
             {respError &&
               (respError.data.errcode === ErrorCode.M_LIMIT_EXCEEDED ? (
                 <b>
-                  Server rate-limited your request for{' '}
-                  {millisecondsToMinutes(rError.retryAfterMs(respError.data) ?? 0)} minutes!
+                  {t('FeatureCreateChat.rate_limited', {
+                    minutes: millisecondsToMinutes(rError.retryAfterMs(respError.data) ?? 0),
+                  })}
                 </b>
               ) : (
                 <b>{printMatrixError(respError)}</b>
@@ -177,7 +180,7 @@ export function CreateChat({ defaultUserId }: CreateChatProps) {
           disabled={disabled}
           before={loading && <Spinner variant="Primary" fill="Solid" size="200" />}
         >
-          <Text size="B500">Create</Text>
+          <Text size="B500">{t('Common.create')}</Text>
         </Button>
       </Box>
     </Box>

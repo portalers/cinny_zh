@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useCallback, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Chip, Icon, Icons, Spinner, Text, color } from 'folds';
 import {
   Outlet,
@@ -74,6 +75,7 @@ function AuthLayoutError({ message }: { message: string }) {
 }
 
 export function AuthRoot() {
+  const { t } = useTranslation();
   useUnauthThemeManager();
   const navigate = useNavigate();
   const location = useLocation();
@@ -148,7 +150,7 @@ export function AuthRoot() {
               before={<Icon src={Icons.ArrowUpDown} size="50" />}
               onClick={() => navigate(getRootPath())}
             >
-              <Text size="L400">Accounts</Text>
+              <Text size="L400">{t('Auth.Root.accounts')}</Text>
             </Chip>
           )}
         </Box>
@@ -166,18 +168,18 @@ export function AuthRoot() {
         />
       </Box>
       {discoveryState.status === AsyncStatus.Loading && (
-        <AuthLayoutLoading message="Looking for homeserver..." />
+        <AuthLayoutLoading message={t('Auth.Root.looking_for_homeserver')} />
       )}
       {discoveryState.status === AsyncStatus.Error && (
-        <AuthLayoutError message="Failed to find homeserver." />
+        <AuthLayoutError message={t('Auth.Root.failed_to_find_homeserver')} />
       )}
       {autoDiscoveryError?.action === AutoDiscoveryAction.FAIL_PROMPT && (
         <AuthLayoutError
-          message={`Failed to connect. Homeserver configuration found with ${autoDiscoveryError.host} appears unusable.`}
+          message={t('Auth.Root.failed_to_connect_unusable', { host: autoDiscoveryError.host })}
         />
       )}
       {autoDiscoveryError?.action === AutoDiscoveryAction.FAIL_ERROR && (
-        <AuthLayoutError message="Failed to connect. Homeserver configuration base_url appears invalid." />
+        <AuthLayoutError message={t('Auth.Root.failed_to_connect_invalid_base_url')} />
       )}
       {discoveryState.status === AsyncStatus.Success && autoDiscoveryInfo && (
         <AuthServerProvider value={discoveryState.data.serverName}>
@@ -186,19 +188,23 @@ export function AuthRoot() {
               baseUrl={autoDiscoveryInfo['m.homeserver'].base_url}
               fallback={() => (
                 <AuthLayoutLoading
-                  message={`Connecting to ${autoDiscoveryInfo['m.homeserver'].base_url}`}
+                  message={t('Auth.Root.connecting_to', {
+                    baseUrl: autoDiscoveryInfo['m.homeserver'].base_url,
+                  })}
                 />
               )}
               error={() => (
-                <AuthLayoutError message="Failed to connect. Either homeserver is unavailable at this moment or does not exist." />
+                <AuthLayoutError message={t('Auth.Root.failed_to_connect_unavailable')} />
               )}
             >
               {(specVersions) => (
                 <SpecVersionsProvider value={specVersions}>
                   <AuthFlowsLoader
-                    fallback={() => <AuthLayoutLoading message="Loading authentication flow..." />}
+                    fallback={() => (
+                      <AuthLayoutLoading message={t('Auth.Root.loading_auth_flow')} />
+                    )}
                     error={() => (
-                      <AuthLayoutError message="Failed to get authentication flow information." />
+                      <AuthLayoutError message={t('Auth.Root.failed_to_get_auth_flow')} />
                     )}
                   >
                     {(authFlows) => (

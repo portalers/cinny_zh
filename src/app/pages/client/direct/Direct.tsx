@@ -25,6 +25,7 @@ import {
   toRem,
 } from 'folds';
 import { useVirtualizer } from '@tanstack/react-virtual';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import { useNavigate } from 'react-router-dom';
 import { activityTsScope, factoryRoomIdByActivity } from '../../../utils/sort';
@@ -73,6 +74,7 @@ type DirectMenuProps = {
   requestClose: () => void;
 };
 const DirectMenu = forwardRef<HTMLDivElement, DirectMenuProps>(({ requestClose }, ref) => {
+  const { t } = useTranslation();
   const directRooms = useDirectRooms();
 
   const roomToNotifications = useRoomsNotifications(directRooms, roomToNotificationsAtom);
@@ -99,7 +101,7 @@ const DirectMenu = forwardRef<HTMLDivElement, DirectMenuProps>(({ requestClose }
           aria-disabled={!unreadOrNotification}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Mark as Read
+            {t('ClientDirect.Direct.mark_as_read')}
           </Text>
         </MenuItem>
       </Box>
@@ -108,6 +110,7 @@ const DirectMenu = forwardRef<HTMLDivElement, DirectMenuProps>(({ requestClose }
 });
 
 function DirectHeader() {
+  const { t } = useTranslation();
   const [menuAnchor, setMenuAnchor] = useState<RectCords>();
 
   const handleOpenMenu: MouseEventHandler<HTMLButtonElement> = (evt) => {
@@ -124,7 +127,7 @@ function DirectHeader() {
         <Box alignItems="Center" grow="Yes" gap="300">
           <Box grow="Yes">
             <Text size="H4" truncate>
-              Direct Messages
+              {t('ClientDirect.Direct.direct_messages')}
             </Text>
           </Box>
           <Box>
@@ -160,6 +163,7 @@ function DirectHeader() {
 }
 
 function DirectEmpty() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   return (
@@ -168,18 +172,18 @@ function DirectEmpty() {
         icon={<Icon size="600" src={Icons.Mention} />}
         title={
           <Text size="H5" align="Center">
-            No Direct Messages
+            {t('ClientDirect.Direct.no_direct_messages')}
           </Text>
         }
         content={
           <Text size="T300" align="Center">
-            You do not have any direct messages yet.
+            {t('ClientDirect.Direct.no_direct_messages_sub')}
           </Text>
         }
         options={
           <Button variant="Secondary" size="300" onClick={() => navigate(getDirectCreatePath())}>
             <Text size="B300" truncate>
-              Direct Message
+              {t('ClientDirect.Direct.direct_message')}
             </Text>
           </Button>
         }
@@ -190,6 +194,7 @@ function DirectEmpty() {
 
 const DEFAULT_CATEGORY_ID = makeNavCategoryId('direct', 'direct');
 export function Direct() {
+  const { t } = useTranslation();
   const ct = useClient();
   useNavToActivePathMapper('direct');
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -268,7 +273,7 @@ export function Direct() {
                       </Avatar>
                       <Box as="span" grow="Yes">
                         <Text as="span" size="Inherit" truncate>
-                          Create Chat
+                          {t('ClientDirect.Direct.create_chat')}
                         </Text>
                       </Box>
                     </Box>
@@ -283,7 +288,7 @@ export function Direct() {
                   data-category-id={DEFAULT_CATEGORY_ID}
                   onClick={handleCategoryClick}
                 >
-                  Chats
+                  {t('ClientDirect.Direct.chats')}
                 </RoomNavCategoryButton>
               </NavCategoryHeader>
               <div
@@ -309,7 +314,7 @@ export function Direct() {
                       <RoomNavItem
                         key={roomId}
                         roomId={roomId}
-                        roomName={getRoomName(roomId) ?? 'Unknown'}
+                        roomName={getRoomName(roomId) ?? t('ClientDirect.Direct.unknown_room')}
                         avatarUrl={getRoomAvatar(roomId)}
                         selected={selected}
                         showAvatar

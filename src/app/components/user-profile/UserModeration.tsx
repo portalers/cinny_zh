@@ -26,6 +26,7 @@ import {
   IconButton,
 } from 'folds';
 import React, { MouseEventHandler, useCallback, useRef, useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { postBan, postInvite, postKick, postUnban } from 'neurone/lib/api/matrix/client/v3/rooms';
 import { parseMatrixResp } from 'neurone/lib/matrix-request';
 import { putAccountData } from 'neurone/lib/api/matrix/client/v3/user';
@@ -49,6 +50,7 @@ type UserKickAlertProps = {
   ts?: number;
 };
 export function UserKickAlert({ reason, kickedBy, ts }: UserKickAlertProps) {
+  const { t } = useTranslation();
   const [hour24Clock] = useSetting('hour24Clock');
   const [dateFormatString] = useSetting('dateFormatString');
 
@@ -60,7 +62,7 @@ export function UserKickAlert({ reason, kickedBy, ts }: UserKickAlertProps) {
       <SettingTile>
         <Box direction="Column" gap="200">
           <Box gap="200" justifyContent="SpaceBetween">
-            <Text size="L400">Kicked User</Text>
+            <Text size="L400">{t('UserProfile.Moderation.kicked_user')}</Text>
             {time && date && (
               <Text size="T200">
                 {date} {time}
@@ -70,16 +72,22 @@ export function UserKickAlert({ reason, kickedBy, ts }: UserKickAlertProps) {
           <Box direction="Column">
             {kickedBy && (
               <Text size="T200">
-                Kicked by: <b>{kickedBy}</b>
+                <Trans
+                  i18nKey="UserProfile.Moderation.kicked_by"
+                  components={{ b: <b /> }}
+                  values={{ kickedBy }}
+                />
               </Text>
             )}
             <Text size="T200">
               {reason ? (
-                <>
-                  Reason: <b>{reason}</b>
-                </>
+                <Trans
+                  i18nKey="UserProfile.Moderation.reason"
+                  components={{ b: <b /> }}
+                  values={{ reason }}
+                />
               ) : (
-                <i>No Reason Provided.</i>
+                <Trans i18nKey="UserProfile.Moderation.no_reason" components={{ i: <i /> }} />
               )}
             </Text>
           </Box>
@@ -97,6 +105,7 @@ type UserBanAlertProps = {
   ts?: number;
 };
 export function UserBanAlert({ userId, reason, canUnban, bannedBy, ts }: UserBanAlertProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const [hour24Clock] = useSetting('hour24Clock');
@@ -116,9 +125,9 @@ export function UserBanAlert({ userId, reason, canUnban, bannedBy, ts }: UserBan
 
       const [err] = await parseMatrixResp(resp);
       if (err) {
-        throw new Error(err.data.error ?? 'Unknown error.');
+        throw new Error(err.data.error ?? t('UserProfile.Moderation.unknown_error'));
       }
-    }, [ct, roomId, userId])
+    }, [ct, roomId, userId, t])
   );
   const banning = unbanState.status === AsyncStatus.Loading;
   const error = unbanState.status === AsyncStatus.Error;
@@ -128,7 +137,7 @@ export function UserBanAlert({ userId, reason, canUnban, bannedBy, ts }: UserBan
       <SettingTile>
         <Box direction="Column" gap="200">
           <Box gap="200" justifyContent="SpaceBetween">
-            <Text size="L400">Banned User</Text>
+            <Text size="L400">{t('UserProfile.Moderation.banned_user')}</Text>
             {time && date && (
               <Text size="T200">
                 {date} {time}
@@ -138,16 +147,22 @@ export function UserBanAlert({ userId, reason, canUnban, bannedBy, ts }: UserBan
           <Box direction="Column">
             {bannedBy && (
               <Text size="T200">
-                Banned by: <b>{bannedBy}</b>
+                <Trans
+                  i18nKey="UserProfile.Moderation.banned_by"
+                  components={{ b: <b /> }}
+                  values={{ bannedBy }}
+                />
               </Text>
             )}
             <Text size="T200">
               {reason ? (
-                <>
-                  Reason: <b>{reason}</b>
-                </>
+                <Trans
+                  i18nKey="UserProfile.Moderation.reason"
+                  components={{ b: <b /> }}
+                  values={{ reason }}
+                />
               ) : (
-                <i>No Reason Provided.</i>
+                <Trans i18nKey="UserProfile.Moderation.no_reason" components={{ i: <i /> }} />
               )}
             </Text>
           </Box>
@@ -165,7 +180,7 @@ export function UserBanAlert({ userId, reason, canUnban, bannedBy, ts }: UserBan
               before={banning && <Spinner size="100" variant="Critical" fill="Solid" />}
               disabled={banning}
             >
-              <Text size="B300">Unban</Text>
+              <Text size="B300">{t('UserProfile.Moderation.unban')}</Text>
             </Button>
           )}
         </Box>
@@ -182,6 +197,7 @@ type UserInviteAlertProps = {
   ts?: number;
 };
 export function UserInviteAlert({ userId, reason, canKick, invitedBy, ts }: UserInviteAlertProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const [hour24Clock] = useSetting('hour24Clock');
@@ -210,7 +226,7 @@ export function UserInviteAlert({ userId, reason, canKick, invitedBy, ts }: User
       <SettingTile>
         <Box direction="Column" gap="200">
           <Box gap="200" justifyContent="SpaceBetween">
-            <Text size="L400">Invited User</Text>
+            <Text size="L400">{t('UserProfile.Moderation.invited_user')}</Text>
             {time && date && (
               <Text size="T200">
                 {date} {time}
@@ -220,16 +236,22 @@ export function UserInviteAlert({ userId, reason, canKick, invitedBy, ts }: User
           <Box direction="Column">
             {invitedBy && (
               <Text size="T200">
-                Invited by: <b>{invitedBy}</b>
+                <Trans
+                  i18nKey="UserProfile.Moderation.invited_by"
+                  components={{ b: <b /> }}
+                  values={{ invitedBy }}
+                />
               </Text>
             )}
             <Text size="T200">
               {reason ? (
-                <>
-                  Reason: <b>{reason}</b>
-                </>
+                <Trans
+                  i18nKey="UserProfile.Moderation.reason"
+                  components={{ b: <b /> }}
+                  values={{ reason }}
+                />
               ) : (
-                <i>No Reason Provided.</i>
+                <Trans i18nKey="UserProfile.Moderation.no_reason" components={{ i: <i /> }} />
               )}
             </Text>
           </Box>
@@ -249,7 +271,7 @@ export function UserInviteAlert({ userId, reason, canKick, invitedBy, ts }: User
               before={kicking && <Spinner size="100" variant="Success" fill="Soft" />}
               disabled={kicking}
             >
-              <Text size="B300">Cancel Invite</Text>
+              <Text size="B300">{t('UserProfile.Moderation.cancel_invite')}</Text>
             </Button>
           )}
         </Box>
@@ -265,6 +287,7 @@ type UserModerationProps = {
   canInvite: boolean;
 };
 export function UserModeration({ userId, canKick, canBan, canInvite }: UserModerationProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const reasonInputRef = useRef<HTMLInputElement>(null);
@@ -326,10 +349,10 @@ export function UserModeration({ userId, canKick, canBan, canInvite }: UserModer
   return (
     <Box direction="Column" gap="100">
       <Box grow="Yes" direction="Column" gap="100" style={{ padding: config.space.S100 }}>
-        <Text size="L400">Moderation</Text>
+        <Text size="L400">{t('UserProfile.Moderation.moderation')}</Text>
         <Input
           ref={reasonInputRef}
-          placeholder="Reason (Optional)"
+          placeholder={t('UserProfile.Moderation.reason_optional')}
           size="300"
           variant="Background"
           outlined
@@ -371,7 +394,7 @@ export function UserModeration({ userId, canKick, canBan, canInvite }: UserModer
             disabled={disabled}
           >
             <Text style={{ flexGrow: 1 }} size="B300">
-              Invite to Room
+              {t('UserProfile.Moderation.invite_to_room')}
             </Text>
           </MenuItem>
         )}
@@ -393,7 +416,7 @@ export function UserModeration({ userId, canKick, canBan, canInvite }: UserModer
             disabled={disabled}
           >
             <Text style={{ flexGrow: 1 }} size="B300">
-              Kick from Room
+              {t('UserProfile.Moderation.kick_from_room')}
             </Text>
           </MenuItem>
         )}
@@ -415,7 +438,7 @@ export function UserModeration({ userId, canKick, canBan, canInvite }: UserModer
             disabled={disabled}
           >
             <Text style={{ flexGrow: 1 }} size="B300">
-              Ban from Room
+              {t('UserProfile.Moderation.ban_from_room')}
             </Text>
           </MenuItem>
         )}
@@ -425,6 +448,7 @@ export function UserModeration({ userId, canKick, canBan, canInvite }: UserModer
 }
 
 export function OptionsButton({ userId, canBan, canInvite, canKick }: UserModerationProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const [cords, setCords] = useState<RectCords>();
 
@@ -504,7 +528,9 @@ export function OptionsButton({ userId, canBan, canInvite, canKick }: UserModera
                   disabled={ignoring}
                 >
                   <Text style={{ flexGrow: 1 }} size="B300">
-                    {ignored ? 'Unblock User' : 'Block User'}
+                    {ignored
+                      ? t('UserProfile.Moderation.unblock_user')
+                      : t('UserProfile.Moderation.block_user')}
                   </Text>
                 </MenuItem>
               </Box>

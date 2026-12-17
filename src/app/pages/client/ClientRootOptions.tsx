@@ -20,6 +20,7 @@ import {
   Text,
 } from 'folds';
 import React, { MouseEventHandler, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import { ClientContext } from '../../../client/context';
 import { stopPropagation } from '../../utils/keyboard';
@@ -31,6 +32,7 @@ import { clearUserLocalStorage } from '../../../client/localStorage';
 import { removeSession } from '../../../client/sessions';
 
 export function ClientRootOptions({ ct }: { ct?: ClientContext }) {
+  const { t } = useTranslation();
   const session = useSession();
   const [menuAnchor, setMenuAnchor] = useState<RectCords>();
 
@@ -98,7 +100,7 @@ export function ClientRootOptions({ ct }: { ct?: ClientContext }) {
               <Box direction="Column" gap="100" style={{ padding: config.space.S100 }}>
                 <MenuItem onClick={handleClearCache} size="300" radii="300">
                   <Text as="span" size="T300" truncate>
-                    Clear Cache and Reload
+                    {t('ClientRootOptions.clear_cache_and_reload')}
                   </Text>
                 </MenuItem>
                 <MenuItem
@@ -109,7 +111,7 @@ export function ClientRootOptions({ ct }: { ct?: ClientContext }) {
                   fill="None"
                 >
                   <Text as="span" size="T300" truncate>
-                    Logout
+                    {t('ClientRootOptions.logout')}
                   </Text>
                 </MenuItem>
               </Box>

@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { MutableRefObject, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Text, config } from 'folds';
 import { useEditor } from '../../components/editor';
 import { RoomInputPlaceholder } from './RoomInputPlaceholder';
@@ -33,6 +34,7 @@ type RoomViewProps = {
   timeline: Timeline;
 };
 export function RoomView({ eventId, timeline, threadFocusRef }: RoomViewProps) {
+  const { t } = useTranslation();
   const roomInputRef = useRef<HTMLDivElement>(null);
   const roomViewRef = useRef<HTMLDivElement>(null);
 
@@ -79,7 +81,7 @@ export function RoomView({ eventId, timeline, threadFocusRef }: RoomViewProps) {
                   alignItems="Center"
                   justifyContent="Center"
                 >
-                  <Text align="Center">You do not have permission to post in this room</Text>
+                  <Text align="Center">{t('Room.RoomView.no_permission_post')}</Text>
                 </RoomInputPlaceholder>
               )}
             </>

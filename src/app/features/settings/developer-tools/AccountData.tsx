@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import React from 'react';
 import { Box, Text, Icon, Icons, Button, MenuItem } from 'folds';
+import { useTranslation } from 'react-i18next';
 import { AccountDataEvent } from 'neurone/lib/api/types';
 import { SequenceCard } from '../../../components/sequence-card';
 import { SequenceCardStyle } from '../styles.css';
@@ -22,12 +23,13 @@ type AccountDataProps = {
   onSelect: (type: AccountDataEvent | null) => void;
 };
 export function AccountData({ expand, onExpandToggle, onSelect }: AccountDataProps) {
+  const { t } = useTranslation();
   const accountDataEventsResult = useAccountDataEvents();
   const accountDataEvents = accountDataEventsResult.value;
 
   return (
     <Box direction="Column" gap="100">
-      <Text size="L400">Account Data</Text>
+      <Text size="L400">{t('Settings.AccountData.title')}</Text>
       <SequenceCard
         className={SequenceCardStyle}
         variant="SurfaceVariant"
@@ -35,8 +37,8 @@ export function AccountData({ expand, onExpandToggle, onSelect }: AccountDataPro
         gap="400"
       >
         <SettingTile
-          title="Global"
-          description="Data stored in your global account data."
+          title={t('Settings.AccountData.global')}
+          description={t('Settings.AccountData.global_description')}
           after={
             <Button
               onClick={() => onExpandToggle(!expand)}
@@ -49,15 +51,21 @@ export function AccountData({ expand, onExpandToggle, onSelect }: AccountDataPro
                 <Icon src={expand ? Icons.ChevronTop : Icons.ChevronBottom} size="100" filled />
               }
             >
-              <Text size="B300">{expand ? 'Collapse' : 'Expand'}</Text>
+              <Text size="B300">
+                {expand ? t('Settings.AccountData.collapse') : t('Settings.AccountData.expand')}
+              </Text>
             </Button>
           }
         />
         {expand && (
           <Box direction="Column" gap="100">
             <Box justifyContent="SpaceBetween">
-              <Text size="L400">Events</Text>
-              {accountDataEvents && <Text size="L400">Total: {accountDataEvents.length}</Text>}
+              <Text size="L400">{t('Settings.AccountData.events')}</Text>
+              {accountDataEvents && (
+                <Text size="L400">
+                  {t('Settings.AccountData.total', { count: accountDataEvents.length })}
+                </Text>
+              )}
             </Box>
             <CutoutCard>
               <MenuItem
@@ -70,7 +78,7 @@ export function AccountData({ expand, onExpandToggle, onSelect }: AccountDataPro
               >
                 <Box grow="Yes">
                   <Text size="T200" truncate>
-                    Add New
+                    {t('Settings.AccountData.add_new')}
                   </Text>
                 </Box>
               </MenuItem>

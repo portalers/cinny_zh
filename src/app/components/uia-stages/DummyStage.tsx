@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useEffect, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Dialog, Text, Box, Button, config } from 'folds';
 import { StageComponentProps } from './types';
 import { AuthType } from '../../utils/matrix-uia';
@@ -23,6 +24,7 @@ function DummyErrorDialog({
   onRetry: () => void;
   onCancel: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <Dialog>
       <Box style={{ padding: config.space.S400 }} direction="Column" gap="400">
@@ -32,12 +34,12 @@ function DummyErrorDialog({
         </Box>
         <Button variant="Critical" onClick={onRetry}>
           <Text as="span" size="B400">
-            Retry
+            {t('Common.retry')}
           </Text>
         </Button>
         <Button variant="Critical" fill="None" outlined onClick={onCancel}>
           <Text as="span" size="B400">
-            Cancel
+            {t('Common.cancel')}
           </Text>
         </Button>
       </Box>
@@ -46,6 +48,7 @@ function DummyErrorDialog({
 }
 
 export function AutoDummyStageDialog({ stageData, submitAuthDict, onCancel }: StageComponentProps) {
+  const { t } = useTranslation();
   const { errorCode, error, session } = stageData;
 
   const handleSubmit = useCallback(() => {
@@ -63,7 +66,7 @@ export function AutoDummyStageDialog({ stageData, submitAuthDict, onCancel }: St
     return (
       <DummyErrorDialog
         title={errorCode}
-        message={error ?? 'Failed to register.'}
+        message={error ?? t('UiaStages.DummyStage.registerFailed')}
         onRetry={handleSubmit}
         onCancel={onCancel}
       />

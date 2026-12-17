@@ -15,6 +15,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Chip,
@@ -55,6 +56,7 @@ type OrderButtonProps = {
   onChange: (order?: SearchEventOrder) => void;
 };
 function OrderButton({ order, onChange }: OrderButtonProps) {
+  const { t } = useTranslation();
   const [menuAnchor, setMenuAnchor] = useState<RectCords>();
   const rankOrder = order === 'rank';
 
@@ -82,7 +84,7 @@ function OrderButton({ order, onChange }: OrderButtonProps) {
         >
           <Menu variant="Surface">
             <Header size="300" variant="Surface" style={{ padding: `0 ${config.space.S300}` }}>
-              <Text size="L400">Sort by</Text>
+              <Text size="L400">{t('FeatureMessageSearch.Filters.sort_by')}</Text>
             </Header>
             <Line variant="Surface" size="300" />
             <div style={{ padding: config.space.S100 }}>
@@ -93,7 +95,7 @@ function OrderButton({ order, onChange }: OrderButtonProps) {
                 radii="300"
                 aria-pressed={!rankOrder}
               >
-                <Text size="T300">Recent</Text>
+                <Text size="T300">{t('FeatureMessageSearch.Filters.recent')}</Text>
               </MenuItem>
               <MenuItem
                 onClick={() => setOrder('rank')}
@@ -102,7 +104,7 @@ function OrderButton({ order, onChange }: OrderButtonProps) {
                 radii="300"
                 aria-pressed={rankOrder}
               >
-                <Text size="T300">Relevance</Text>
+                <Text size="T300">{t('FeatureMessageSearch.Filters.relevance')}</Text>
               </MenuItem>
             </div>
           </Menu>
@@ -115,7 +117,11 @@ function OrderButton({ order, onChange }: OrderButtonProps) {
         after={<Icon size="50" src={Icons.Sort} />}
         onClick={handleOpenMenu}
       >
-        {rankOrder ? <Text size="T200">Relevance</Text> : <Text size="T200">Recent</Text>}
+        {rankOrder ? (
+          <Text size="T200">{t('FeatureMessageSearch.Filters.relevance')}</Text>
+        ) : (
+          <Text size="T200">{t('FeatureMessageSearch.Filters.recent')}</Text>
+        )}
       </Chip>
     </PopOut>
   );
@@ -143,6 +149,7 @@ function SelectRoomButton({
   onChange,
   getRoomName,
 }: SelectRoomButtonProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const scrollRef = useRef<HTMLDivElement>(null);
   const [menuAnchor, setMenuAnchor] = useState<RectCords>();
@@ -231,7 +238,7 @@ function SelectRoomButton({
                 gap="100"
                 style={{ padding: config.space.S200, paddingBottom: 0 }}
               >
-                <Text size="L400">Search</Text>
+                <Text size="L400">{t('Common.search')}</Text>
                 <Input
                   onChange={handleSearchChange}
                   size="300"
@@ -254,11 +261,17 @@ function SelectRoomButton({
                     paddingRight: 0,
                   }}
                 >
-                  {!searchResult && <Text size="L400">Rooms</Text>}
-                  {searchResult && <Text size="L400">{`Rooms for "${searchResult.query}"`}</Text>}
+                  {!searchResult && <Text size="L400">{t('FeatureMessageSearch.Filters.rooms')}</Text>}
+                  {searchResult && (
+                    <Text size="L400">
+                      {t('FeatureMessageSearch.Filters.rooms_for_query', {
+                        query: searchResult.query,
+                      })}
+                    </Text>
+                  )}
                   {searchResult && searchResult.items.length === 0 && (
                     <Text style={{ padding: config.space.S400 }} size="T300" align="Center">
-                      No match found!
+                      {t('FeatureMessageSearch.Filters.no_match_found')}
                     </Text>
                   )}
                   <div
@@ -295,7 +308,7 @@ function SelectRoomButton({
                             }
                           >
                             <Text truncate size="T300">
-                              {getRoomName(roomId) ?? 'Unknown'}
+                              {getRoomName(roomId) ?? t('FeatureMessageSearch.Filters.unknown')}
                             </Text>
                           </MenuItem>
                         </VirtualTile>
@@ -308,9 +321,13 @@ function SelectRoomButton({
               <Box shrink="No" direction="Column" gap="100" style={{ padding: config.space.S200 }}>
                 <Button size="300" variant="Secondary" radii="300" onClick={handleSave}>
                   {localSelected && localSelected.length > 0 ? (
-                    <Text size="B300">Save ({localSelected.length})</Text>
+                    <Text size="B300">
+                      {t('FeatureMessageSearch.Filters.save_count', {
+                        count: localSelected.length,
+                      })}
+                    </Text>
                   ) : (
-                    <Text size="B300">Save</Text>
+                    <Text size="B300">{t('Common.save')}</Text>
                   )}
                 </Button>
                 <Button
@@ -321,7 +338,7 @@ function SelectRoomButton({
                   onClick={handleDeselectAll}
                   disabled={!localSelected || localSelected.length === 0}
                 >
-                  <Text size="B300">Deselect All</Text>
+                  <Text size="B300">{t('FeatureMessageSearch.Filters.deselect_all')}</Text>
                 </Button>
               </Box>
             </Box>
@@ -335,7 +352,7 @@ function SelectRoomButton({
         radii="Pill"
         before={<Icon size="100" src={Icons.PlusCircle} />}
       >
-        <Text size="T200">Select Rooms</Text>
+        <Text size="T200">{t('FeatureMessageSearch.Filters.select_rooms')}</Text>
       </Chip>
     </PopOut>
   );
@@ -365,11 +382,12 @@ export function SearchFilters({
   onOrderChange,
   getRoomName,
 }: SearchFiltersProps) {
+  const { t } = useTranslation();
   const ct = useClient();
 
   return (
     <Box direction="Column" gap="100">
-      <Text size="L400">Filter</Text>
+      <Text size="L400">{t('FeatureMessageSearch.Filters.filter')}</Text>
       <Box gap="200" wrap="Wrap">
         <Chip
           variant={!global ? 'Success' : 'Surface'}
@@ -388,7 +406,7 @@ export function SearchFilters({
             outlined
             onClick={() => onGlobalChange(true)}
           >
-            <Text size="T200">Global</Text>
+            <Text size="T200">{t('FeatureMessageSearch.Filters.global')}</Text>
           </Chip>
         )}
         <Line

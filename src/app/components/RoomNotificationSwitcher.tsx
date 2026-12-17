@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import { Box, config, Icon, Menu, MenuItem, PopOut, RectCords, Text } from 'folds';
 import React, { MouseEventHandler, ReactNode, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import { stopPropagation } from '../utils/keyboard';
 import {
@@ -29,16 +30,18 @@ const useRoomNotificationModes = (): RoomNotificationMode[] =>
     []
   );
 
-const useRoomNotificationModeStr = (): Record<RoomNotificationMode, string> =>
-  useMemo(
+const useRoomNotificationModeStr = (): Record<RoomNotificationMode, string> => {
+  const { t } = useTranslation();
+  return useMemo(
     () => ({
-      [RoomNotificationMode.Unset]: 'Default',
-      [RoomNotificationMode.AllMessages]: 'All Messages',
-      [RoomNotificationMode.SpecialMessages]: 'Mention & Keywords',
-      [RoomNotificationMode.Mute]: 'Mute',
+      [RoomNotificationMode.Unset]: t('RoomNotificationSwitcher.default'),
+      [RoomNotificationMode.AllMessages]: t('RoomNotificationSwitcher.all_messages'),
+      [RoomNotificationMode.SpecialMessages]: t('RoomNotificationSwitcher.mention_keywords'),
+      [RoomNotificationMode.Mute]: t('RoomNotificationSwitcher.mute'),
     }),
-    []
+    [t]
   );
+};
 
 type NotificationModeSwitcherProps = {
   roomId: string;

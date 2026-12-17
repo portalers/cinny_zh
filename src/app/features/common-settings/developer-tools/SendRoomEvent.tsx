@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useCallback, useRef, useState, FormEventHandler, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Chip,
@@ -44,6 +45,7 @@ export type SendRoomEventProps = EventLocation & {
   requestClose: () => void;
 };
 export function SendRoomEvent({ type, stateKey, requestClose }: SendRoomEventProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const alive = useAlive();
@@ -137,7 +139,7 @@ export function SendRoomEvent({ type, stateKey, requestClose }: SendRoomEventPro
               onClick={requestClose}
               before={<Icon size="100" src={Icons.ArrowLeft} />}
             >
-              <Text size="T300">Developer Tools</Text>
+              <Text size="T300">{t('CommonSettings.SendRoomEvent.developer_tools')}</Text>
             </Chip>
           </Box>
           <Box shrink="No">
@@ -158,7 +160,11 @@ export function SendRoomEvent({ type, stateKey, requestClose }: SendRoomEventPro
           aria-disabled={submitting}
         >
           <Box shrink="No" direction="Column" gap="100">
-            <Text size="L400">{composeStateEvent ? 'State Event Type' : 'Message Event Type'}</Text>
+            <Text size="L400">
+              {composeStateEvent
+                ? t('CommonSettings.SendRoomEvent.state_event_type')
+                : t('CommonSettings.SendRoomEvent.message_event_type')}
+            </Text>
             <Box gap="300">
               <Box grow="Yes" direction="Column">
                 <Input
@@ -179,21 +185,23 @@ export function SendRoomEvent({ type, stateKey, requestClose }: SendRoomEventPro
                 disabled={submitting}
                 before={submitting && <Spinner variant="Primary" fill="Solid" size="300" />}
               >
-                <Text size="B400">Send</Text>
+                <Text size="B400">{t('CommonSettings.SendRoomEvent.send')}</Text>
               </Button>
             </Box>
 
             {submitState.status === AsyncStatus.Error && (
               <Text size="T200" style={{ color: color.Critical.Main }}>
                 <b>
-                  {submitState.error instanceof Error ? submitState.error.message : 'Unknown Error'}
+                  {submitState.error instanceof Error
+                    ? submitState.error.message
+                    : t('CommonSettings.SendRoomEvent.unknown_error')}
                 </b>
               </Text>
             )}
           </Box>
           {composeStateEvent && (
             <Box shrink="No" direction="Column" gap="100">
-              <Text size="L400">State Key (Optional)</Text>
+              <Text size="L400">{t('CommonSettings.SendRoomEvent.state_key_optional')}</Text>
               <Input
                 variant="Background"
                 name="stateKeyInput"
@@ -206,7 +214,7 @@ export function SendRoomEvent({ type, stateKey, requestClose }: SendRoomEventPro
           )}
           <Box grow="Yes" direction="Column" gap="100">
             <Box shrink="No">
-              <Text size="L400">JSON Content</Text>
+              <Text size="L400">{t('CommonSettings.SendRoomEvent.json_content')}</Text>
             </Box>
             <TextAreaComponent
               ref={textAreaRef}

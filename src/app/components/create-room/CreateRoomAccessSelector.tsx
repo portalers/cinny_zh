@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Text, Icon, Icons, config, IconSrc } from 'folds';
 import { SequenceCard } from '../sequence-card';
 import { SettingTile } from '../setting-tile';
@@ -27,6 +28,7 @@ export function CreateRoomAccessSelector({
   disabled,
   getIcon,
 }: CreateRoomAccessSelectorProps) {
+  const { t } = useTranslation();
   return (
     <Box shrink="No" direction="Column" gap="100">
       {canRestrict && (
@@ -45,9 +47,9 @@ export function CreateRoomAccessSelector({
             before={<Icon size="400" src={getIcon(CreateRoomAccess.Restricted)} />}
             after={value === CreateRoomAccess.Restricted && <Icon src={Icons.Check} />}
           >
-            <Text size="H6">Restricted</Text>
+            <Text size="H6">{t('CreateRoom.AccessSelector.restricted')}</Text>
             <Text size="T300" priority="300">
-              Only member of parent space can join.
+              {t('CreateRoom.AccessSelector.restricted_description')}
             </Text>
           </SettingTile>
         </SequenceCard>
@@ -67,9 +69,9 @@ export function CreateRoomAccessSelector({
           before={<Icon size="400" src={getIcon(CreateRoomAccess.Private)} />}
           after={value === CreateRoomAccess.Private && <Icon src={Icons.Check} />}
         >
-          <Text size="H6">Private</Text>
+          <Text size="H6">{t('CreateRoom.AccessSelector.private')}</Text>
           <Text size="T300" priority="300">
-            Only people with invite can join.
+            {t('CreateRoom.AccessSelector.private_description')}
           </Text>
         </SettingTile>
       </SequenceCard>
@@ -88,9 +90,9 @@ export function CreateRoomAccessSelector({
           before={<Icon size="400" src={getIcon(CreateRoomAccess.Public)} />}
           after={value === CreateRoomAccess.Public && <Icon src={Icons.Check} />}
         >
-          <Text size="H6">Public</Text>
+          <Text size="H6">{t('CreateRoom.AccessSelector.public')}</Text>
           <Text size="T300" priority="300">
-            Anyone with the address can join.
+            {t('CreateRoom.AccessSelector.public_description')}
           </Text>
         </SettingTile>
       </SequenceCard>

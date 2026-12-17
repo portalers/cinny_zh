@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 /* eslint-disable react/no-array-index-key */
 import React, { useState, MouseEventHandler, ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import {
   Box,
@@ -120,6 +121,7 @@ type PowersProps = {
   onEdit?: () => void;
 };
 export function Powers({ permissionGroups, onEdit }: PowersProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const room = useRoom();
@@ -141,8 +143,8 @@ export function Powers({ permissionGroups, onEdit }: PowersProps) {
           gap="400"
         >
           <SettingTile
-            title="Founders"
-            description="Founding members has all permissions and can only be changed during upgrade."
+            title={t('CommonSettings.Powers.founders')}
+            description={t('CommonSettings.Powers.founders_description')}
           />
 
           <SettingTile>
@@ -169,8 +171,8 @@ export function Powers({ permissionGroups, onEdit }: PowersProps) {
         gap="400"
       >
         <SettingTile
-          title="Power Levels"
-          description="Manage and customize incremental power levels for users."
+          title={t('CommonSettings.Powers.power_levels')}
+          description={t('CommonSettings.Powers.power_levels_description')}
           after={
             onEdit && (
               <Box gap="200">
@@ -182,7 +184,7 @@ export function Powers({ permissionGroups, onEdit }: PowersProps) {
                   outlined
                   onClick={onEdit}
                 >
-                  <Text size="B300">Edit</Text>
+                  <Text size="B300">{t('Common.edit')}</Text>
                 </Button>
               </Box>
             )

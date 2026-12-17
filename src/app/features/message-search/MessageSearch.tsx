@@ -13,6 +13,7 @@ import { useAtomValue } from 'jotai';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
+import { Trans, useTranslation } from 'react-i18next';
 import { SearchEventOrder } from 'neurone/lib/api/types';
 import { PageHero, PageHeroEmpty, PageHeroSection } from '../../components/page';
 import { _SearchPathSearchParams } from '../../pages/paths';
@@ -62,6 +63,7 @@ export function MessageSearch({
   senders,
   scrollRef,
 }: MessageSearchProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const mDirects = useAtomValue(mDirectAtom);
   const allRooms = useRooms(ct, allRoomsAtom, mDirects);
@@ -214,7 +216,7 @@ export function MessageSearch({
           radii="Pill"
           outlined
           size="300"
-          aria-label="Scroll to Top"
+          aria-label={t('FeatureMessageSearch.Search.scroll_to_top')}
         >
           <Icon src={Icons.ChevronTop} size="300" />
         </IconButton>
@@ -246,8 +248,8 @@ export function MessageSearch({
           <PageHeroSection>
             <PageHero
               icon={<Icon size="600" src={Icons.Message} />}
-              title="Search Messages"
-              subTitle="Find helpful messages in your community by searching with related keywords."
+              title={t('FeatureMessageSearch.Search.search_messages')}
+              subTitle={t('FeatureMessageSearch.Search.hero_sub_title')}
             />
           </PageHeroSection>
         </PageHeroEmpty>
@@ -262,7 +264,11 @@ export function MessageSearch({
         >
           <Icon size="200" src={Icons.Info} />
           <Text>
-            No results found for <b>{`"${msgSearchParams.term}"`}</b>
+            <Trans
+              i18nKey="FeatureMessageSearch.Search.no_results_for"
+              values={{ term: msgSearchParams.term }}
+              components={{ b: <b /> }}
+            />
           </Text>
         </Box>
       )}
@@ -279,7 +285,9 @@ export function MessageSearch({
       {vItems.length > 0 && (
         <Box direction="Column" gap="300">
           <Box direction="Column" gap="200">
-            <Text size="H5">{`Results for "${msgSearchParams.term}"`}</Text>
+            <Text size="H5">
+              {t('FeatureMessageSearch.Search.results_for', { term: msgSearchParams.term })}
+            </Text>
             <Line size="300" variant="Surface" />
           </Box>
           <div

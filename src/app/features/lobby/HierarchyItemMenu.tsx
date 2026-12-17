@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { MouseEventHandler, useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import {
   Box,
@@ -51,6 +52,7 @@ function SuggestMenuItem({
   item: HierarchyItemWithParent;
   requestClose: () => void;
 }) {
+  const { t } = useTranslation();
   const ct = useClient();
   const { roomId, parentId, content } = item;
 
@@ -81,7 +83,9 @@ function SuggestMenuItem({
       disabled={toggleState.status === AsyncStatus.Loading}
     >
       <Text as="span" size="T300" truncate>
-        {content.suggested ? 'Unset Suggested' : 'Set Suggested'}
+        {content.suggested
+          ? t('FeatureLobby.ItemMenu.unset_suggested')
+          : t('FeatureLobby.ItemMenu.set_suggested')}
       </Text>
     </MenuItem>
   );
@@ -94,6 +98,7 @@ function RemoveMenuItem({
   item: HierarchyItemWithParent;
   requestClose: () => void;
 }) {
+  const { t } = useTranslation();
   const ct = useClient();
   const { roomId, parentId } = item;
 
@@ -131,7 +136,7 @@ function RemoveMenuItem({
       disabled={removeState.status === AsyncStatus.Loading}
     >
       <Text as="span" size="T300" truncate>
-        Remove
+        {t('Common.remove')}
       </Text>
     </MenuItem>
   );
@@ -146,6 +151,7 @@ function InviteMenuItem({
   requestClose: () => void;
   disabled?: boolean;
 }) {
+  const { t } = useTranslation();
   const [invitePrompt, setInvitePrompt] = useState(false);
 
   const handleInvite = () => {
@@ -164,7 +170,7 @@ function InviteMenuItem({
         disabled={disabled}
       >
         <Text as="span" size="T300" truncate>
-          Invite
+          {t('FeatureLobby.ItemMenu.invite')}
         </Text>
       </MenuItem>
       {invitePrompt && (
@@ -189,6 +195,7 @@ function SettingsMenuItem({
   requestClose: () => void;
   disabled?: boolean;
 }) {
+  const { t } = useTranslation();
   const openRoomSettings = useOpenRoomSettings();
   const openSpaceSettings = useOpenSpaceSettings();
   const spaceId = useSpaceOptionally();
@@ -205,7 +212,7 @@ function SettingsMenuItem({
   return (
     <MenuItem onClick={handleSettings} size="300" radii="300" disabled={disabled}>
       <Text as="span" size="T300" truncate>
-        Settings
+        {t('FeatureLobby.ItemMenu.settings')}
       </Text>
     </MenuItem>
   );
@@ -229,6 +236,7 @@ export function HierarchyItemMenu({
   pinned,
   onTogglePin,
 }: HierarchyItemMenuProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const [menuAnchor, setMenuAnchor] = useState<RectCords>();
 
@@ -292,7 +300,9 @@ export function HierarchyItemMenu({
                         }}
                       >
                         <Text as="span" size="T300" truncate>
-                          {pinned ? 'Unpin from Sidebar' : 'Pin to Sidebar'}
+                          {pinned
+                            ? t('FeatureLobby.ItemMenu.unpin_from_sidebar')
+                            : t('FeatureLobby.ItemMenu.pin_to_sidebar')}
                         </Text>
                       </MenuItem>
                     )}
@@ -315,7 +325,7 @@ export function HierarchyItemMenu({
                             aria-pressed={promptLeave}
                           >
                             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                              Leave
+                              {t('Common.leave')}
                             </Text>
                           </MenuItem>
                           {promptLeave &&

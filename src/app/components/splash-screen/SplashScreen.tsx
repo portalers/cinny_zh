@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import { Box, Text } from 'folds';
 import React, { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import classNames from 'classnames';
 import * as patternsCSS from '../../styles/Patterns.css';
 import * as css from './SplashScreen.css';
@@ -19,6 +20,7 @@ type SplashScreenProps = {
   children?: ReactNode;
 };
 export function SplashScreen({ footer, children }: SplashScreenProps) {
+  const { t } = useTranslation();
   return (
     <Box
       className={classNames(css.SplashScreen, patternsCSS.BackgroundDotPattern)}
@@ -26,7 +28,7 @@ export function SplashScreen({ footer, children }: SplashScreenProps) {
     >
       {children || (
         <Box grow="Yes" direction="Column" alignItems="Center" justifyContent="Center" gap="400">
-          <img className={css.SplashLogo} src={CinnySVG} alt="Cinny Logo" />
+          <img className={css.SplashLogo} src={CinnySVG} alt={t('SplashScreen.cinny_logo')} />
           <Text size="H2" align="Center">
             Cinny
           </Text>

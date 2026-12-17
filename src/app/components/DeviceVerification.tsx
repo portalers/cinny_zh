@@ -24,6 +24,7 @@ import {
   Text,
 } from 'folds';
 import FocusTrap from 'focus-trap-react';
+import { useTranslation } from 'react-i18next';
 import {
   CancelableVerificationStage,
   CancelVerificationStage,
@@ -63,21 +64,23 @@ function WaitingMessage({ message }: WaitingMessageProps) {
 
 type VerificationUnexpectedProps = { message: string; onClose: () => void };
 function VerificationUnexpected({ message, onClose }: VerificationUnexpectedProps) {
+  const { t } = useTranslation();
   return (
     <Box direction="Column" gap="400">
       <Text>{message}</Text>
       <Button variant="Secondary" fill="Soft" onClick={onClose}>
-        <Text size="B400">Close</Text>
+        <Text size="B400">{t('Common.close')}</Text>
       </Button>
     </Box>
   );
 }
 
 function VerificationWaitAccept() {
+  const { t } = useTranslation();
   return (
     <Box direction="Column" gap="400">
-      <Text>Please accept the request from other device.</Text>
-      <WaitingMessage message="Waiting for request to be accepted..." />
+      <Text>{t('DeviceVerification.wait_accept_instruction')}</Text>
+      <WaitingMessage message={t('DeviceVerification.wait_accept_waiting')} />
     </Box>
   );
 }
@@ -86,6 +89,7 @@ type VerificationAcceptProps = {
   stage: InboundRequestStage;
 };
 function VerificationAccept({ stage }: VerificationAcceptProps) {
+  const { t } = useTranslation();
   const [acceptState, accept] = useAsyncCallback(
     useCallback(() => stage.ready(['m.sas.v1']), [stage])
   );
@@ -93,7 +97,7 @@ function VerificationAccept({ stage }: VerificationAcceptProps) {
   const accepting = acceptState.status === AsyncStatus.Loading;
   return (
     <Box direction="Column" gap="400">
-      <Text>Click accept to start the verification process.</Text>
+      <Text>{t('DeviceVerification.accept_instruction')}</Text>
       <Button
         variant="Primary"
         fill="Solid"
@@ -101,17 +105,18 @@ function VerificationAccept({ stage }: VerificationAcceptProps) {
         before={accepting && <Spinner size="100" variant="Primary" fill="Solid" />}
         disabled={accepting}
       >
-        <Text size="B400">Accept</Text>
+        <Text size="B400">{t('DeviceVerification.accept')}</Text>
       </Button>
     </Box>
   );
 }
 
 function VerificationWaitStart() {
+  const { t } = useTranslation();
   return (
     <Box direction="Column" gap="400">
-      <Text>Verification request has been accepted.</Text>
-      <WaitingMessage message="Waiting for the response from other device..." />
+      <Text>{t('DeviceVerification.request_accepted')}</Text>
+      <WaitingMessage message={t('DeviceVerification.wait_start_waiting')} />
     </Box>
   );
 }
@@ -120,18 +125,20 @@ type VerificationStartProps = {
   stage: ReadyVerificationStage;
 };
 function AutoVerificationStart({ stage }: VerificationStartProps) {
+  const { t } = useTranslation();
   useEffect(() => {
     stage.startSas();
   }, [stage]);
 
   return (
     <Box direction="Column" gap="400">
-      <WaitingMessage message="Starting verification using emoji comparison..." />
+      <WaitingMessage message={t('DeviceVerification.starting_emoji')} />
     </Box>
   );
 }
 
 function CompareEmoji({ stage }: { stage: SasAcceptStage }) {
+  const { t } = useTranslation();
   const [confirmState, confirm] = useAsyncCallback(useCallback(() => stage.match(), [stage]));
 
   const confirming =
@@ -139,7 +146,7 @@ function CompareEmoji({ stage }: { stage: SasAcceptStage }) {
 
   return (
     <Box direction="Column" gap="400">
-      <Text>Confirm the emoji below are displayed on both devices, in the same order:</Text>
+      <Text>{t('DeviceVerification.compare_emoji_instruction')}</Text>
       <Box
         className={ContainerColor({ variant: 'SurfaceVariant' })}
         style={{
@@ -172,7 +179,7 @@ function CompareEmoji({ stage }: { stage: SasAcceptStage }) {
           disabled={confirming}
           before={confirming && <Spinner size="100" variant="Primary" />}
         >
-          <Text size="B400">They Match</Text>
+          <Text size="B400">{t('DeviceVerification.they_match')}</Text>
         </Button>
         <Button
           variant="Primary"
@@ -180,7 +187,7 @@ function CompareEmoji({ stage }: { stage: SasAcceptStage }) {
           onClick={() => stage.mismatch()}
           disabled={confirming}
         >
-          <Text size="B400">Do not Match</Text>
+          <Text size="B400">{t('DeviceVerification.they_not_match')}</Text>
         </Button>
       </Box>
     </Box>
@@ -192,6 +199,7 @@ type SasVerificationProps = {
   onCancel: () => void;
 };
 function SasVerification({ sas, onCancel }: SasVerificationProps) {
+  const { t } = useTranslation();
   const stage = useObservableValue(sas.stage);
 
   useEffect(() => {
@@ -209,7 +217,7 @@ function SasVerification({ sas, onCancel }: SasVerificationProps) {
 
   return (
     <Box direction="Column" gap="400">
-      <WaitingMessage message="Starting verification using emoji comparison..." />
+      <WaitingMessage message={t('DeviceVerification.starting_emoji')} />
     </Box>
   );
 }
@@ -218,13 +226,14 @@ type VerificationDoneProps = {
   onExit: () => void;
 };
 function VerificationDone({ onExit }: VerificationDoneProps) {
+  const { t } = useTranslation();
   return (
     <Box direction="Column" gap="400">
       <div>
-        <Text>Your device is verified.</Text>
+        <Text>{t('DeviceVerification.device_verified')}</Text>
       </div>
       <Button variant="Primary" fill="Solid" onClick={onExit}>
-        <Text size="B400">Okay</Text>
+        <Text size="B400">{t('Common.ok')}</Text>
       </Button>
     </Box>
   );
@@ -235,11 +244,12 @@ type VerificationCanceledProps = {
   onClose: () => void;
 };
 function VerificationCanceled({ stage, onClose }: VerificationCanceledProps) {
+  const { t } = useTranslation();
   return (
     <Box direction="Column" gap="400">
-      <Text>Verification has been canceled. {stage.reason}</Text>
+      <Text>{t('DeviceVerification.canceled', { reason: stage.reason })}</Text>
       <Button variant="Secondary" fill="Soft" onClick={onClose}>
-        <Text size="B400">Close</Text>
+        <Text size="B400">{t('Common.close')}</Text>
       </Button>
     </Box>
   );
@@ -250,6 +260,7 @@ type DeviceVerificationProps = {
   onExit: () => void;
 };
 export function DeviceVerification({ request, onExit }: DeviceVerificationProps) {
+  const { t } = useTranslation();
   const stage = useObservableValue(request.stage);
 
   const handleCancel = useCallback(() => {
@@ -272,7 +283,7 @@ export function DeviceVerification({ request, onExit }: DeviceVerificationProps)
           <Dialog variant="Surface">
             <Header style={DialogHeaderStyles} variant="Surface" size="500">
               <Box grow="Yes">
-                <Text size="H4">Device Verification</Text>
+                <Text size="H4">{t('DeviceVerification.title')}</Text>
               </Box>
               <IconButton size="300" radii="300" onClick={handleCancel}>
                 <Icon src={Icons.Cross} />
@@ -292,7 +303,7 @@ export function DeviceVerification({ request, onExit }: DeviceVerificationProps)
                   <SasVerification sas={stage.method} onCancel={handleCancel} />
                 ) : (
                   <VerificationUnexpected
-                    message="Unexpected Error! Verification is started but verifier is missing."
+                    message={t('DeviceVerification.unexpected_verifier')}
                     onClose={handleCancel}
                   />
                 ))}

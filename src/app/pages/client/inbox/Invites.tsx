@@ -27,6 +27,7 @@ import {
   config,
 } from 'folds';
 import { useAtomValue } from 'jotai';
+import { Trans, useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import { putAccountData } from 'neurone/lib/api/matrix/client/v3/user';
 import { ObjectReader } from 'neurone/lib/utils';
@@ -93,6 +94,7 @@ function InviteCard({
   onNavigate,
   hideAvatar,
 }: InviteCardProps) {
+  const { t } = useTranslation();
   const ct = useClient();
 
   const [viewTopic, setViewTopic] = useState(false);
@@ -143,21 +145,21 @@ function InviteCard({
           {invite.isEncrypted && (
             <Box shrink="No" alignItems="Center" justifyContent="Center">
               <Badge variant="Success" fill="Solid" size="400" radii="300">
-                <Text size="L400">Encrypted</Text>
+                <Text size="L400">{t('ClientInbox.Invites.encrypted')}</Text>
               </Badge>
             </Box>
           )}
           {invite.isDirect && (
             <Box shrink="No" alignItems="Center" justifyContent="Center">
               <Badge variant="Primary" fill="Solid" size="400" radii="300">
-                <Text size="L400">Direct Message</Text>
+                <Text size="L400">{t('ClientInbox.Invites.direct_message')}</Text>
               </Badge>
             </Box>
           )}
           {invite.isSpace && (
             <Box shrink="No" alignItems="Center" justifyContent="Center">
               <Badge variant="Secondary" fill="Soft" size="400" radii="300">
-                <Text size="L400">Space</Text>
+                <Text size="L400">{t('ClientInbox.Invites.space')}</Text>
               </Badge>
             </Box>
           )}
@@ -214,12 +216,12 @@ function InviteCard({
             </Box>
             {joinState.status === AsyncStatus.Error && (
               <Text size="T200" style={{ color: color.Critical.Main }}>
-                {joinState.error instanceof Error ? joinState.error.message : 'Unknown Error'}
+                {joinState.error instanceof Error ? joinState.error.message : t('ClientInbox.Invites.unknown_error')}
               </Text>
             )}
             {leaveState.status === AsyncStatus.Error && (
               <Text size="T200" style={{ color: color.Critical.Main }}>
-                {leaveState.error instanceof Error ? leaveState.error.message : 'Unkonwn Error'}
+                {leaveState.error instanceof Error ? leaveState.error.message : t('ClientInbox.Invites.unknown_error')}
               </Text>
             )}
           </Box>
@@ -233,7 +235,7 @@ function InviteCard({
               disabled={joining || leaving}
               before={leaving ? <Spinner variant="Secondary" size="100" /> : undefined}
             >
-              <Text size="B300">Decline</Text>
+              <Text size="B300">{t('ClientInbox.Invites.decline')}</Text>
             </Button>
             <Button
               onClick={join}
@@ -245,7 +247,7 @@ function InviteCard({
               disabled={joining || leaving}
               before={joining ? <Spinner variant="Success" fill="Soft" size="100" /> : undefined}
             >
-              <Text size="B300">Accept</Text>
+              <Text size="B300">{t('ClientInbox.Invites.accept')}</Text>
             </Button>
           </Box>
         </Box>
@@ -254,7 +256,11 @@ function InviteCard({
         <Box gap="200" alignItems="Baseline">
           <Box grow="Yes">
             <Text size="T200" priority="300">
-              From: <b>{invite.senderId}</b>
+              <Trans
+                i18nKey="ClientInbox.Invites.from"
+                components={{ b: <b /> }}
+                values={{ senderId: invite.senderId }}
+              />
             </Text>
           </Box>
           {typeof invite.inviteTs === 'number' && invite.inviteTs !== 0 && (
@@ -271,7 +277,7 @@ function InviteCard({
         </Box>
         {invite.reason && (
           <Text size="T200" priority="300">
-            Reason: {invite.reason}
+            {t('ClientInbox.Invites.reason', { reason: invite.reason })}
           </Text>
         )}
       </Box>
@@ -298,6 +304,7 @@ function InviteFilters({
   unknownInvites,
   spamInvites,
 }: InviteFiltersProps) {
+  const { t } = useTranslation();
   const isKnown = filter === InviteFilter.Known;
   const isUnknown = filter === InviteFilter.Unknown;
   const isSpam = filter === InviteFilter.Spam;
@@ -318,7 +325,7 @@ function InviteFilters({
           )
         }
       >
-        <Text size="T200">Primary</Text>
+        <Text size="T200">{t('ClientInbox.Invites.primary')}</Text>
       </Chip>
       <Chip
         variant={isUnknown ? 'Warning' : 'Surface'}
@@ -334,7 +341,7 @@ function InviteFilters({
           )
         }
       >
-        <Text size="T200">Public</Text>
+        <Text size="T200">{t('ClientInbox.Invites.public')}</Text>
       </Chip>
       <Chip
         variant={isSpam ? 'Critical' : 'Surface'}
@@ -350,7 +357,7 @@ function InviteFilters({
           )
         }
       >
-        <Text size="T200">Spam</Text>
+        <Text size="T200">{t('ClientInbox.Invites.spam')}</Text>
       </Chip>
     </Box>
   );
@@ -370,9 +377,10 @@ function KnownInvites({
   hour24Clock,
   dateFormatString,
 }: KnownInvitesProps) {
+  const { t } = useTranslation();
   return (
     <Box direction="Column" gap="200">
-      <Text size="H4">Primary</Text>
+      <Text size="H4">{t('ClientInbox.Invites.primary')}</Text>
       {invites.length > 0 ? (
         <Box direction="Column" gap="100">
           {invites.map((invite) => (
@@ -392,8 +400,8 @@ function KnownInvites({
           <PageHeroSection>
             <PageHero
               icon={<Icon size="600" src={Icons.Mail} />}
-              title="No Invites"
-              subTitle="When someone you share a room with sends you an invite, it’ll show up here."
+              title={t('ClientInbox.Invites.no_invites')}
+              subTitle={t('ClientInbox.Invites.no_invites_known_sub')}
             />
           </PageHeroSection>
         </PageHeroEmpty>
@@ -416,6 +424,7 @@ function UnknownInvites({
   hour24Clock,
   dateFormatString,
 }: UnknownInvitesProps) {
+  const { t } = useTranslation();
   const ct = useClient();
 
   const [declineAllStatus, declineAll] = useAsyncCallback(
@@ -436,7 +445,7 @@ function UnknownInvites({
   return (
     <Box direction="Column" gap="200">
       <Box gap="200" justifyContent="SpaceBetween" alignItems="Center">
-        <Text size="H4">Public</Text>
+        <Text size="H4">{t('ClientInbox.Invites.public')}</Text>
         <Box>
           {invites.length > 0 && (
             <Chip
@@ -446,7 +455,7 @@ function UnknownInvites({
               disabled={declining}
               radii="Pill"
             >
-              <Text size="T200">Decline All</Text>
+              <Text size="T200">{t('ClientInbox.Invites.decline_all')}</Text>
             </Chip>
           )}
         </Box>
@@ -470,8 +479,8 @@ function UnknownInvites({
           <PageHeroSection>
             <PageHero
               icon={<Icon size="600" src={Icons.Info} />}
-              title="No Invites"
-              subTitle="Invites from people outside your rooms will appear here."
+              title={t('ClientInbox.Invites.no_invites')}
+              subTitle={t('ClientInbox.Invites.no_invites_public_sub')}
             />
           </PageHeroSection>
         </PageHeroEmpty>
@@ -494,6 +503,7 @@ function SpamInvites({
   hour24Clock,
   dateFormatString,
 }: SpamInvitesProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const [showInvites, setShowInvites] = useState(false);
 
@@ -550,7 +560,7 @@ function SpamInvites({
 
   return (
     <Box direction="Column" gap="200">
-      <Text size="H4">Spam</Text>
+      <Text size="H4">{t('ClientInbox.Invites.spam')}</Text>
       {invites.length > 0 ? (
         <Box direction="Column" gap="100">
           <SequenceCard
@@ -562,8 +572,8 @@ function SpamInvites({
             <PageHeroSection>
               <PageHero
                 icon={<Icon size="600" src={Icons.Warning} />}
-                title={`${invites.length} Spam Invites`}
-                subTitle="Some of the following invites may contain harmful content or have been sent by banned users."
+                title={t('ClientInbox.Invites.spam_invites', { count: invites.length })}
+                subTitle={t('ClientInbox.Invites.spam_sub')}
               >
                 <Box direction="Row" gap="200" justifyContent="Center" wrap="Wrap">
                   <Button
@@ -576,7 +586,7 @@ function SpamInvites({
                     disabled={loading}
                   >
                     <Text size="B300" truncate>
-                      Decline All
+                      {t('ClientInbox.Invites.decline_all')}
                     </Text>
                   </Button>
                   {reportRoomSupported && reportAllStatus.status !== AsyncStatus.Success && (
@@ -590,7 +600,7 @@ function SpamInvites({
                       disabled={loading}
                     >
                       <Text size="B300" truncate>
-                        Report All
+                        {t('ClientInbox.Invites.report_all')}
                       </Text>
                     </Button>
                   )}
@@ -605,7 +615,7 @@ function SpamInvites({
                       before={blocking && <Spinner size="100" variant="Secondary" fill="Solid" />}
                     >
                       <Text size="B300" truncate>
-                        Block All
+                        {t('ClientInbox.Invites.block_all')}
                       </Text>
                     </Button>
                   )}
@@ -623,7 +633,11 @@ function SpamInvites({
                   }
                   onClick={() => setShowInvites(!showInvites)}
                 >
-                  <Text size="B300">{showInvites ? 'Hide All' : 'View All'}</Text>
+                  <Text size="B300">
+                    {showInvites
+                      ? t('ClientInbox.Invites.hide_all')
+                      : t('ClientInbox.Invites.view_all')}
+                  </Text>
                 </Button>
               </PageHero>
             </PageHeroSection>
@@ -646,8 +660,8 @@ function SpamInvites({
           <PageHeroSection>
             <PageHero
               icon={<Icon size="600" src={Icons.Warning} />}
-              title="No Spam Invites"
-              subTitle="Invites detected as spam appear here."
+              title={t('ClientInbox.Invites.no_spam_invites')}
+              subTitle={t('ClientInbox.Invites.no_spam_invites_sub')}
             />
           </PageHeroSection>
         </PageHeroEmpty>
@@ -657,6 +671,7 @@ function SpamInvites({
 }
 
 export function Invites() {
+  const { t } = useTranslation();
   const ct = useClient();
   const { navigateRoom, navigateSpace } = useRoomNavigate();
   const allRooms = useAtomValue(allRoomsAtom);
@@ -745,7 +760,7 @@ export function Invites() {
           <Box alignItems="Center" gap="200">
             {screenSize !== ScreenSize.Mobile && <Icon size="400" src={Icons.Mail} />}
             <Text size="H3" truncate>
-              Invites
+              {t('ClientInbox.Invites.title')}
             </Text>
           </Box>
           <Box grow="Yes" basis="No" />
@@ -758,7 +773,7 @@ export function Invites() {
               <Box ref={containerRef} direction="Column" gap="600">
                 <Box direction="Column" gap="100">
                   <span data-spacing-node />
-                  <Text size="L400">Filter</Text>
+                  <Text size="L400">{t('ClientInbox.Invites.filter')}</Text>
                   <InviteFilters
                     filter={filter}
                     onFilter={setFilter}

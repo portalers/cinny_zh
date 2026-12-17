@@ -16,6 +16,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ReactEditor } from 'slate-react';
 import { Editor } from 'slate';
 import { Box, Scroll, config, toRem } from 'folds';
@@ -107,6 +108,7 @@ type RoomTimelineProps = {
 const PAGINATION_LIMIT = 80;
 
 export function RoomTimeline({ eventId, roomInputRef, editor, timeline }: RoomTimelineProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const encryptedRooms = useObservableValue(ct.encryptedRooms);
@@ -534,7 +536,10 @@ export function RoomTimeline({ eventId, roomInputRef, editor, timeline }: RoomTi
                 }`,
               }}
             >
-              <RoomIntro name={getRoomName(roomId) ?? 'Unknown'} avatar={getRoomAvatar(roomId)} />
+              <RoomIntro
+                name={getRoomName(roomId) ?? t('Room.Timeline.unknown_room')}
+                avatar={getRoomAvatar(roomId)}
+              />
             </div>
           )}
           {(!messageBatch.prev.end || !rangeAtStart) && (

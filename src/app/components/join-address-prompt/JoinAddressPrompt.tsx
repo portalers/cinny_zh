@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { FormEventHandler, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import {
   Dialog,
@@ -35,6 +36,7 @@ type JoinAddressProps = {
   onCancel: () => void;
 };
 export function JoinAddressPrompt({ onOpen, onCancel }: JoinAddressProps) {
+  const { t } = useTranslation();
   const [invalid, setInvalid] = useState(false);
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = (evt) => {
@@ -89,7 +91,7 @@ export function JoinAddressPrompt({ onOpen, onCancel }: JoinAddressProps) {
               size="500"
             >
               <Box grow="Yes">
-                <Text size="H4">Join with Address</Text>
+                <Text size="H4">{t('JoinAddressPrompt.join_with_address')}</Text>
               </Box>
               <IconButton size="300" onClick={onCancel} radii="300">
                 <Icon src={Icons.Cross} />
@@ -104,7 +106,7 @@ export function JoinAddressPrompt({ onOpen, onCancel }: JoinAddressProps) {
             >
               <Box direction="Column" gap="200">
                 <Text priority="400" size="T300">
-                  Enter public address to join the community. Addresses looks like:
+                  {t('JoinAddressPrompt.enter_address_hint')}
                 </Text>
                 <Text as="ul" size="T200" priority="300" style={{ paddingLeft: config.space.S400 }}>
                   <li>#community:server</li>
@@ -113,7 +115,7 @@ export function JoinAddressPrompt({ onOpen, onCancel }: JoinAddressProps) {
                 </Text>
               </Box>
               <Box direction="Column" gap="100">
-                <Text size="L400">Address</Text>
+                <Text size="L400">{t('JoinAddressPrompt.address')}</Text>
                 <Input
                   size="500"
                   autoFocus
@@ -124,12 +126,12 @@ export function JoinAddressPrompt({ onOpen, onCancel }: JoinAddressProps) {
                 />
                 {invalid && (
                   <Text size="T200" style={{ color: color.Critical.Main }}>
-                    <b>Invalid Address</b>
+                    <b>{t('JoinAddressPrompt.invalid_address')}</b>
                   </Text>
                 )}
               </Box>
               <Button type="submit" variant="Primary">
-                <Text size="B400">Open</Text>
+                <Text size="B400">{t('JoinAddressPrompt.open')}</Text>
               </Button>
             </Box>
           </Dialog>

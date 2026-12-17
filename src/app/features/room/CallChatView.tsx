@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSetAtom } from 'jotai';
 import { Box, Text, TooltipProvider, Tooltip, Icon, Icons, IconButton, toRem } from 'folds';
 import { Page, PageHeader } from '../../components/page';
@@ -15,6 +16,7 @@ import { callChatAtom } from '../../state/callEmbed';
 import { ScreenSize, useScreenSizeContext } from '../../hooks/useScreenSize';
 
 export function CallChatView({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
   const setChat = useSetAtom(callChatAtom);
   const screenSize = useScreenSizeContext();
 
@@ -32,7 +34,7 @@ export function CallChatView({ children }: { children: ReactNode }) {
         <Box grow="Yes" alignItems="Center" gap="200">
           <Box grow="Yes">
             <Text size="H5" truncate>
-              Chat
+              {t('Room.CallChatView.chat')}
             </Text>
           </Box>
           <Box shrink="No" alignItems="Center">
@@ -42,7 +44,7 @@ export function CallChatView({ children }: { children: ReactNode }) {
               offset={4}
               tooltip={
                 <Tooltip>
-                  <Text>Close</Text>
+                  <Text>{t('Common.close')}</Text>
                 </Tooltip>
               }
             >

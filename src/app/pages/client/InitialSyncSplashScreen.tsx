@@ -11,6 +11,7 @@ import { Box, Button, color, config, Dialog, ProgressBar, Text, toRem } from 'fo
 import { ObservableValue } from 'neurone/lib/utils/observable';
 import { printMatrixError } from 'neurone/lib/matrix-request';
 import React, { ReactNode, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { SplashScreen } from '../../components/splash-screen';
 import { useObservableValue } from '../../hooks/useObservableValue';
 import { createFakeProgress } from '../../../client/responseProgress';
@@ -26,6 +27,7 @@ function InitialSyncProgressScreen({
   sync: SyncContext;
   progressObservable: ObservableValue<SyncProgress | undefined>;
 }) {
+  const { t } = useTranslation();
   const progress = useObservableValue(progressObservable);
   const getFakeProgress = useMemo(() => createFakeProgress(), []);
 
@@ -38,7 +40,7 @@ function InitialSyncProgressScreen({
     progressContent = (
       <>
         <Text size="T200" align="Center">
-          Preparing to download your conversations...
+          {t('SplashScreen.preparing')}
         </Text>
         <ProgressBar
           style={{ width: '100%' }}
@@ -54,7 +56,7 @@ function InitialSyncProgressScreen({
     progressContent = (
       <>
         <Text size="T200" align="Center">
-          Download complete. Saving conversations...
+          {t('SplashScreen.download_complete')}
         </Text>
         <ProgressBar
           style={{ width: '100%' }}
@@ -70,7 +72,7 @@ function InitialSyncProgressScreen({
     progressContent = (
       <>
         <Text size="T200" align="Center">
-          Downloading conversations ({bytesToSize(progress.received)})
+          {t('SplashScreen.downloading', { size: bytesToSize(progress.received) })}
         </Text>
         <ProgressBar
           style={{ width: '100%' }}
@@ -112,7 +114,7 @@ function InitialSyncProgressScreen({
               </Text>
               <Button variant="Critical" onClick={() => sync.controller.recover()}>
                 <Text as="span" size="B400">
-                  Retry
+                  {t('Common.retry')}
                 </Text>
               </Button>
             </Box>

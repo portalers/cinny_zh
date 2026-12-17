@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   config,
@@ -37,6 +38,7 @@ type CreateRoomModalProps = {
   state: CreateRoomModalState;
 };
 function CreateRoomModal({ state }: CreateRoomModalProps) {
+  const { t } = useTranslation();
   const { spaceId, type } = state;
   const closeDialog = useCloseCreateRoomModal();
 
@@ -63,7 +65,9 @@ function CreateRoomModal({ state }: CreateRoomModalProps) {
                 >
                   <Box grow="Yes">
                     <Text size="H4">
-                      {type === CreateRoomType.VoiceRoom ? 'New Voice Room' : 'New Chat Room'}
+                      {type === CreateRoomType.VoiceRoom
+                        ? t('FeatureCreateRoom.Modal.new_voice_room')
+                        : t('FeatureCreateRoom.Modal.new_chat_room')}
                     </Text>
                   </Box>
                   <Box shrink="No">

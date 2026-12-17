@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, color, Spinner, Switch, Text } from 'folds';
 import { SequenceCard } from '../../../components/sequence-card';
 import { SequenceCardStyle } from '../../room-settings/styles.css';
@@ -24,6 +25,7 @@ type RoomPublishProps = {
   permissions: RoomPermissionsAPI;
 };
 export function RoomPublish({ permissions }: RoomPublishProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
 
@@ -50,11 +52,11 @@ export function RoomPublish({ permissions }: RoomPublishProps) {
       gap="400"
     >
       <SettingTile
-        title="Publish to Directory"
+        title={t('CommonSettings.Publish.publish_to_directory')}
         description={
           ct.spaceRooms.read.has(roomId)
-            ? 'List the space in the public directory to make it discoverable by others.'
-            : 'List the room in the public directory to make it discoverable by others.'
+            ? t('CommonSettings.Publish.space_desc')
+            : t('CommonSettings.Publish.room_desc')
         }
         after={
           <Box gap="200" alignItems="Center">
@@ -73,13 +75,15 @@ export function RoomPublish({ permissions }: RoomPublishProps) {
           <Text style={{ color: color.Critical.Main }} size="T200">
             {visibilityState.error instanceof Error
               ? visibilityState.error.message
-              : 'Unknown Error'}
+              : t('CommonSettings.Publish.unknown_error')}
           </Text>
         )}
 
         {toggleState.status === AsyncStatus.Error && (
           <Text style={{ color: color.Critical.Main }} size="T200">
-            {toggleState.error instanceof Error ? toggleState.error.message : 'Unknown Error'}
+            {toggleState.error instanceof Error
+              ? toggleState.error.message
+              : t('CommonSettings.Publish.unknown_error')}
           </Text>
         )}
       </SettingTile>

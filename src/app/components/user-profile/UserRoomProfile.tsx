@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import { Box, Button, config, Icon, Icons, Text } from 'folds';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { ObjectReader } from 'neurone/lib/utils';
 import {
@@ -60,6 +61,7 @@ type UserRoomProfileProps = {
   userId: string;
 };
 export function UserRoomProfile({ userId }: UserRoomProfileProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const navigate = useNavigate();
@@ -194,7 +196,7 @@ export function UserRoomProfile({ userId }: UserRoomProfileProps) {
                   before={<Icon size="50" src={Icons.Message} />}
                   onClick={handleMessage}
                 >
-                  <Text size="B300">Message</Text>
+                  <Text size="B300">{t('UserProfile.RoomProfile.message')}</Text>
                 </Button>
               </Box>
             )}

@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { FormEventHandler, useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Button,
@@ -47,6 +48,7 @@ type FormData = {
 };
 
 function ResetPasswordComplete({ email }: { email?: string }) {
+  const { t } = useTranslation();
   const server = useAuthServer();
 
   const navigate = useNavigate();
@@ -66,12 +68,10 @@ function ResetPasswordComplete({ email }: { email?: string }) {
         <FocusTrap>
           <Dialog>
             <Box style={{ padding: config.space.S400 }} direction="Column" gap="400">
-              <Text>
-                Password has been reset successfully. Please login with your new password.
-              </Text>
+              <Text>{t('Auth.PasswordResetForm.reset_success')}</Text>
               <Button variant="Primary" onClick={handleClick}>
                 <Text size="B400" as="span">
-                  Login
+                  {t('Auth.PasswordResetForm.login')}
                 </Text>
               </Button>
             </Box>
@@ -86,6 +86,7 @@ type PasswordResetFormProps = {
   defaultEmail?: string;
 };
 export function PasswordResetForm({ defaultEmail }: PasswordResetFormProps) {
+  const { t } = useTranslation();
   const server = useAuthServer();
 
   const serverDiscovery = useAutoDiscoveryInfo();
@@ -185,11 +186,11 @@ export function PasswordResetForm({ defaultEmail }: PasswordResetFormProps) {
   return (
     <Box as="form" onSubmit={handleSubmit} direction="Inherit" gap="400">
       <Text size="T300" priority="400">
-        Homeserver <strong>{server}</strong> will send you an email to let you reset your password.
+        Homeserver <strong>{server}</strong> {t('Auth.PasswordResetForm.email_sent_hint')}
       </Text>
       <Box direction="Column" gap="100">
         <Text as="label" size="L400" priority="300">
-          Email
+          {t('Auth.PasswordResetForm.email_label')}
         </Text>
         <Input
           defaultValue={defaultEmail}
@@ -208,7 +209,7 @@ export function PasswordResetForm({ defaultEmail }: PasswordResetFormProps) {
           <>
             <Box direction="Column" gap="100">
               <Text as="label" size="L400" priority="300">
-                New Password
+                {t('Auth.PasswordResetForm.new_password_label')}
               </Text>
               <PasswordInput
                 ref={passRef}
@@ -222,7 +223,7 @@ export function PasswordResetForm({ defaultEmail }: PasswordResetFormProps) {
             </Box>
             <Box direction="Column" gap="100">
               <Text as="label" size="L400" priority="300">
-                Confirm Password
+                {t('Auth.PasswordResetForm.confirm_password_label')}
               </Text>
               <PasswordInput
                 ref={confPassRef}
@@ -240,12 +241,14 @@ export function PasswordResetForm({ defaultEmail }: PasswordResetFormProps) {
       </ConfirmPasswordMatch>
       {resetPasswordError && <FieldError message={printMatrixError(resetPasswordError)} />}
       {resetPasswordRequestError && (
-        <FieldError message={resetPasswordRequestError.message ?? 'Failed to reset password.'} />
+        <FieldError
+          message={resetPasswordRequestError.message ?? t('Auth.PasswordResetForm.reset_failed')}
+        />
       )}
       <span data-spacing-node />
       <Button type="submit" variant="Primary" size="500">
         <Text as="span" size="B500">
-          Reset Password
+          {t('Auth.PasswordResetForm.reset_password')}
         </Text>
       </Button>
 

@@ -35,6 +35,7 @@ import {
   toRem,
 } from 'folds';
 import { useVirtualizer } from '@tanstack/react-virtual';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import { postJoin, PostJoinOK } from 'neurone/lib/api/matrix/client/v3/join';
 import { parseMatrixResp, printMatrixError } from 'neurone/lib/matrix-request';
@@ -108,6 +109,7 @@ type SpaceMenuProps = {
   requestClose: () => void;
 };
 const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, ref) => {
+  const { t } = useTranslation();
   const ct = useClient();
   const { userId } = ct.session;
   const spaceId = useSpace();
@@ -177,7 +179,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
           disabled={!unreadOrNotification}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Mark as Read
+            {t('ClientSpace.Space.mark_as_read')}
           </Text>
         </MenuItem>
       </Box>
@@ -194,7 +196,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
           disabled={!canInvite}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Invite
+            {t('ClientSpace.Space.invite')}
           </Text>
         </MenuItem>
         <MenuItem
@@ -204,7 +206,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
           radii="300"
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Copy Link
+            {t('ClientSpace.Space.copy_link')}
           </Text>
         </MenuItem>
         <MenuItem
@@ -214,7 +216,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
           radii="300"
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Space Settings
+            {t('ClientSpace.Space.space_settings')}
           </Text>
         </MenuItem>
       </Box>
@@ -233,7 +235,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
                 aria-pressed={promptLeave}
               >
                 <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                  Leave Space
+                  {t('ClientSpace.Space.leave_space')}
                 </Text>
               </MenuItem>
               {promptLeave && (
@@ -312,6 +314,7 @@ function SpaceHeader({ spaceName }: SpaceHeaderProps) {
 
 type SpaceTombstoneProps = { roomId: string; replacementRoomId: string };
 export function SpaceTombstone({ roomId, replacementRoomId }: SpaceTombstoneProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const { navigateSpace } = useRoomNavigate();
   const allJoinedRooms = useAllJoinedRoomsSet();
@@ -355,18 +358,19 @@ export function SpaceTombstone({ roomId, replacementRoomId }: SpaceTombstoneProp
       gap="300"
     >
       <Box direction="Column" grow="Yes" gap="100">
-        <Text size="L400">Space Upgraded</Text>
-        <Text size="T200">This space has been replaced and is no longer active.</Text>
+        <Text size="L400">{t('ClientSpace.Space.space_upgraded')}</Text>
+        <Text size="T200">{t('ClientSpace.Space.tombstone_description')}</Text>
         {joinState.status === AsyncStatus.Error && (
           <Text className={BreakWord} style={{ color: color.Critical.Main }} size="T200">
-            {(joinState.error as any)?.message ?? 'Failed to join replacement space!'}
+            {(joinState.error as any)?.message ??
+              t('ClientSpace.Space.join_replacement_failed')}
           </Text>
         )}
       </Box>
       <Box direction="Column" shrink="No">
         {allJoinedRooms.has(replacementRoomId) || joinState.status === AsyncStatus.Success ? (
           <Button onClick={handleOpen} size="300" variant="Success" fill="Solid" radii="300">
-            <Text size="B300">Open New Space</Text>
+            <Text size="B300">{t('ClientSpace.Space.open_new_space')}</Text>
           </Button>
         ) : (
           <Button
@@ -382,7 +386,7 @@ export function SpaceTombstone({ roomId, replacementRoomId }: SpaceTombstoneProp
             }
             disabled={joinState.status === AsyncStatus.Loading}
           >
-            <Text size="B300">Join New Space</Text>
+            <Text size="B300">{t('ClientSpace.Space.join_new_space')}</Text>
           </Button>
         )}
       </Box>
@@ -391,6 +395,7 @@ export function SpaceTombstone({ roomId, replacementRoomId }: SpaceTombstoneProp
 }
 
 export function Space() {
+  const { t } = useTranslation();
   const ct = useClient();
   const spaceId = useSpace();
 
@@ -457,7 +462,7 @@ export function Space() {
 
   return (
     <PageNav>
-      <SpaceHeader spaceName={getRoomName(spaceId) ?? 'Unknown'} />
+      <SpaceHeader spaceName={getRoomName(spaceId) ?? t('ClientSpace.Space.unknown_room')} />
       <PageNavContent scrollRef={scrollRef}>
         <Box direction="Column" gap="300">
           {replacementRoomId && (
@@ -473,7 +478,7 @@ export function Space() {
                     </Avatar>
                     <Box as="span" grow="Yes">
                       <Text as="span" size="Inherit" truncate>
-                        Lobby
+                        {t('ClientSpace.Space.lobby')}
                       </Text>
                     </Box>
                   </Box>
@@ -489,7 +494,7 @@ export function Space() {
                     </Avatar>
                     <Box as="span" grow="Yes">
                       <Text as="span" size="Inherit" truncate>
-                        Message Search
+                        {t('ClientSpace.Space.message_search')}
                       </Text>
                     </Box>
                   </Box>
@@ -524,7 +529,9 @@ export function Space() {
                           onClick={handleCategoryClick}
                           closed={closedCategories.has(categoryId)}
                         >
-                          {roomId === spaceId ? 'Rooms' : getRoomName(roomId) ?? 'Unknown'}
+                          {roomId === spaceId
+                            ? t('ClientSpace.Space.rooms')
+                            : (getRoomName(roomId) ?? t('ClientSpace.Space.unknown_room'))}
                         </RoomNavCategoryButton>
                       </NavCategoryHeader>
                     </div>
@@ -541,7 +548,7 @@ export function Space() {
                 <VirtualTile virtualItem={vItem} key={vItem.index} ref={virtualizer.measureElement}>
                   <RoomNavItem
                     roomId={roomId}
-                    roomName={getRoomName(roomId) ?? 'Unknown'}
+                    roomName={getRoomName(roomId) ?? t('ClientSpace.Space.unknown_room')}
                     avatarUrl={getRoomAvatar(roomId)}
                     selected={selectedRoomId === roomId}
                     showAvatar={showAvatar || mDirects.has(roomId)}

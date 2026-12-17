@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { ComponentProps } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Text, as } from 'folds';
 import {
   timeDayMonthYear,
@@ -38,6 +39,7 @@ export type TimeProps = {
  */
 export const Time = as<'span', TimeProps & ComponentProps<typeof Text>>(
   ({ compact, hour24Clock, dateFormatString, ts, ...props }, ref) => {
+    const { t } = useTranslation();
     const formattedTime = timeHourMinute(ts, hour24Clock);
 
     let time = '';
@@ -46,7 +48,7 @@ export const Time = as<'span', TimeProps & ComponentProps<typeof Text>>(
     } else if (today(ts)) {
       time = formattedTime;
     } else if (yesterday(ts)) {
-      time = `Yesterday ${formattedTime}`;
+      time = t('Message.Time.yesterday_at', { time: formattedTime });
     } else {
       time = `${timeDayMonYear(ts, dateFormatString)} ${formattedTime}`;
     }
@@ -60,7 +62,8 @@ export const Time = as<'span', TimeProps & ComponentProps<typeof Text>>(
 );
 
 export function DividerTime({ ts }: { ts: number }) {
-  if (today(ts)) return 'Today';
-  if (yesterday(ts)) return 'Yesterday';
+  const { t } = useTranslation();
+  if (today(ts)) return t('Message.Time.today');
+  if (yesterday(ts)) return t('Message.Time.yesterday');
   return timeDayMonthYear(ts);
 }

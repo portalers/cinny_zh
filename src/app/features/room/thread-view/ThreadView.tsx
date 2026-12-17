@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { MutableRefObject, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, config, Icon, IconButton, Icons, Text, Tooltip, TooltipProvider, toRem } from 'folds';
 import { ThreadTimeline } from '../../../../client/room/ThreadTimeline';
 import { Page, PageHeader } from '../../../components/page';
@@ -38,6 +39,7 @@ export function ThreadView({
   threadFocusRef,
   requestClose,
 }: ThreadViewProps) {
+  const { t } = useTranslation();
   const screenSize = useScreenSizeContext();
   const editor = useEditor();
   const threadInputRef = useRef<HTMLDivElement>(null);
@@ -66,7 +68,7 @@ export function ThreadView({
         <Box grow="Yes" alignItems="Center" gap="200">
           <Box grow="Yes">
             <Text size="H5" truncate>
-              Thread
+              {t('Room.ThreadView.thread')}
             </Text>
           </Box>
           <Box shrink="No" alignItems="Center">
@@ -76,7 +78,7 @@ export function ThreadView({
               offset={4}
               tooltip={
                 <Tooltip>
-                  <Text>Close</Text>
+                  <Text>{t('Common.close')}</Text>
                 </Tooltip>
               }
             >
@@ -111,7 +113,7 @@ export function ThreadView({
               alignItems="Center"
               justifyContent="Center"
             >
-              <Text align="Center">No permission</Text>
+              <Text align="Center">{t('Room.ThreadView.no_permission')}</Text>
             </RoomInputPlaceholder>
           )}
         </div>

@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { MouseEventHandler, forwardRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Avatar,
   Box,
@@ -76,6 +77,7 @@ type RoomNavItemMenuProps = {
 };
 const RoomNavItemMenu = forwardRef<HTMLDivElement, RoomNavItemMenuProps>(
   ({ roomId, requestClose, notificationMode, notifications, unread }, ref) => {
+    const { t } = useTranslation();
     const ct = useClient();
     const { userId } = ct.session;
     const powerLevelState = usePowerLevelsState(roomId);
@@ -132,7 +134,7 @@ const RoomNavItemMenu = forwardRef<HTMLDivElement, RoomNavItemMenuProps>(
             disabled={!unreadOrNotification}
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Mark as Read
+              {t('RoomNav.Item.mark_as_read')}
             </Text>
           </MenuItem>
           <RoomNotificationModeSwitcher roomId={roomId} value={notificationMode}>
@@ -151,7 +153,7 @@ const RoomNavItemMenu = forwardRef<HTMLDivElement, RoomNavItemMenuProps>(
                 onClick={handleOpen}
               >
                 <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                  Notifications
+                  {t('RoomNav.Item.notifications')}
                 </Text>
               </MenuItem>
             )}
@@ -170,7 +172,7 @@ const RoomNavItemMenu = forwardRef<HTMLDivElement, RoomNavItemMenuProps>(
             disabled={!canInvite}
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Invite
+              {t('RoomNav.Item.invite')}
             </Text>
           </MenuItem>
           <MenuItem
@@ -180,7 +182,7 @@ const RoomNavItemMenu = forwardRef<HTMLDivElement, RoomNavItemMenuProps>(
             radii="300"
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Copy Link
+              {t('RoomNav.Item.copy_link')}
             </Text>
           </MenuItem>
           <MenuItem
@@ -190,7 +192,7 @@ const RoomNavItemMenu = forwardRef<HTMLDivElement, RoomNavItemMenuProps>(
             radii="300"
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Room Settings
+              {t('RoomNav.Item.room_settings')}
             </Text>
           </MenuItem>
         </Box>
@@ -209,7 +211,7 @@ const RoomNavItemMenu = forwardRef<HTMLDivElement, RoomNavItemMenuProps>(
                   aria-pressed={promptLeave}
                 >
                   <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                    Leave Room
+                    {t('RoomNav.Item.leave_room')}
                   </Text>
                 </MenuItem>
                 {promptLeave && (
@@ -229,13 +231,14 @@ const RoomNavItemMenu = forwardRef<HTMLDivElement, RoomNavItemMenuProps>(
 );
 
 function CallChatToggle() {
+  const { t } = useTranslation();
   const [chat, setChat] = useAtom(callChatAtom);
 
   return (
     <IconButton
       onClick={() => setChat(!chat)}
       aria-pressed={chat}
-      aria-label="Toggle Chat"
+      aria-label={t('RoomNav.Item.toggle_chat')}
       variant="Background"
       fill="None"
       size="300"
@@ -270,6 +273,7 @@ export function RoomNavItem({
   notifications,
   unread,
 }: RoomNavItemProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const { baseUrl, userId } = ct.session;
   const useAuthentication = useMediaAuthentication();
@@ -411,7 +415,9 @@ export function RoomNavItem({
             {callMembers.length > 0 && (
               <Badge variant="Critical" fill="Solid" size="400">
                 <Text as="span" size="L400" truncate>
-                  {new Set(callMembers.map((m) => m.userId)).size} Live
+                  {t('RoomNav.Item.live', {
+                    count: new Set(callMembers.map((m) => m.userId)).size,
+                  })}
                 </Text>
               </Badge>
             )}
@@ -458,7 +464,7 @@ export function RoomNavItem({
               onClick={handleOpenMenu}
               aria-pressed={!!menuAnchor}
               aria-controls={`menu-${roomId}`}
-              aria-label="More Options"
+              aria-label={t('RoomNav.Item.more_options')}
               variant="Background"
               fill="None"
               size="300"

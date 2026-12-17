@@ -10,6 +10,7 @@ Please see LICENSE file in root of repository for full details.
 import { Box, config, Icon, Icons, Text, toRem } from 'folds';
 import { useAtomValue } from 'jotai';
 import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { SequenceCard } from '../../components/sequence-card';
 import { CutoutCard } from '../../components/cutout-card';
 import { useCallPreferencesAtom } from '../../state/hooks/callPreferences';
@@ -78,16 +79,17 @@ function useCameraStream(enabled: boolean) {
   return { stream, status };
 }
 
-const STATUS_MESSAGE: Record<Exclude<CameraStatus, 'ready'>, string> = {
-  idle: 'Camera off',
-  loading: 'Starting camera…',
-  denied: 'Camera permission denied',
-  'not-found': 'No camera found',
-  'in-use': 'Camera is in use by another app',
-  error: 'Unable to access camera',
+const STATUS_MESSAGE_KEY: Record<Exclude<CameraStatus, 'ready'>, string> = {
+  idle: 'camera_off',
+  loading: 'camera_starting',
+  denied: 'camera_denied',
+  'not-found': 'camera_not_found',
+  'in-use': 'camera_in_use',
+  error: 'camera_error',
 };
 
 export function CameraPreview() {
+  const { t } = useTranslation();
   const callPrefAtom = useCallPreferencesAtom();
   const { video } = useAtomValue(callPrefAtom);
 
@@ -136,7 +138,9 @@ export function CameraPreview() {
           >
             <Icon src={status === 'idle' ? Icons.EyeBlind : Icons.Warning} />
             <Text size="L400" align="Center">
-              {STATUS_MESSAGE[status as Exclude<CameraStatus, 'ready'>]}
+              {t(
+                `FeatureCall.CameraPreview.${STATUS_MESSAGE_KEY[status as Exclude<CameraStatus, 'ready'>]}`
+              )}
             </Text>
           </Box>
         )}

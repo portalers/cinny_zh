@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import React, { ReactNode, useMemo } from 'react';
 import { as, Box, color, config, Icon, Icons, Text } from 'folds';
+import { useTranslation } from 'react-i18next';
 import { MessageEventWithoutRoomId } from 'neurone/lib/api/types';
 import {
   DecryptionManager,
@@ -18,19 +19,25 @@ import {
 } from '../../../client/decryption';
 import { useObservableValue } from '../../hooks/useObservableValue';
 
-export const MessageDecryptionIdle = as<'div', { children?: never }>(({ ...props }, ref) => (
-  <Box as="span" alignItems="Center" gap="100" {...props} ref={ref}>
-    <Icon size="50" src={Icons.ShieldLock} />
-    <i>Decrypt message event to view.</i>
-  </Box>
-));
+export const MessageDecryptionIdle = as<'div', { children?: never }>(({ ...props }, ref) => {
+  const { t } = useTranslation();
+  return (
+    <Box as="span" alignItems="Center" gap="100" {...props} ref={ref}>
+      <Icon size="50" src={Icons.ShieldLock} />
+      <i>{t('EncryptedEvent.decrypt_to_view')}</i>
+    </Box>
+  );
+});
 
-export const MessageDecryptionPending = as<'div', { children?: never }>(({ ...props }, ref) => (
-  <Box as="span" alignItems="Center" gap="100" {...props} ref={ref}>
-    <Icon size="50" src={Icons.Clock} />
-    <i>Waiting for message to be decrypted...</i>
-  </Box>
-));
+export const MessageDecryptionPending = as<'div', { children?: never }>(({ ...props }, ref) => {
+  const { t } = useTranslation();
+  return (
+    <Box as="span" alignItems="Center" gap="100" {...props} ref={ref}>
+      <Icon size="50" src={Icons.Clock} />
+      <i>{t('EncryptedEvent.pending')}</i>
+    </Box>
+  );
+});
 
 export const MessageDecryptionError = as<'div', { message: string; children?: never }>(
   ({ message, ...props }, ref) => (
@@ -65,6 +72,7 @@ export function EncryptedMessageEvent({
   truncate = false,
   children,
 }: EncryptedMessageEventProps) {
+  const { t } = useTranslation();
   // Memoize the result because it can return new EncryptedEvent
   // on every call if event content is missing sessionId.
   // It can cause infinite re-renders in pair with `decryption`
@@ -106,9 +114,7 @@ export function EncryptedMessageEvent({
       <Text size={size} truncate={truncate}>
         <MessageDecryptionError
           message={
-            cause instanceof Error
-              ? cause.message
-              : 'Unknown error occurs while decrypting message.'
+            cause instanceof Error ? cause.message : t('EncryptedEvent.unknown_error')
           }
         />
       </Text>
@@ -118,7 +124,7 @@ export function EncryptedMessageEvent({
   if (!error) {
     return (
       <Text size={size} truncate={truncate}>
-        <MessageDecryptionError message="Unknown error occurs while decrypting message." />
+        <MessageDecryptionError message={t('EncryptedEvent.unknown_error')} />
       </Text>
     );
   }

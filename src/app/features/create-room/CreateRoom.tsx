@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { FormEventHandler, useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Button,
@@ -80,6 +81,7 @@ export function CreateRoomForm({
   spaceId,
   onCreate,
 }: CreateRoomFormProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const alive = useAlive();
 
@@ -175,7 +177,7 @@ export function CreateRoomForm({
     <Box as="form" onSubmit={handleSubmit} grow="Yes" direction="Column" gap="500">
       {!spaceId && (
         <Box direction="Column" gap="100">
-          <Text size="L400">Type</Text>
+          <Text size="L400">{t('FeatureCreateRoom.Room.type')}</Text>
           <CreateRoomTypeSelector
             value={type}
             onSelect={setType}
@@ -185,7 +187,7 @@ export function CreateRoomForm({
         </Box>
       )}
       <Box direction="Column" gap="100">
-        <Text size="L400">Access</Text>
+        <Text size="L400">{t('FeatureCreateRoom.Room.access')}</Text>
         <CreateRoomAccessSelector
           value={access}
           onSelect={setAccess}
@@ -195,7 +197,7 @@ export function CreateRoomForm({
         />
       </Box>
       <Box shrink="No" direction="Column" gap="100">
-        <Text size="L400">Name</Text>
+        <Text size="L400">{t('FeatureCreateRoom.Room.name')}</Text>
         <Input
           required
           before={<Icon size="100" src={getCreateRoomAccessToIcon(access, type)} />}
@@ -209,7 +211,7 @@ export function CreateRoomForm({
         />
       </Box>
       <Box shrink="No" direction="Column" gap="100">
-        <Text size="L400">Topic (Optional)</Text>
+        <Text size="L400">{t('FeatureCreateRoom.Room.topic_optional')}</Text>
         <TextArea
           name="topicTextAria"
           size="500"
@@ -223,7 +225,7 @@ export function CreateRoomForm({
 
       <Box shrink="No" direction="Column" gap="100">
         <Box gap="200" alignItems="End">
-          <Text size="L400">Options</Text>
+          <Text size="L400">{t('FeatureCreateRoom.Room.options')}</Text>
           <Box grow="Yes" justifyContent="End">
             <Chip
               radii="Pill"
@@ -231,7 +233,7 @@ export function CreateRoomForm({
               onClick={() => setAdvance(!advance)}
               type="button"
             >
-              <Text size="T200">Advanced Options</Text>
+              <Text size="T200">{t('FeatureCreateRoom.Room.advanced_options')}</Text>
             </Chip>
           </Box>
         </Box>
@@ -258,8 +260,8 @@ export function CreateRoomForm({
               gap="500"
             >
               <SettingTile
-                title="End-to-End Encryption"
-                description="Once this feature is enabled, it can't be disabled after the room is created."
+                title={t('FeatureCreateRoom.Room.e2ee_title')}
+                description={t('FeatureCreateRoom.Room.e2ee_description')}
                 after={
                   <Switch
                     variant="Primary"
@@ -278,8 +280,8 @@ export function CreateRoomForm({
                 gap="500"
               >
                 <SettingTile
-                  title="Knock to Join"
-                  description="Anyone can send request to join this room."
+                  title={t('FeatureCreateRoom.Room.knock_to_join')}
+                  description={t('FeatureCreateRoom.Room.knock_room_description')}
                   after={
                     <Switch
                       variant="Primary"
@@ -301,8 +303,8 @@ export function CreateRoomForm({
           gap="500"
         >
           <SettingTile
-            title="Allow Federation"
-            description="Users from other servers can join."
+            title={t('FeatureCreateRoom.Room.allow_federation')}
+            description={t('FeatureCreateRoom.Room.federation_description')}
             after={
               <Switch
                 variant="Primary"
@@ -327,12 +329,13 @@ export function CreateRoomForm({
         <Box style={{ color: color.Critical.Main }} alignItems="Center" gap="200">
           <Icon src={Icons.Warning} filled size="100" />
           <Text size="T300" style={{ color: color.Critical.Main }}>
-            {error && <b>error.message</b>}
+            {error && <b>{error.message}</b>}
             {respError &&
               (respError.data.errcode === ErrorCode.M_LIMIT_EXCEEDED ? (
                 <b>
-                  Server rate-limited your request for{' '}
-                  {millisecondsToMinutes(rError.retryAfterMs(respError.data) ?? 0)} minutes!
+                  {t('FeatureCreateRoom.Room.rate_limited', {
+                    minutes: millisecondsToMinutes(rError.retryAfterMs(respError.data) ?? 0),
+                  })}
                 </b>
               ) : (
                 <b>{printMatrixError(respError)}</b>
@@ -349,7 +352,7 @@ export function CreateRoomForm({
           disabled={disabled}
           before={loading && <Spinner variant="Primary" fill="Solid" size="200" />}
         >
-          <Text size="B500">Create</Text>
+          <Text size="B500">{t('Common.create')}</Text>
         </Button>
       </Box>
     </Box>

@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { MouseEventHandler, useCallback, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Chip, Icon, IconButton, Icons, Line, Scroll, Spinner, Text, config } from 'folds';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
@@ -163,6 +164,7 @@ const useCanDropLobbyItem = (
 };
 
 export function Lobby() {
+  const { t } = useTranslation();
   const ct = useClient();
   const navigate = useNavigate();
   const spaceId = useSpace();
@@ -513,7 +515,7 @@ export function Lobby() {
                           radii="Pill"
                           outlined
                           size="300"
-                          aria-label="Scroll to Top"
+                          aria-label={t('FeatureLobby.Lobby.scroll_to_top')}
                         >
                           <Icon src={Icons.ChevronTop} size="300" />
                         </IconButton>
@@ -587,7 +589,7 @@ export function Lobby() {
                             radii="Pill"
                             before={<Spinner variant="Secondary" fill="Soft" size="100" />}
                           >
-                            <Text size="L400">Reordering</Text>
+                            <Text size="L400">{t('FeatureLobby.Lobby.reordering')}</Text>
                           </Chip>
                         </Box>
                       )}

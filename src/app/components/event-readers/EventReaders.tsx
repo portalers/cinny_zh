@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import React from 'react';
 import classNames from 'classnames';
+import { useTranslation } from 'react-i18next';
 import {
   Avatar,
   Box,
@@ -43,6 +44,7 @@ export type EventReadersProps = {
 };
 export const EventReaders = as<'div', EventReadersProps>(
   ({ className, ts, threadId, requestClose, ...props }, ref) => {
+    const { t } = useTranslation();
     const ct = useClient();
     const roomId = useRoom();
     const membersAPI = useRoomMembersAPI();
@@ -63,7 +65,7 @@ export const EventReaders = as<'div', EventReadersProps>(
       >
         <Header className={css.Header} variant="Surface" size="600">
           <Box grow="Yes">
-            <Text size="H3">Seen by</Text>
+            <Text size="H3">{t('EventReaders.seen_by')}</Text>
           </Box>
           <IconButton size="300" onClick={requestClose}>
             <Icon src={Icons.Cross} />

@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import React from 'react';
 import { Box, Text, IconButton, Icon, Icons, Scroll } from 'folds';
+import { useTranslation } from 'react-i18next';
 import { Page, PageContent, PageHeader } from '../../../components/page';
 import { SequenceCard } from '../../../components/sequence-card';
 import { SequenceCardStyle } from '../styles.css';
@@ -49,6 +50,7 @@ type DevicesProps = {
   requestClose: () => void;
 };
 export function Devices({ requestClose }: DevicesProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const crossSigning = useCrossSigning();
   const keyBackup = useObservableValue(ct.megolmBackup.keyBackup);
@@ -75,7 +77,7 @@ export function Devices({ requestClose }: DevicesProps) {
         <Box grow="Yes" gap="200">
           <Box grow="Yes" alignItems="Center" gap="200">
             <Text size="H3" truncate>
-              Devices
+              {t('Settings.Devices.title')}
             </Text>
           </Box>
           <Box shrink="No">
@@ -90,7 +92,7 @@ export function Devices({ requestClose }: DevicesProps) {
           <PageContent>
             <Box direction="Column" gap="700">
               <Box direction="Column" gap="100">
-                <Text size="L400">Security</Text>
+                <Text size="L400">{t('Settings.Devices.security')}</Text>
                 <SequenceCard
                   className={SequenceCardStyle}
                   variant="SurfaceVariant"
@@ -98,8 +100,8 @@ export function Devices({ requestClose }: DevicesProps) {
                   gap="400"
                 >
                   <SettingTile
-                    title="Device Verification"
-                    description="To verify device identity and grant access to encrypted messages."
+                    title={t('Settings.Devices.device_verification')}
+                    description={t('Settings.Devices.device_verification_description')}
                     after={
                       <Box gap="200" alignItems="Center">
                         {crossSigning && (
@@ -115,7 +117,7 @@ export function Devices({ requestClose }: DevicesProps) {
                 </SequenceCard>
               </Box>
               <Box direction="Column" gap="100">
-                <Text size="L400">Current</Text>
+                <Text size="L400">{t('Settings.Devices.current')}</Text>
                 {currentDevice ? (
                   <SequenceCard
                     className={SequenceCardStyle}

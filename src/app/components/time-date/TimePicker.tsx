@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { forwardRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Menu, Box, Text, Chip } from 'folds';
 import dayjs from 'dayjs';
 import * as css from './styles.css';
@@ -23,6 +24,7 @@ type TimePickerProps = {
 };
 export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
   ({ min, max, value, onChange }, ref) => {
+    const { t } = useTranslation();
     const [hour24Clock] = useSetting('hour24Clock');
 
     const hour24 = dayjs(value).hour();
@@ -70,7 +72,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
     return (
       <Menu className={css.PickerMenu} ref={ref}>
         <Box direction="Row" gap="200" className={css.PickerContainer}>
-          <PickerColumn title="Hour">
+          <PickerColumn title={t('TimeDate.TimePicker.hour')}>
             {hour24Clock
               ? Array.from(Array(24).keys()).map((hour) => (
                   <Chip
@@ -109,7 +111,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
                     </Chip>
                   ))}
           </PickerColumn>
-          <PickerColumn title="Minutes">
+          <PickerColumn title={t('TimeDate.TimePicker.minutes')}>
             {Array.from(Array(60).keys()).map((minute) => (
               <Chip
                 key={minute}
@@ -129,7 +131,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
             ))}
           </PickerColumn>
           {!hour24Clock && (
-            <PickerColumn title="Period">
+            <PickerColumn title={t('TimeDate.TimePicker.period')}>
               <Chip
                 size="500"
                 variant={!selectedPM ? 'Primary' : 'SurfaceVariant'}
@@ -139,7 +141,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
                 onClick={() => handlePeriod(false)}
                 disabled={minDay && minPM}
               >
-                <Text size="T300">AM</Text>
+                <Text size="T300">{t('TimeDate.TimePicker.am')}</Text>
               </Chip>
               <Chip
                 size="500"
@@ -150,7 +152,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
                 onClick={() => handlePeriod(true)}
                 disabled={maxDay && !maxPM}
               >
-                <Text size="T300">PM</Text>
+                <Text size="T300">{t('TimeDate.TimePicker.pm')}</Text>
               </Chip>
             </PickerColumn>
           )}

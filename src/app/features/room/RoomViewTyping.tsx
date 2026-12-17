@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Icon, IconButton, Icons, Text, as } from 'folds';
 import classNames from 'classnames';
 import { useSetAtom } from 'jotai';
@@ -20,6 +21,7 @@ import { useRoomMembersAPI } from '../../hooks/useRoomMembers';
 import { useClient } from '../../hooks/useClient';
 
 export const RoomViewTyping = as<'div'>(({ className, ...props }, ref) => {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const membersAPI = useRoomMembersAPI();
@@ -56,7 +58,7 @@ export const RoomViewTyping = as<'div'>(({ className, ...props }, ref) => {
             <>
               <b>{typingNames[0]}</b>
               <Text as="span" size="Inherit" priority="300">
-                {' is typing...'}
+                {t('Room.TypingIndicator.is_typing')}
               </Text>
             </>
           )}
@@ -64,11 +66,11 @@ export const RoomViewTyping = as<'div'>(({ className, ...props }, ref) => {
             <>
               <b>{typingNames[0]}</b>
               <Text as="span" size="Inherit" priority="300">
-                {' and '}
+                {t('Room.TypingIndicator.and')}
               </Text>
               <b>{typingNames[1]}</b>
               <Text as="span" size="Inherit" priority="300">
-                {' are typing...'}
+                {t('Room.TypingIndicator.are_typing')}
               </Text>
             </>
           )}
@@ -76,15 +78,15 @@ export const RoomViewTyping = as<'div'>(({ className, ...props }, ref) => {
             <>
               <b>{typingNames[0]}</b>
               <Text as="span" size="Inherit" priority="300">
-                {', '}
+                {t('Room.TypingIndicator.comma')}
               </Text>
               <b>{typingNames[1]}</b>
               <Text as="span" size="Inherit" priority="300">
-                {' and '}
+                {t('Room.TypingIndicator.and')}
               </Text>
               <b>{typingNames[2]}</b>
               <Text as="span" size="Inherit" priority="300">
-                {' are typing...'}
+                {t('Room.TypingIndicator.are_typing')}
               </Text>
             </>
           )}
@@ -92,25 +94,25 @@ export const RoomViewTyping = as<'div'>(({ className, ...props }, ref) => {
             <>
               <b>{typingNames[0]}</b>
               <Text as="span" size="Inherit" priority="300">
-                {', '}
+                {t('Room.TypingIndicator.comma')}
               </Text>
               <b>{typingNames[1]}</b>
               <Text as="span" size="Inherit" priority="300">
-                {', '}
+                {t('Room.TypingIndicator.comma')}
               </Text>
               <b>{typingNames[2]}</b>
               <Text as="span" size="Inherit" priority="300">
-                {' and '}
+                {t('Room.TypingIndicator.and')}
               </Text>
-              <b>{typingNames.length - 3} others</b>
+              <b>{t('Room.TypingIndicator.others', { count: typingNames.length - 3 })}</b>
               <Text as="span" size="Inherit" priority="300">
-                {' are typing...'}
+                {t('Room.TypingIndicator.are_typing')}
               </Text>
             </>
           )}
         </Text>
         <IconButton
-          title="Drop Typing Status"
+          title={t('Room.TypingIndicator.drop_typing_status')}
           size="300"
           fill="None"
           radii="Pill"

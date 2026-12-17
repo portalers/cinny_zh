@@ -32,6 +32,10 @@ i18n
       escapeValue: false, // not needed for react as it escapes by default
     },
     load: 'languageOnly',
+    detection: {
+      // persist the language selected in settings across reloads
+      caches: ['localStorage'],
+    },
     backend: {
       loadPath: `${trimTrailingSlash(import.meta.env.BASE_URL)}/public/locales/{{lng}}.json`,
     },

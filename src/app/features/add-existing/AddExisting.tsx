@@ -36,6 +36,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAtomValue } from 'jotai';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { putStateEvent } from 'neurone/lib/api/matrix/client/v3/rooms';
@@ -86,6 +87,7 @@ type AddExistingModalProps = {
   requestClose: () => void;
 };
 export function AddExistingModal({ parentId, space, requestClose }: AddExistingModalProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const alive = useAlive();
@@ -225,7 +227,7 @@ export function AddExistingModal({ parentId, space, requestClose }: AddExistingM
                 }}
               >
                 <Box grow="Yes">
-                  <Text size="H4">Add Existing</Text>
+                  <Text size="H4">{t('FeatureAddExisting.add_existing')}</Text>
                 </Box>
                 <Box shrink="No">
                   <IconButton size="300" radii="300" onClick={requestClose}>
@@ -247,7 +249,7 @@ export function AddExistingModal({ parentId, space, requestClose }: AddExistingM
                       <Input
                         onChange={handleSearchChange}
                         before={<Icon size="200" src={Icons.Search} />}
-                        placeholder="Search"
+                        placeholder={t('Common.search')}
                         size="400"
                         variant="Background"
                         outlined
@@ -263,12 +265,24 @@ export function AddExistingModal({ parentId, space, requestClose }: AddExistingM
                         gap="100"
                       >
                         <Text size="H6" align="Center">
-                          {searchResult ? 'No Match Found' : `No ${space ? 'Spaces' : 'Rooms'}`}
+                          {searchResult
+                            ? t('FeatureAddExisting.no_match_found')
+                            : t(
+                                space
+                                  ? 'FeatureAddExisting.no_spaces'
+                                  : 'FeatureAddExisting.no_rooms',
+                              )}
                         </Text>
                         <Text size="T200" align="Center">
                           {searchResult
-                            ? `No match found for "${searchResult.query}".`
-                            : `You do not have any ${space ? 'Spaces' : 'Rooms'} to display yet.`}
+                            ? t('FeatureAddExisting.no_match_for_query', {
+                                query: searchResult.query,
+                              })
+                            : t(
+                                space
+                                  ? 'FeatureAddExisting.no_spaces_yet'
+                                  : 'FeatureAddExisting.no_rooms_yet',
+                              )}
                         </Text>
                       </Box>
                     )}
@@ -284,7 +298,7 @@ export function AddExistingModal({ parentId, space, requestClose }: AddExistingM
                         const dm = mDirects.has(roomId);
                         const isSpace = ct.spaceRooms.read.has(roomId);
 
-                        const roomName = getRoomName(roomId) ?? 'Unknown';
+                        const roomName = getRoomName(roomId) ?? t('FeatureAddExisting.unknown');
                         const roomAvatar = getRoomAvatar(roomId);
 
                         return (
@@ -363,11 +377,15 @@ export function AddExistingModal({ parentId, space, requestClose }: AddExistingM
                           <Box grow="Yes" direction="Column">
                             {applyState.status === AsyncStatus.Error ? (
                               <Text size="T200">
-                                <b>Failed to apply changes! Please try again.</b>
+                                <b>{t('FeatureAddExisting.failed_to_apply')}</b>
                               </Text>
                             ) : (
                               <Text size="T200">
-                                <b>Apply when ready. ({selected.length} Selected)</b>
+                                <b>
+                                  {t('FeatureAddExisting.apply_hint_count', {
+                                    count: selected.length,
+                                  })}
+                                </b>
                               </Text>
                             )}
                           </Box>
@@ -380,7 +398,7 @@ export function AddExistingModal({ parentId, space, requestClose }: AddExistingM
                               disabled={applyingChanges}
                               onClick={resetChanges}
                             >
-                              <Text size="B300">Reset</Text>
+                              <Text size="B300">{t('FeatureAddExisting.reset')}</Text>
                             </Button>
                             <Button
                               size="300"
@@ -394,7 +412,7 @@ export function AddExistingModal({ parentId, space, requestClose }: AddExistingM
                               }
                               onClick={handleApplyChanges}
                             >
-                              <Text size="B300">Apply Changes</Text>
+                              <Text size="B300">{t('FeatureAddExisting.apply_changes')}</Text>
                             </Button>
                           </Box>
                         </Box>

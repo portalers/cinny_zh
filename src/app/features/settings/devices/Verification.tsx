@@ -28,6 +28,7 @@ import {
   MenuItem,
 } from 'folds';
 import FocusTrap from 'focus-trap-react';
+import { Trans, useTranslation } from 'react-i18next';
 import { InboundVerification, OutboundVerification } from 'neurone/lib/crypto/machine/verification';
 import { AesHmacSha2KeyDescription } from 'neurone/lib/crypto/ssss';
 import { VerificationStatus } from '../../../hooks/useDeviceVerificationStatus';
@@ -50,6 +51,7 @@ export function VerificationStatusBadge({
   verificationStatus,
   otherUnverifiedCount,
 }: VerificationStatusBadgeProps) {
+  const { t } = useTranslation();
   if (
     verificationStatus === VerificationStatus.Unknown ||
     typeof otherUnverifiedCount !== 'number'
@@ -59,7 +61,7 @@ export function VerificationStatusBadge({
   if (verificationStatus === VerificationStatus.Unverified) {
     return (
       <Badge variant="Critical" fill="Solid" size="500">
-        <Text size="L400">Unverified</Text>
+        <Text size="L400">{t('Settings.Verification.unverified')}</Text>
       </Badge>
     );
   }
@@ -67,36 +69,48 @@ export function VerificationStatusBadge({
   if (otherUnverifiedCount > 0) {
     return (
       <Badge variant="Warning" fill="Solid" size="500">
-        <Text size="L400">{otherUnverifiedCount} Unverified</Text>
+        <Text size="L400">
+          {t('Settings.Verification.unverified_count', { count: otherUnverifiedCount })}
+        </Text>
       </Badge>
     );
   }
 
   return (
     <Badge variant="Success" fill="Solid" size="500">
-      <Text size="L400">Verified</Text>
+      <Text size="L400">{t('Settings.Verification.verified')}</Text>
     </Badge>
   );
 }
 
 function LearnStartVerificationFromOtherDevice() {
+  const { t } = useTranslation();
   return (
     <Box direction="Column">
-      <Text size="T200">Steps to verify from other device.</Text>
+      <Text size="T200">{t('Settings.Verification.learn_steps')}</Text>
       <Text as="div" size="T200">
         <ul style={{ margin: `${config.space.S100} 0` }}>
-          <li>Open your other verified device.</li>
+          <li>{t('Settings.Verification.learn_step_1')}</li>
           <li>
-            Open <i>Settings</i>.
+            <Trans
+              i18nKey="Settings.Verification.learn_step_2"
+              components={{ i: <i /> }}
+            />
           </li>
           <li>
-            Find this device in <i>Devices/Sessions</i> section.
+            <Trans
+              i18nKey="Settings.Verification.learn_step_3"
+              components={{ i: <i /> }}
+            />
           </li>
-          <li>Initiate verification.</li>
+          <li>{t('Settings.Verification.learn_step_4')}</li>
         </ul>
       </Text>
       <Text size="T200">
-        If you do not have any verified device press the <i>&quot;Verify Manually&quot;</i> button.
+        <Trans
+          i18nKey="Settings.Verification.learn_no_verified"
+          components={{ i: <i /> }}
+        />
       </Text>
     </Box>
   );
@@ -110,6 +124,7 @@ export function VerifyCurrentDeviceTile({
   secretStorageKeyId,
   secretStorageKeyContent,
 }: VerifyCurrentDeviceTileProps) {
+  const { t } = useTranslation();
   const [learnMore, setLearnMore] = useState(false);
 
   const [manualVerification, setManualVerification] = useState(false);
@@ -119,12 +134,12 @@ export function VerifyCurrentDeviceTile({
     <>
       <InfoCard
         variant="Critical"
-        title="Unverified"
+        title={t('Settings.Verification.unverified')}
         description={
           <>
-            Start verification from other device or verify manually.{' '}
+            {t('Settings.Verification.verify_current_description')}{' '}
             <Text as="a" size="T200" onClick={() => setLearnMore(!learnMore)}>
-              <b>{learnMore ? 'View Less' : 'Learn More'}</b>
+              <b>{learnMore ? t('Settings.Verification.view_less') : t('Settings.Verification.learn_more')}</b>
             </Text>
           </>
         }
@@ -139,7 +154,7 @@ export function VerifyCurrentDeviceTile({
               onClick={() => setManualVerification(true)}
             >
               <Text as="span" size="B300">
-                Verify Manually
+                {t('Settings.Verification.verify_manually')}
               </Text>
             </Button>
           )
@@ -172,6 +187,7 @@ type VerifyOtherDeviceTileProps = {
   deviceId: string;
 };
 export function VerifyOtherDeviceTile({ deviceId }: VerifyOtherDeviceTileProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const [requestState, setRequestState] = useState<
     AsyncState<InboundVerification | OutboundVerification, Error>
@@ -201,8 +217,8 @@ export function VerifyOtherDeviceTile({ deviceId }: VerifyOtherDeviceTileProps) 
   return (
     <InfoCard
       variant="Warning"
-      title="Unverified"
-      description="Verify device identity and grant access to encrypted messages."
+      title={t('Settings.Verification.unverified')}
+      description={t('Settings.Verification.verify_other_description')}
       after={
         <Button
           size="300"
@@ -213,7 +229,7 @@ export function VerifyOtherDeviceTile({ deviceId }: VerifyOtherDeviceTileProps) 
           disabled={requesting}
         >
           <Text as="span" size="B300">
-            Verify
+            {t('Settings.Verification.verify')}
           </Text>
         </Button>
       }
@@ -229,6 +245,7 @@ export function VerifyOtherDeviceTile({ deviceId }: VerifyOtherDeviceTileProps) 
 }
 
 export function DeviceVerificationOptions({ enabled }: { enabled: boolean }) {
+  const { t } = useTranslation();
   const [menuCords, setMenuCords] = useState<RectCords>();
 
   const [reset, setReset] = useState(false);
@@ -266,7 +283,7 @@ export function DeviceVerificationOptions({ enabled }: { enabled: boolean }) {
       ) : (
         <Button size="300" radii="300" onClick={handleEnable}>
           <Text as="span" size="B300">
-            Enable
+            {t('Settings.Verification.enable')}
           </Text>
         </Button>
       )}
@@ -298,7 +315,7 @@ export function DeviceVerificationOptions({ enabled }: { enabled: boolean }) {
                   fill="None"
                 >
                   <Text as="span" size="T300" truncate>
-                    Reset
+                    {t('Settings.Verification.reset')}
                   </Text>
                 </MenuItem>
               </Box>

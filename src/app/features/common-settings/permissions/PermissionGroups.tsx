@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 /* eslint-disable react/no-array-index-key */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Badge, Box, Button, Chip, config, Icon, Icons, Menu, Spinner, Text } from 'folds';
 import produce from 'immer';
 import { putStateEvent } from 'neurone/lib/api/matrix/client/v3/rooms';
@@ -44,6 +45,7 @@ type PermissionGroupsProps = {
   permissionGroups: PermissionGroup[];
 };
 export function PermissionGroups({ permissionGroups, canEdit }: PermissionGroupsProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const alive = useAlive();
@@ -132,7 +134,7 @@ export function PermissionGroups({ permissionGroups, canEdit }: PermissionGroups
 
     return (
       <Box direction="Column" gap="100">
-        <Text size="L400">Users</Text>
+        <Text size="L400">{t('CommonSettings.PermissionGroups.users')}</Text>
         <SequenceCard
           variant="SurfaceVariant"
           className={SequenceCardStyle}
@@ -140,8 +142,8 @@ export function PermissionGroups({ permissionGroups, canEdit }: PermissionGroups
           gap="400"
         >
           <SettingTile
-            title="Default Power"
-            description="Default power level for all users."
+            title={t('CommonSettings.PermissionGroups.default_power')}
+            description={t('CommonSettings.PermissionGroups.default_power_description')}
             after={
               <PowerSwitcher
                 powerLevelTags={powerLevelTags}
@@ -238,7 +240,9 @@ export function PermissionGroups({ permissionGroups, canEdit }: PermissionGroups
                           <Text size="B300" truncate>
                             {tag.name}
                           </Text>
-                          {value < maxPower && <Text size="T200">& Above</Text>}
+                          {value < maxPower && (
+                            <Text size="T200">{t('CommonSettings.PermissionGroups.above')}</Text>
+                          )}
                         </Chip>
                       )}
                     </PowerSwitcher>
@@ -267,11 +271,11 @@ export function PermissionGroups({ permissionGroups, canEdit }: PermissionGroups
             <Box grow="Yes" direction="Column">
               {applyState.status === AsyncStatus.Error ? (
                 <Text size="T200">
-                  <b>Failed to apply changes! Please try again.</b>
+                  <b>{t('CommonSettings.PermissionGroups.apply_failed')}</b>
                 </Text>
               ) : (
                 <Text size="T200">
-                  <b>Changes saved! Apply when ready.</b>
+                  <b>{t('CommonSettings.PermissionGroups.changes_saved')}</b>
                 </Text>
               )}
             </Box>
@@ -284,7 +288,7 @@ export function PermissionGroups({ permissionGroups, canEdit }: PermissionGroups
                 disabled={applyingChanges}
                 onClick={resetChanges}
               >
-                <Text size="B300">Reset</Text>
+                <Text size="B300">{t('CommonSettings.PermissionGroups.reset')}</Text>
               </Button>
               <Button
                 size="300"
@@ -294,7 +298,7 @@ export function PermissionGroups({ permissionGroups, canEdit }: PermissionGroups
                 before={applyingChanges && <Spinner variant="Success" fill="Solid" size="100" />}
                 onClick={handleApplyChanges}
               >
-                <Text size="B300">Apply Changes</Text>
+                <Text size="B300">{t('CommonSettings.PermissionGroups.apply_changes')}</Text>
               </Button>
             </Box>
           </Box>

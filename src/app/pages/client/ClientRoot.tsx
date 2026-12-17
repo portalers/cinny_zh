@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import { Box, Button, config, Dialog, ProgressBar, Text, toRem } from 'folds';
 import React, { ReactNode, useCallback, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { SplashScreen } from '../../components/splash-screen';
 import { ServerConfigsLoader } from '../../components/ServerConfigsLoader';
 import { CapabilitiesProvider } from '../../hooks/useCapabilities';
@@ -29,6 +30,7 @@ type ClientRootProps = {
   children: ReactNode;
 };
 export function ClientRoot({ children }: ClientRootProps) {
+  const { t } = useTranslation();
   const session = useSession();
 
   const [initState, initialize] = useAsyncCallback<InitializeClientResult, Error, []>(
@@ -65,10 +67,12 @@ export function ClientRoot({ children }: ClientRootProps) {
             >
               <Dialog>
                 <Box direction="Column" gap="400" style={{ padding: config.space.S400 }}>
-                  <Text>{`Failed to load. ${initState.error.message}`}</Text>
+                  <Text>
+                    {t('ClientRoot.failed_to_load', { message: initState.error.message })}
+                  </Text>
                   <Button variant="Critical" onClick={initialize}>
                     <Text as="span" size="B400">
-                      Retry
+                      {t('Common.retry')}
                     </Text>
                   </Button>
                 </Box>
@@ -87,7 +91,7 @@ export function ClientRoot({ children }: ClientRootProps) {
                 gap="200"
               >
                 <Text className={FlickerText} size="T200" align="Center">
-                  Sparking...
+                  {t('ClientRoot.sparking')}
                 </Text>
                 <ProgressBar
                   style={{ width: '100%' }}

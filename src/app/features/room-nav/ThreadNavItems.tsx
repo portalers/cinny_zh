@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { MessageEventWithoutRoomId, UnreadNotificationCounts } from 'neurone/lib/api/types';
 import { Box, Chip, Icon, Icons, Text } from 'folds';
 import { HTMLReactParserOptions } from 'html-react-parser';
@@ -55,6 +56,7 @@ function ThreadNavItem({
   linkifyOpts,
   onClick,
 }: ThreadNavItemProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const { roomId } = thread;
   const meta = useObservableValue(thread.meta);
@@ -103,7 +105,7 @@ function ThreadNavItem({
               <>{renderRoot(rootEvent)}</>
             ) : (
               <Text as="span" size="T300" truncate>
-                loading...
+                {t('Common.loading')}
               </Text>
             )}
           </Box>
@@ -133,6 +135,7 @@ export function ThreadNavItems({
   roomSelected,
   threadNotifications,
 }: ThreadNavItemsProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const navigate = useNavigate();
@@ -220,7 +223,11 @@ export function ThreadNavItems({
           onClick={() => setViewMore(!viewMore)}
         >
           <Text as="span" size="T200">
-            {viewMore ? 'View Less' : `View ${threadIds.length - slicedThreadIds.length} More`}
+            {viewMore
+              ? t('RoomNav.ThreadItems.view_less')
+              : t('RoomNav.ThreadItems.view_more', {
+                  count: threadIds.length - slicedThreadIds.length,
+                })}
           </Text>
         </Chip>
       )}

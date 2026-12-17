@@ -15,6 +15,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Avatar,
@@ -77,6 +78,7 @@ type InaccessibleSpaceProfileProps = {
   suggested?: boolean;
 };
 function InaccessibleSpaceProfile({ roomId, suggested }: InaccessibleSpaceProfileProps) {
+  const { t } = useTranslation();
   return (
     <Chip
       as="span"
@@ -98,15 +100,15 @@ function InaccessibleSpaceProfile({ roomId, suggested }: InaccessibleSpaceProfil
     >
       <Box alignItems="Center" gap="200">
         <Text size="H4" truncate>
-          Unknown
+          {t('FeatureLobby.SpaceItem.unknown')}
         </Text>
 
         <Badge variant="Secondary" fill="Soft" radii="Pill" outlined>
-          <Text size="L400">Inaccessible</Text>
+          <Text size="L400">{t('FeatureLobby.SpaceItem.inaccessible')}</Text>
         </Badge>
         {suggested && (
           <Badge variant="Success" fill="Soft" radii="Pill" outlined>
-            <Text size="L400">Suggested</Text>
+            <Text size="L400">{t('FeatureLobby.SpaceItem.suggested')}</Text>
           </Badge>
         )}
       </Box>
@@ -128,6 +130,7 @@ function UnjoinedSpaceProfile({
   avatarUrl,
   suggested,
 }: UnjoinedSpaceProfileProps) {
+  const { t } = useTranslation();
   const ct = useClient();
 
   const [joinState, join] = useAsyncCallback(
@@ -171,17 +174,17 @@ function UnjoinedSpaceProfile({
     >
       <Box alignItems="Center" gap="200">
         <Text size="H4" truncate>
-          {name || 'Unknown'}
+          {name || t('FeatureLobby.SpaceItem.unknown')}
         </Text>
         {suggested && (
           <Badge variant="Success" fill="Soft" radii="Pill" outlined>
-            <Text size="L400">Suggested</Text>
+            <Text size="L400">{t('FeatureLobby.SpaceItem.suggested')}</Text>
           </Badge>
         )}
         {joinState.status === AsyncStatus.Error && (
           <Badge variant="Critical" fill="Soft" radii="Pill" outlined>
             <Text size="L400" truncate>
-              Error
+              {t('FeatureLobby.SpaceItem.error')}
             </Text>
           </Badge>
         )}
@@ -198,6 +201,7 @@ type SpaceProfileProps = {
   handleClose?: MouseEventHandler<HTMLButtonElement>;
 };
 function SpaceProfile({ roomId, suggested, closed, categoryId, handleClose }: SpaceProfileProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
 
@@ -205,7 +209,7 @@ function SpaceProfile({ roomId, suggested, closed, categoryId, handleClose }: Sp
   const getRoomName = useGetRoomName(getRoomHeroes);
   const getRoomAvatar = useGetRoomAvatar(getRoomHeroes);
 
-  const name = getRoomName(roomId) ?? 'Unknown';
+  const name = getRoomName(roomId) ?? t('FeatureLobby.SpaceItem.unknown');
   const avatar = getRoomAvatar(roomId);
   const avatarUrl = avatar
     ? mxcToHttp(ct.session.baseUrl, avatar, useAuthentication).thumbnail({
@@ -244,7 +248,7 @@ function SpaceProfile({ roomId, suggested, closed, categoryId, handleClose }: Sp
         </Text>
         {suggested && (
           <Badge variant="Success" fill="Soft" radii="Pill" outlined>
-            <Text size="L400">Suggested</Text>
+            <Text size="L400">{t('FeatureLobby.SpaceItem.suggested')}</Text>
           </Badge>
         )}
       </Box>
@@ -258,6 +262,7 @@ type RootSpaceProfileProps = {
   handleClose?: MouseEventHandler<HTMLButtonElement>;
 };
 function RootSpaceProfile({ closed, categoryId, handleClose }: RootSpaceProfileProps) {
+  const { t } = useTranslation();
   return (
     <Chip
       data-category-id={categoryId}
@@ -269,7 +274,7 @@ function RootSpaceProfile({ closed, categoryId, handleClose }: RootSpaceProfileP
     >
       <Box alignItems="Center" gap="200">
         <Text size="H4" truncate>
-          Rooms
+          {t('FeatureLobby.SpaceItem.rooms')}
         </Text>
       </Box>
     </Chip>
@@ -277,6 +282,7 @@ function RootSpaceProfile({ closed, categoryId, handleClose }: RootSpaceProfileP
 }
 
 function AddRoomButton({ item }: { item: HierarchyItem }) {
+  const { t } = useTranslation();
   const [cords, setCords] = useState<RectCords>();
   const openCreateRoomModal = useOpenCreateRoomModal();
   const [addExisting, setAddExisting] = useState(false);
@@ -319,7 +325,7 @@ function AddRoomButton({ item }: { item: HierarchyItem }) {
               fill="None"
               onClick={() => handleCreateRoom(CreateRoomType.TextRoom)}
             >
-              <Text size="T300">Chat Room</Text>
+              <Text size="T300">{t('FeatureLobby.SpaceItem.chat_room')}</Text>
             </MenuItem>
             <MenuItem
               size="300"
@@ -329,10 +335,10 @@ function AddRoomButton({ item }: { item: HierarchyItem }) {
               onClick={() => handleCreateRoom(CreateRoomType.VoiceRoom)}
               after={<BetaNoticeBadge />}
             >
-              <Text size="T300">Voice Room</Text>
+              <Text size="T300">{t('FeatureLobby.SpaceItem.voice_room')}</Text>
             </MenuItem>
             <MenuItem size="300" radii="300" fill="None" onClick={handleAddExisting}>
-              <Text size="T300">Existing Room</Text>
+              <Text size="T300">{t('FeatureLobby.SpaceItem.existing_room')}</Text>
             </MenuItem>
           </Menu>
         </FocusTrap>
@@ -345,7 +351,7 @@ function AddRoomButton({ item }: { item: HierarchyItem }) {
         onClick={handleAddRoom}
         aria-pressed={!!cords}
       >
-        <Text size="B300">Add Room</Text>
+        <Text size="B300">{t('FeatureLobby.SpaceItem.add_room')}</Text>
       </Chip>
       {addExisting && (
         <AddExistingModal parentId={item.roomId} requestClose={() => setAddExisting(false)} />
@@ -355,6 +361,7 @@ function AddRoomButton({ item }: { item: HierarchyItem }) {
 }
 
 function AddSpaceButton({ item }: { item: HierarchyItem }) {
+  const { t } = useTranslation();
   const [cords, setCords] = useState<RectCords>();
   const openCreateSpaceModal = useOpenCreateSpaceModal();
   const [addExisting, setAddExisting] = useState(false);
@@ -396,10 +403,10 @@ function AddSpaceButton({ item }: { item: HierarchyItem }) {
               fill="None"
               onClick={handleCreateSpace}
             >
-              <Text size="T300">New Space</Text>
+              <Text size="T300">{t('FeatureLobby.SpaceItem.new_space')}</Text>
             </MenuItem>
             <MenuItem size="300" radii="300" fill="None" onClick={handleAddExisting}>
-              <Text size="T300">Existing Space</Text>
+              <Text size="T300">{t('FeatureLobby.SpaceItem.existing_space')}</Text>
             </MenuItem>
           </Menu>
         </FocusTrap>
@@ -412,7 +419,7 @@ function AddSpaceButton({ item }: { item: HierarchyItem }) {
         onClick={handleAddSpace}
         aria-pressed={!!cords}
       >
-        <Text size="B300">Add Space</Text>
+        <Text size="B300">{t('FeatureLobby.SpaceItem.add_space')}</Text>
       </Chip>
       {addExisting && (
         <AddExistingModal space parentId={item.roomId} requestClose={() => setAddExisting(false)} />

@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useCallback, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Badge, Box, Text } from 'folds';
 import { PushRuleCondition, PushRules } from 'neurone/lib/api/types';
 import { putPushRuleActions } from 'neurone/lib/api/matrix/client/v3/pushrules';
@@ -91,6 +92,7 @@ function AllMessagesModeSwitcher({
 }
 
 export function AllMessagesNotifications() {
+  const { t } = useTranslation();
   const pushRuleEventResult = useAccountData(AccountDataType.PushRules);
   const pushRules: PushRules | undefined = useMemo(() => {
     if (pushRuleEventResult.pending) return undefined;
@@ -101,9 +103,9 @@ export function AllMessagesNotifications() {
   return (
     <Box direction="Column" gap="100">
       <Box alignItems="Center" justifyContent="SpaceBetween" gap="200">
-        <Text size="L400">All Messages</Text>
+        <Text size="L400">{t('Settings.AllMessages.allMessages')}</Text>
         <Box gap="100">
-          <Text size="T200">Badge: </Text>
+          <Text size="T200">{t('Settings.AllMessages.badge')}</Text>
           <Badge radii="300" variant="Secondary" fill="Solid">
             <Text size="L400">1</Text>
           </Badge>
@@ -116,7 +118,7 @@ export function AllMessagesNotifications() {
         gap="400"
       >
         <SettingTile
-          title="1-to-1 Chats"
+          title={t('Settings.AllMessages.oneToOneChats')}
           after={
             pushRules && (
               <AllMessagesModeSwitcher pushRules={pushRules} ruleId={PushRuleId.DM} oneToOne />
@@ -131,7 +133,7 @@ export function AllMessagesNotifications() {
         gap="400"
       >
         <SettingTile
-          title="1-to-1 Chats (Encrypted)"
+          title={t('Settings.AllMessages.oneToOneChatsEncrypted')}
           after={
             pushRules && (
               <AllMessagesModeSwitcher
@@ -151,7 +153,7 @@ export function AllMessagesNotifications() {
         gap="400"
       >
         <SettingTile
-          title="Rooms"
+          title={t('Settings.AllMessages.rooms')}
           after={
             pushRules && (
               <AllMessagesModeSwitcher pushRules={pushRules} ruleId={PushRuleId.Message} />
@@ -166,7 +168,7 @@ export function AllMessagesNotifications() {
         gap="400"
       >
         <SettingTile
-          title="Rooms (Encrypted)"
+          title={t('Settings.AllMessages.roomsEncrypted')}
           after={
             pushRules && (
               <AllMessagesModeSwitcher

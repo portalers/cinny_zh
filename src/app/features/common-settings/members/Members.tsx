@@ -15,6 +15,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Chip,
@@ -77,6 +78,7 @@ type MembersProps = {
 };
 const EMPTY_MEMBER_LIST: JoinRoomMemberObject[] = [];
 export function Members({ requestClose }: MembersProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const useAuthentication = useMediaAuthentication();
@@ -169,7 +171,7 @@ export function Members({ requestClose }: MembersProps) {
         <Box grow="Yes" gap="200">
           <Box grow="Yes" alignItems="Center" gap="200">
             <Text size="H3" truncate>
-              {memberCount} Members
+              {t('CommonSettings.Members.members_title', { count: memberCount })}
             </Text>
           </Box>
           <Box shrink="No">
@@ -194,7 +196,7 @@ export function Members({ requestClose }: MembersProps) {
                   before={<Icon size="200" src={Icons.Search} />}
                   variant="SurfaceVariant"
                   size="500"
-                  placeholder="Search"
+                  placeholder={t('Common.search')}
                   outlined
                   after={
                     result && (
@@ -209,8 +211,10 @@ export function Members({ requestClose }: MembersProps) {
                       >
                         <Text size="B300">
                           {result.items.length === 0
-                            ? 'No Results'
-                            : `${result.items.length} Results`}
+                            ? t('CommonSettings.Members.no_results')
+                            : t('CommonSettings.Members.results_count', {
+                                count: result.items.length,
+                              })}
                         </Text>
                       </Chip>
                     )
@@ -294,7 +298,7 @@ export function Members({ requestClose }: MembersProps) {
                   radii="Pill"
                   outlined
                   size="300"
-                  aria-label="Scroll to Top"
+                  aria-label={t('CommonSettings.Members.scroll_to_top')}
                 >
                   <Icon src={Icons.ChevronTop} size="300" />
                 </IconButton>
@@ -307,7 +311,9 @@ export function Members({ requestClose }: MembersProps) {
 
               {!loadingFromMemory && !fetchingMembers && !result && processMembers.length === 0 && (
                 <Text style={{ padding: config.space.S300 }} align="Center">
-                  {`No "${membershipFilter.name}" Members`}
+                  {t('CommonSettings.Members.no_filtered_members', {
+                    filter: membershipFilter.name,
+                  })}
                 </Text>
               )}
 

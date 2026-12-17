@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { MouseEventHandler, forwardRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import {
   Box,
@@ -97,6 +98,7 @@ type RoomMenuProps = {
   requestClose: () => void;
 };
 const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, ref) => {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const navigate = useNavigate();
@@ -173,7 +175,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
           disabled={!unreadOrNotification}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Mark as Read
+            {t('Room.RoomViewHeader.mark_as_read')}
           </Text>
         </MenuItem>
         <RoomNotificationModeSwitcher roomId={roomId} value={notificationMode}>
@@ -192,7 +194,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
               onClick={handleOpen}
             >
               <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                Notifications
+                {t('Room.RoomViewHeader.notifications')}
               </Text>
             </MenuItem>
           )}
@@ -211,7 +213,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
           disabled={!canInvite}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Invite
+            {t('Room.RoomViewHeader.invite')}
           </Text>
         </MenuItem>
         {!encryptedRooms.has(roomId) && (
@@ -222,7 +224,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
             radii="300"
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Search
+              {t('Common.search')}
             </Text>
           </MenuItem>
         )}
@@ -233,7 +235,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
           radii="300"
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Copy Link
+            {t('Room.RoomViewHeader.copy_link')}
           </Text>
         </MenuItem>
         <MenuItem
@@ -243,7 +245,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
           radii="300"
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Room Settings
+            {t('Room.RoomViewHeader.room_settings')}
           </Text>
         </MenuItem>
         <UseStateProvider initial={false}>
@@ -257,7 +259,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
                 aria-pressed={promptJump}
               >
                 <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                  Jump to Time
+                  {t('Room.RoomViewHeader.jump_to_time')}
                 </Text>
               </MenuItem>
               {promptJump && (
@@ -289,7 +291,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
                 aria-pressed={promptLeave}
               >
                 <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                  Leave Room
+                  {t('Room.RoomViewHeader.leave_room')}
                 </Text>
               </MenuItem>
               {promptLeave && (
@@ -314,6 +316,7 @@ type CallMenuProps = {
 };
 const CallMenu = forwardRef<HTMLDivElement, CallMenuProps>(
   ({ requestClose, onVoiceCall, onVideoCall }, ref) => {
+    const { t } = useTranslation();
     const handleVoice = () => {
       onVoiceCall();
       requestClose();
@@ -326,7 +329,7 @@ const CallMenu = forwardRef<HTMLDivElement, CallMenuProps>(
     return (
       <Menu ref={ref} style={{ padding: config.space.S200, minWidth: toRem(150) }}>
         <Box direction="Column" gap="200">
-          <Text size="L400">Start Call</Text>
+          <Text size="L400">{t('Room.RoomViewHeader.start_call')}</Text>
           <Box direction="Column" gap="200">
             <Button
               size="300"
@@ -337,7 +340,7 @@ const CallMenu = forwardRef<HTMLDivElement, CallMenuProps>(
               before={<Icon size="100" src={Icons.Phone} filled />}
               onClick={handleVoice}
             >
-              <Text size="B300">Voice</Text>
+              <Text size="B300">{t('Room.RoomViewHeader.voice')}</Text>
             </Button>
             <Button
               size="300"
@@ -346,7 +349,7 @@ const CallMenu = forwardRef<HTMLDivElement, CallMenuProps>(
               before={<Icon size="100" src={Icons.VideoCamera} filled />}
               onClick={handleVideo}
             >
-              <Text size="B300">Video</Text>
+              <Text size="B300">{t('Room.RoomViewHeader.video')}</Text>
             </Button>
           </Box>
         </Box>
@@ -356,6 +359,7 @@ const CallMenu = forwardRef<HTMLDivElement, CallMenuProps>(
 );
 
 function CallButton() {
+  const { t } = useTranslation();
   const roomId = useRoom();
 
   const callEmbed = useCallEmbed();
@@ -376,9 +380,9 @@ function CallButton() {
         tooltip={
           <Tooltip>
             {inAnotherCall ? (
-              <Text size="L400">Already in another call — End the current call to join!</Text>
+              <Text size="L400">{t('Room.RoomViewHeader.already_in_call')}</Text>
             ) : (
-              <Text>Call</Text>
+              <Text>{t('Room.RoomViewHeader.call')}</Text>
             )}
           </Tooltip>
         }
@@ -433,6 +437,7 @@ function CallButton() {
 }
 
 export function RoomViewHeader({ callView }: { callView?: boolean }) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const screenSize = useScreenSizeContext();
@@ -462,7 +467,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
   const getRoomAvatar = useGetRoomAvatar(getRoomHeroes);
 
   const avatarMxc = getRoomAvatar(roomId);
-  const name = getRoomName(roomId) ?? 'Unknown';
+  const name = getRoomName(roomId) ?? t('Room.RoomViewHeader.unknown_room');
   const topic = useRoomTopic(roomId);
   const avatarUrl = avatarMxc
     ? mxcToHttp(ct.session.baseUrl, avatarMxc, useAuthentication).thumbnail({
@@ -583,7 +588,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
             offset={4}
             tooltip={
               <Tooltip>
-                <Text>Pinned Messages</Text>
+                <Text>{t('Room.RoomViewHeader.pinned_messages')}</Text>
               </Tooltip>
             }
           >
@@ -622,7 +627,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
             offset={4}
             tooltip={
               <Tooltip>
-                <Text>Threads</Text>
+                <Text>{t('Room.RoomViewHeader.threads')}</Text>
               </Tooltip>
             }
           >
@@ -709,9 +714,13 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
               tooltip={
                 <Tooltip>
                   {callView ? (
-                    <Text>Members</Text>
+                    <Text>{t('Room.RoomViewHeader.members')}</Text>
                   ) : (
-                    <Text>{peopleDrawer ? 'Hide Members' : 'Show Members'}</Text>
+                    <Text>
+                      {peopleDrawer
+                        ? t('Room.RoomViewHeader.hide_members')
+                        : t('Room.RoomViewHeader.show_members')}
+                    </Text>
                   )}
                 </Tooltip>
               }
@@ -730,7 +739,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
             offset={4}
             tooltip={
               <Tooltip>
-                <Text>More Options</Text>
+                <Text>{t('Room.RoomViewHeader.more_options')}</Text>
               </Tooltip>
             }
           >

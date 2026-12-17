@@ -26,6 +26,7 @@ import {
 } from 'folds';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useAtom } from 'jotai';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import { activityTsScope, factoryRoomIdByActivity, factoryRoomIdByAtoZ } from '../../../utils/sort';
 import {
@@ -88,6 +89,7 @@ type HomeMenuProps = {
   requestClose: () => void;
 };
 const HomeMenu = forwardRef<HTMLDivElement, HomeMenuProps>(({ requestClose }, ref) => {
+  const { t } = useTranslation();
   const orphanRooms = useHomeRooms();
 
   const roomToNotifications = useRoomsNotifications(orphanRooms, roomToNotificationsAtom);
@@ -114,7 +116,7 @@ const HomeMenu = forwardRef<HTMLDivElement, HomeMenuProps>(({ requestClose }, re
           aria-disabled={!unreadOrNotification}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Mark as Read
+            {t('ClientHome.Home.mark_as_read')}
           </Text>
         </MenuItem>
       </Box>
@@ -123,6 +125,7 @@ const HomeMenu = forwardRef<HTMLDivElement, HomeMenuProps>(({ requestClose }, re
 });
 
 function HomeHeader() {
+  const { t } = useTranslation();
   const [menuAnchor, setMenuAnchor] = useState<RectCords>();
 
   const handleOpenMenu: MouseEventHandler<HTMLButtonElement> = (evt) => {
@@ -139,7 +142,7 @@ function HomeHeader() {
         <Box alignItems="Center" grow="Yes" gap="300">
           <Box grow="Yes">
             <Text size="H4" truncate>
-              Home
+              {t('ClientHome.Home.home')}
             </Text>
           </Box>
           <Box>
@@ -175,6 +178,7 @@ function HomeHeader() {
 }
 
 function HomeEmpty() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   return (
@@ -183,19 +187,19 @@ function HomeEmpty() {
         icon={<Icon size="600" src={Icons.Hash} />}
         title={
           <Text size="H5" align="Center">
-            No Rooms
+            {t('ClientHome.Home.no_rooms')}
           </Text>
         }
         content={
           <Text size="T300" align="Center">
-            You do not have any rooms yet.
+            {t('ClientHome.Home.no_rooms_sub')}
           </Text>
         }
         options={
           <>
             <Button onClick={() => navigate(getHomeCreatePath())} variant="Secondary" size="300">
               <Text size="B300" truncate>
-                Create Room
+                {t('ClientHome.Home.create_room')}
               </Text>
             </Button>
             <Button
@@ -205,7 +209,7 @@ function HomeEmpty() {
               size="300"
             >
               <Text size="B300" truncate>
-                Explore Community Rooms
+                {t('ClientHome.Home.explore_rooms')}
               </Text>
             </Button>
           </>
@@ -217,6 +221,7 @@ function HomeEmpty() {
 
 const DEFAULT_CATEGORY_ID = makeNavCategoryId('home', 'room');
 export function Home() {
+  const { t } = useTranslation();
   const ct = useClient();
   useNavToActivePathMapper('home');
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -301,7 +306,7 @@ export function Home() {
                       </Avatar>
                       <Box as="span" grow="Yes">
                         <Text as="span" size="Inherit" truncate>
-                          Create Room
+                          {t('ClientHome.Home.create_room')}
                         </Text>
                       </Box>
                     </Box>
@@ -320,7 +325,7 @@ export function Home() {
                             </Avatar>
                             <Box as="span" grow="Yes">
                               <Text as="span" size="Inherit" truncate>
-                                Join with Address
+                                {t('ClientHome.Home.join_with_address')}
                               </Text>
                             </Box>
                           </Box>
@@ -355,7 +360,7 @@ export function Home() {
                       </Avatar>
                       <Box as="span" grow="Yes">
                         <Text as="span" size="Inherit" truncate>
-                          Message Search
+                          {t('ClientHome.Home.message_search')}
                         </Text>
                       </Box>
                     </Box>
@@ -370,7 +375,7 @@ export function Home() {
                   data-category-id={DEFAULT_CATEGORY_ID}
                   onClick={handleCategoryClick}
                 >
-                  Rooms
+                  {t('ClientHome.Home.rooms')}
                 </RoomNavCategoryButton>
               </NavCategoryHeader>
               <div
@@ -396,7 +401,7 @@ export function Home() {
                       <RoomNavItem
                         key={roomId}
                         roomId={roomId}
-                        roomName={getRoomName(roomId) ?? 'Unknown'}
+                        roomName={getRoomName(roomId) ?? t('ClientHome.Home.unknown_room')}
                         avatarUrl={getRoomAvatar(roomId)}
                         showAvatar={showAvatar}
                         selected={selected}

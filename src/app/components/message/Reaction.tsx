@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Text, as } from 'folds';
 import classNames from 'classnames';
 import * as css from './Reaction.css';
@@ -70,6 +71,7 @@ type ReactionTooltipMsgProps = {
 };
 
 export function ReactionTooltipMsg({ reaction, shortcode, users }: ReactionTooltipMsgProps) {
+  const { t } = useTranslation();
   const memberAPI = useRoomMembersAPI();
   const label = shortcode ?? getShortcodeFor(getHexcodeForEmoji(reaction)) ?? reaction;
   const names = users.map((userId) => memberAPI.getName(userId));
@@ -81,7 +83,7 @@ export function ReactionTooltipMsg({ reaction, shortcode, users }: ReactionToolt
         <>
           <b>{names[0]}</b>
           <Text as="span" size="Inherit" priority="300">
-            {' and '}
+            {t('Message.Reaction.and')}
           </Text>
           <b>{names[1]}</b>
         </>
@@ -90,11 +92,11 @@ export function ReactionTooltipMsg({ reaction, shortcode, users }: ReactionToolt
         <>
           <b>{names[0]}</b>
           <Text as="span" size="Inherit" priority="300">
-            {', '}
+            {t('Message.Reaction.comma')}
           </Text>
           <b>{names[1]}</b>
           <Text as="span" size="Inherit" priority="300">
-            {' and '}
+            {t('Message.Reaction.and')}
           </Text>
           <b>{names[2]}</b>
         </>
@@ -103,21 +105,23 @@ export function ReactionTooltipMsg({ reaction, shortcode, users }: ReactionToolt
         <>
           <b>{names[0]}</b>
           <Text as="span" size="Inherit" priority="300">
-            {', '}
+            {t('Message.Reaction.comma')}
           </Text>
           <b>{names[1]}</b>
           <Text as="span" size="Inherit" priority="300">
-            {', '}
+            {t('Message.Reaction.comma')}
           </Text>
           <b>{names[2]}</b>
           <Text as="span" size="Inherit" priority="300">
-            {' and '}
+            {t('Message.Reaction.and')}
           </Text>
-          <b>{names.length - 3} others</b>
+          <b>{t('Message.Reaction.others', { count: names.length - 3 })}</b>
         </>
       )}
       <Text as="span" size="Inherit" priority="300">
-        {names.length > 0 ? ' reacted with ' : 'Reacting with '}
+        {names.length > 0
+          ? t('Message.Reaction.reacted_with')
+          : t('Message.Reaction.reacting_with')}
       </Text>
       :<b>{label}</b>:
     </>

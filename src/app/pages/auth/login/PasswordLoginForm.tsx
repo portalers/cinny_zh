@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { FormEventHandler, MouseEventHandler, useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Button,
@@ -45,6 +46,7 @@ import { sessionUserIdAtom } from '../../../state/sessions';
 import { userHasSession } from '../../../../client/sessions';
 
 function UsernameHint({ server }: { server: string }) {
+  const { t } = useTranslation();
   const [anchor, setAnchor] = useState<RectCords>();
 
   const handleOpenMenu: MouseEventHandler<HTMLElement> = (evt) => {
@@ -66,7 +68,7 @@ function UsernameHint({ server }: { server: string }) {
         >
           <Menu>
             <Header size="300" style={{ padding: `0 ${config.space.S200}` }}>
-              <Text size="L400">Hint</Text>
+              <Text size="L400">{t('Auth.PasswordLoginForm.hint')}</Text>
             </Header>
             <Box
               style={{ padding: config.space.S200, paddingTop: 0 }}
@@ -76,19 +78,19 @@ function UsernameHint({ server }: { server: string }) {
             >
               <Text size="T300">
                 <Text as="span" size="Inherit" priority="300">
-                  Username:
+                  {t('Auth.PasswordLoginForm.username_label')}
                 </Text>{' '}
                 user123
               </Text>
               <Text size="T300">
                 <Text as="span" size="Inherit" priority="300">
-                  Matrix ID:
+                  {t('Auth.PasswordLoginForm.matrix_id_label')}
                 </Text>
                 {` @user123:${server}`}
               </Text>
               <Text size="T300">
                 <Text as="span" size="Inherit" priority="300">
-                  Email:
+                  {t('Auth.PasswordLoginForm.email_label')}
                 </Text>
                 {` user123@${server}`}
               </Text>
@@ -117,6 +119,7 @@ type PasswordLoginFormProps = {
   defaultEmail?: string;
 };
 export function PasswordLoginForm({ defaultUsername, defaultEmail }: PasswordLoginFormProps) {
+  const { t } = useTranslation();
   const server = useAuthServer();
   const clientConfig = useClientConfig();
 
@@ -229,7 +232,7 @@ export function PasswordLoginForm({ defaultUsername, defaultEmail }: PasswordLog
     <Box as="form" onSubmit={handleSubmit} direction="Inherit" gap="400">
       <Box direction="Column" gap="100">
         <Text as="label" size="L400" priority="300">
-          Username
+          {t('Auth.PasswordLoginForm.username')}
         </Text>
         <Input
           defaultValue={defaultUsername ?? defaultEmail}
@@ -244,36 +247,36 @@ export function PasswordLoginForm({ defaultUsername, defaultEmail }: PasswordLog
         {loginError && (
           <>
             {loginError === LoginError.ServerNotAllowed && (
-              <FieldError message="Login with custom server not allowed by your client instance." />
+              <FieldError message={t('Auth.PasswordLoginForm.server_not_allowed')} />
             )}
             {loginError === LoginError.InvalidServer && (
-              <FieldError message="Failed to find your Matrix ID server." />
+              <FieldError message={t('Auth.PasswordLoginForm.invalid_server')} />
             )}
           </>
         )}
       </Box>
       <Box direction="Column" gap="100">
         <Text as="label" size="L400" priority="300">
-          Password
+          {t('Auth.PasswordLoginForm.password')}
         </Text>
         <PasswordInput name="passwordInput" variant="Background" size="500" outlined required />
         <Box alignItems="Start" justifyContent="SpaceBetween" gap="200">
           {loginError && (
             <>
               {loginError === LoginError.Forbidden && (
-                <FieldError message="Invalid Username or Password." />
+                <FieldError message={t('Auth.PasswordLoginForm.forbidden')} />
               )}
               {loginError === LoginError.UserDeactivated && (
-                <FieldError message="This account has been deactivated." />
+                <FieldError message={t('Auth.PasswordLoginForm.user_deactivated')} />
               )}
               {loginError === LoginError.InvalidRequest && (
-                <FieldError message="Failed to login. Part of your request data is invalid." />
+                <FieldError message={t('Auth.PasswordLoginForm.invalid_request')} />
               )}
               {loginError === LoginError.RateLimited && (
-                <FieldError message="Failed to login. Your login request has been rate-limited by server, Please try after some time." />
+                <FieldError message={t('Auth.PasswordLoginForm.rate_limited')} />
               )}
               {loginError === LoginError.Unknown && (
-                <FieldError message="Failed to login. Unknown reason." />
+                <FieldError message={t('Auth.PasswordLoginForm.unknown')} />
               )}
             </>
           )}
@@ -282,20 +285,22 @@ export function PasswordLoginForm({ defaultUsername, defaultEmail }: PasswordLog
               message={
                 loginState.error instanceof Error
                   ? loginState.error.message
-                  : 'Your request to login has been failed for unknown reasons.'
+                  : t('Auth.PasswordLoginForm.login_failed')
               }
             />
           )}
           <Box grow="Yes" shrink="No" justifyContent="End">
             <Text as="span" size="T200" priority="400" align="Right">
-              <Link to={getResetPasswordPath(server)}>Forget Password?</Link>
+              <Link to={getResetPasswordPath(server)}>
+                {t('Auth.PasswordLoginForm.forgot_password')}
+              </Link>
             </Text>
           </Box>
         </Box>
       </Box>
       <Button type="submit" variant="Primary" size="500">
         <Text as="span" size="B500">
-          Login
+          {t('Auth.PasswordLoginForm.login')}
         </Text>
       </Button>
 

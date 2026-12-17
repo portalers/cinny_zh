@@ -25,6 +25,7 @@ import {
   Text,
 } from 'folds';
 import React, { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import { putStateEvent } from 'neurone/lib/api/matrix/client/v3/rooms';
 import { parseMatrixResp } from 'neurone/lib/matrix-request';
@@ -45,6 +46,7 @@ type RoomEncryptionProps = {
   permissions: RoomPermissionsAPI;
 };
 export function RoomEncryption({ permissions }: RoomEncryptionProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
 
@@ -84,16 +86,16 @@ export function RoomEncryption({ permissions }: RoomEncryptionProps) {
       gap="400"
     >
       <SettingTile
-        title="Room Encryption"
+        title={t('CommonSettings.Encryption.room_encryption')}
         description={
           enabled
-            ? 'Messages in this room are protected by end-to-end encryption.'
-            : 'Once enabled, encryption cannot be disabled!'
+            ? t('CommonSettings.Encryption.enabled_desc')
+            : t('CommonSettings.Encryption.warning_desc')
         }
         after={
           enabled ? (
             <Badge size="500" variant="Success" fill="Solid" radii="300">
-              <Text size="L400">Enabled</Text>
+              <Text size="L400">{t('CommonSettings.Encryption.enabled')}</Text>
             </Badge>
           ) : (
             <Button
@@ -105,14 +107,16 @@ export function RoomEncryption({ permissions }: RoomEncryptionProps) {
               onClick={() => setPrompt(true)}
               before={enabling && <Spinner size="100" variant="Primary" fill="Solid" />}
             >
-              <Text size="B300">Enable</Text>
+              <Text size="B300">{t('CommonSettings.Encryption.enable')}</Text>
             </Button>
           )
         }
       >
         {enableState.status === AsyncStatus.Error && (
           <Text style={{ color: color.Critical.Main }} size="T200">
-            {enableState.error instanceof Error ? enableState.error.message : 'Unknown Error'}
+            {enableState.error instanceof Error
+              ? enableState.error.message
+              : t('CommonSettings.Encryption.unknown_error')}
           </Text>
         )}
         {prompt && (
@@ -136,18 +140,18 @@ export function RoomEncryption({ permissions }: RoomEncryptionProps) {
                     size="500"
                   >
                     <Box grow="Yes">
-                      <Text size="H4">Enable Encryption</Text>
+                      <Text size="H4">{t('CommonSettings.Encryption.enable_encryption')}</Text>
                     </Box>
                     <IconButton size="300" onClick={() => setPrompt(false)} radii="300">
                       <Icon src={Icons.Cross} />
                     </IconButton>
                   </Header>
                   <Box style={{ padding: config.space.S400 }} direction="Column" gap="400">
-                    <Text priority="400">
-                      Are you sure? Once enabled, encryption cannot be disabled!
-                    </Text>
+                    <Text priority="400">{t('CommonSettings.Encryption.confirm_text')}</Text>
                     <Button type="submit" variant="Primary" onClick={handleEnable}>
-                      <Text size="B400">Enable E2E Encryption</Text>
+                      <Text size="B400">
+                        {t('CommonSettings.Encryption.enable_e2e_encryption')}
+                      </Text>
                     </Button>
                   </Box>
                 </Dialog>

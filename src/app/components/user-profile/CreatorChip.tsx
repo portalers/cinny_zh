@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import { Chip, config, Icon, Icons, Menu, MenuItem, PopOut, RectCords, Text } from 'folds';
 import React, { MouseEventHandler, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import { isKeyHotkey } from 'is-hotkey';
 import { useRoomCreatorsTag } from '../../hooks/useRoomCreatorsTag';
@@ -25,6 +26,7 @@ import { RoomSettingsPage } from '../../state/roomSettings';
 import { useClient } from '../../hooks/useClient';
 
 export function CreatorChip() {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const roomId = useRoom();
@@ -75,7 +77,7 @@ export function CreatorChip() {
                   close();
                 }}
               >
-                <Text size="B300">Manage Powers</Text>
+                <Text size="B300">{t('UserProfile.CreatorChip.manage_powers')}</Text>
               </MenuItem>
             </div>
           </Menu>

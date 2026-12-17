@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { Avatar, Box, Button, Text, as } from 'folds';
 import { timeDayMonthYear, timeHourMinute } from '../../utils/time';
 import { useRoomNavigate } from '../../hooks/useRoomNavigate';
@@ -31,6 +32,7 @@ export const RoomIntro = as<
     avatar?: string;
   }
 >(({ name, avatar, ...props }, ref) => {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const useAuthentication = useMediaAuthentication();
@@ -79,19 +81,25 @@ export const RoomIntro = as<
             {name}
           </Text>
           <Text size="T400" priority="400">
-            {typeof topic === 'string' ? topic : 'This is the beginning of conversation.'}
+            {typeof topic === 'string' ? topic : t('RoomIntro.beginning_of_conversation')}
           </Text>
           {creatorName && ts && (
             <Text size="T200" priority="300">
-              {'Created by '}
-              <b>@{creatorName}</b>
-              {` on ${timeDayMonthYear(ts)} ${timeHourMinute(ts, hour24Clock)}`}
+              <Trans
+                i18nKey="RoomIntro.created_by"
+                components={{ b: <b /> }}
+                values={{
+                  creatorName,
+                  date: timeDayMonthYear(ts),
+                  time: timeHourMinute(ts, hour24Clock),
+                }}
+              />
             </Text>
           )}
         </Box>
         <Box gap="200" wrap="Wrap">
           <Button onClick={() => setInvitePrompt(true)} variant="Secondary" size="300" radii="300">
-            <Text size="B300">Invite Member</Text>
+            <Text size="B300">{t('RoomIntro.invite_member')}</Text>
           </Button>
 
           {invitePrompt && (
@@ -105,7 +113,7 @@ export const RoomIntro = as<
               fill="Soft"
               radii="300"
             >
-              <Text size="B300">Open Old Room</Text>
+              <Text size="B300">{t('RoomIntro.open_old_room')}</Text>
             </Button>
           )}
         </Box>

@@ -16,6 +16,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAtom } from 'jotai';
 import { isKeyHotkey } from 'is-hotkey';
 import { ReactEditor } from 'slate-react';
@@ -89,6 +90,7 @@ interface RoomInputProps {
 }
 export const RoomInput = forwardRef<HTMLDivElement, RoomInputProps>(
   ({ editor, fileDropContainerRef, threadId }, ref) => {
+    const { t } = useTranslation();
     const ct = useClient();
     const roomId = useRoom();
     const encryptedRooms = useObservableValue(ct.encryptedRooms);
@@ -323,7 +325,9 @@ export const RoomInput = forwardRef<HTMLDivElement, RoomInputProps>(
           editor={editor}
           initialValue={draft}
           placeholder={
-            encryptedRooms.has(roomId) ? 'Send an encrypted message...' : 'Send a message...'
+            encryptedRooms.has(roomId)
+              ? t('Room.RoomInput.send_encrypted_message')
+              : t('Room.RoomInput.send_message')
           }
           onKeyDown={handleKeyDown}
           onKeyUp={handleKeyUp}
@@ -346,7 +350,7 @@ export const RoomInput = forwardRef<HTMLDivElement, RoomInputProps>(
                   </IconButton>
                   <Box grow="Yes" direction="Row" gap="200" alignItems="Center">
                     <Text size="T300" truncate>
-                      Reply{' '}
+                      {t('Room.RoomInput.reply')}{' '}
                       <strong style={{ color: replyUsernameColor }}>
                         @{memberAPI.getName(replyDraft.userId)}
                       </strong>
@@ -354,7 +358,7 @@ export const RoomInput = forwardRef<HTMLDivElement, RoomInputProps>(
                   </Box>
                   <Box alignItems="Center" shrink="No" gap="100">
                     <Text as="label" size="T200">
-                      Ping:
+                      {t('Room.RoomInput.ping')}
                     </Text>
                     <Checkbox
                       checked={ping}
@@ -409,12 +413,12 @@ export const RoomInput = forwardRef<HTMLDivElement, RoomInputProps>(
                         onCustomEmojiSelect={handleEmoticonSelect}
                         onStickerSelect={sendSticker}
                         requestClose={() => {
-                          setEmojiBoardTab((t) => {
-                            if (t) {
+                          setEmojiBoardTab((tab) => {
+                            if (tab) {
                               if (!mobileOrTablet()) ReactEditor.focus(editor);
                               return undefined;
                             }
-                            return t;
+                            return tab;
                           });
                         }}
                       />

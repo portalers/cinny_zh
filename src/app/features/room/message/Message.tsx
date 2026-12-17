@@ -47,6 +47,7 @@ import React, {
   useId,
   useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import { useHover, useFocusWithin } from 'react-aria';
 import { MessageEventWithoutRoomId } from 'neurone/lib/api/types';
@@ -146,6 +147,7 @@ export const MessageAllReactionItem = as<
     onClose?: () => void;
   }
 >(({ reactionEvents, onClose, ...props }, ref) => {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
 
   const handleClose = () => {
@@ -191,7 +193,7 @@ export const MessageAllReactionItem = as<
         aria-pressed={open}
       >
         <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-          View Reactions
+          {t('Room.Message.view_reactions')}
         </Text>
       </MenuItem>
     </>
@@ -206,6 +208,7 @@ export const MessageReadReceiptItem = as<
     onClose?: () => void;
   }
 >(({ ts, threadId, onClose, ...props }, ref) => {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
 
   const handleClose = () => {
@@ -241,7 +244,7 @@ export const MessageReadReceiptItem = as<
         aria-pressed={open}
       >
         <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-          Read Receipts
+          {t('Room.Message.read_receipts')}
         </Text>
       </MenuItem>
     </>
@@ -255,6 +258,7 @@ export const MessageSourceCodeItem = as<
     onClose?: () => void;
   }
 >(({ event, onClose, ...props }, ref) => {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const [sourceText, setSourceText] = useState<string>();
@@ -309,7 +313,7 @@ export const MessageSourceCodeItem = as<
             >
               <Modal variant="Surface" size="500">
                 <TextViewer
-                  name="Source Code"
+                  name={t('Room.Message.source_code')}
                   langName="json"
                   text={sourceText}
                   requestClose={handleClose}
@@ -329,7 +333,7 @@ export const MessageSourceCodeItem = as<
         aria-pressed={!!sourceText}
       >
         <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-          View Source
+          {t('Room.Message.view_source')}
         </Text>
       </MenuItem>
     </>
@@ -343,6 +347,7 @@ export const MessageCopyLinkItem = as<
     onClose?: () => void;
   }
 >(({ eventId, onClose, ...props }, ref) => {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const creators = useRoomCreators(roomId);
@@ -366,7 +371,7 @@ export const MessageCopyLinkItem = as<
       ref={ref}
     >
       <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-        Copy Link
+        {t('Room.Message.copy_link')}
       </Text>
     </MenuItem>
   );
@@ -379,6 +384,7 @@ export const MessagePinItem = as<
     onClose?: () => void;
   }
 >(({ eventId, onClose, ...props }, ref) => {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const pinnedEvents = useRoomPinnedEvents(roomId);
@@ -410,7 +416,7 @@ export const MessagePinItem = as<
       ref={ref}
     >
       <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-        {isPinned ? 'Unpin Message' : 'Pin Message'}
+        {isPinned ? t('Room.Message.unpin_message') : t('Room.Message.pin_message')}
       </Text>
     </MenuItem>
   );
@@ -423,6 +429,7 @@ export const MessageDeleteItem = as<
     onClose?: () => void;
   }
 >(({ eventId, onClose, ...props }, ref) => {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const [open, setOpen] = useState(false);
@@ -489,7 +496,7 @@ export const MessageDeleteItem = as<
                 size="500"
               >
                 <Box grow="Yes">
-                  <Text size="H4">Delete Message</Text>
+                  <Text size="H4">{t('Room.Message.delete_message')}</Text>
                 </Box>
                 <IconButton size="300" onClick={handleClose} radii="300">
                   <Icon src={Icons.Cross} />
@@ -502,20 +509,18 @@ export const MessageDeleteItem = as<
                 direction="Column"
                 gap="400"
               >
-                <Text priority="400">
-                  This action is irreversible! Are you sure that you want to delete this message?
-                </Text>
+                <Text priority="400">{t('Room.Message.delete_message_confirm')}</Text>
                 <Box direction="Column" gap="100">
                   <Text size="L400">
-                    Reason{' '}
+                    {t('Room.Message.reason')}{' '}
                     <Text as="span" size="T200">
-                      (optional)
+                      {t('Room.Message.optional')}
                     </Text>
                   </Text>
                   <Input name="reasonInput" variant="Background" />
                   {deleteState.status === AsyncStatus.Error && (
                     <Text style={{ color: color.Critical.Main }} size="T300">
-                      Failed to delete message! Please try again.
+                      {t('Room.Message.delete_failed')}
                     </Text>
                   )}
                 </Box>
@@ -530,7 +535,9 @@ export const MessageDeleteItem = as<
                   aria-disabled={deleteState.status === AsyncStatus.Loading}
                 >
                   <Text size="B400">
-                    {deleteState.status === AsyncStatus.Loading ? 'Deleting...' : 'Delete'}
+                    {deleteState.status === AsyncStatus.Loading
+                      ? t('Room.Message.deleting')
+                      : t('Room.Message.delete')}
                   </Text>
                 </Button>
               </Box>
@@ -550,7 +557,7 @@ export const MessageDeleteItem = as<
         ref={ref}
       >
         <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-          Delete
+          {t('Room.Message.delete')}
         </Text>
       </Button>
     </>
@@ -564,6 +571,7 @@ export const MessageReportItem = as<
     onClose?: () => void;
   }
 >(({ eventId, onClose, ...props }, ref) => {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const [open, setOpen] = useState(false);
@@ -631,7 +639,7 @@ export const MessageReportItem = as<
                 size="500"
               >
                 <Box grow="Yes">
-                  <Text size="H4">Report Message</Text>
+                  <Text size="H4">{t('Room.Message.report_message')}</Text>
                 </Box>
                 <IconButton size="300" onClick={handleClose} radii="300">
                   <Icon src={Icons.Cross} />
@@ -644,21 +652,18 @@ export const MessageReportItem = as<
                 direction="Column"
                 gap="400"
               >
-                <Text priority="400">
-                  Report this message to server, which may then notify the appropriate people to
-                  take action.
-                </Text>
+                <Text priority="400">{t('Room.Message.report_message_description')}</Text>
                 <Box direction="Column" gap="100">
-                  <Text size="L400">Reason</Text>
+                  <Text size="L400">{t('Room.Message.reason')}</Text>
                   <Input name="reasonInput" variant="Background" required />
                   {reportState.status === AsyncStatus.Error && (
                     <Text style={{ color: color.Critical.Main }} size="T300">
-                      Failed to report message! Please try again.
+                      {t('Room.Message.report_failed')}
                     </Text>
                   )}
                   {reportState.status === AsyncStatus.Success && (
                     <Text style={{ color: color.Success.Main }} size="T300">
-                      Message has been reported to server.
+                      {t('Room.Message.report_success')}
                     </Text>
                   )}
                 </Box>
@@ -676,7 +681,9 @@ export const MessageReportItem = as<
                   }
                 >
                   <Text size="B400">
-                    {reportState.status === AsyncStatus.Loading ? 'Reporting...' : 'Report'}
+                    {reportState.status === AsyncStatus.Loading
+                      ? t('Room.Message.reporting')
+                      : t('Room.Message.report')}
                   </Text>
                 </Button>
               </Box>
@@ -696,7 +703,7 @@ export const MessageReportItem = as<
         ref={ref}
       >
         <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-          Report
+          {t('Room.Message.report')}
         </Text>
       </Button>
     </>
@@ -714,65 +721,67 @@ export function MemberChangeBadge({
   isNewChange,
   bubbleLayout = false,
 }: MemberChangeBadgeProps) {
-  let text: string | undefined;
+  const { t } = useTranslation();
+
+  let textKey: string | undefined;
   let iconSrc: IconSrc | undefined;
   let variant: MainColor = 'Success';
 
   switch (memberChange) {
     case 'kick':
-      text = 'Kicked';
+      textKey = 'Room.Message.kicked';
       iconSrc = Icons.ArrowLeft;
       variant = 'Warning';
       break;
 
     case 'leave':
-      text = 'Left';
+      textKey = 'Room.Message.left';
       iconSrc = Icons.ArrowLeft;
       variant = 'Secondary';
       break;
 
     case 'ban':
-      text = 'Banned';
+      textKey = 'Room.Message.banned';
       iconSrc = Icons.NoEntry;
       variant = 'Critical';
       break;
 
     case 'invite':
-      text = 'Invited';
+      textKey = 'Room.Message.invited';
       iconSrc = Icons.Mail;
       variant = 'Success';
       break;
 
     case 'knock':
-      text = 'Knocks';
+      textKey = 'Room.Message.knocks';
       iconSrc = Icons.MailPlus;
       variant = 'Success';
       break;
 
     case 'join':
       if (isNewChange) {
-        text = 'Newly Joined';
+        textKey = 'Room.Message.newly_joined';
         iconSrc = Icons.ArrowRight;
         variant = 'Success';
       }
       break;
     case 'nameChange':
       if (isNewChange) {
-        text = 'Name Changed';
+        textKey = 'Room.Message.name_changed';
         iconSrc = Icons.Mention;
         variant = 'Primary';
       }
       break;
     case 'avatarChange':
       if (isNewChange) {
-        text = 'Avatar Changed';
+        textKey = 'Room.Message.avatar_changed';
         iconSrc = Icons.Photo;
         variant = 'Primary';
       }
       break;
     case 'profileChange':
       if (isNewChange) {
-        text = 'Profile Changed';
+        textKey = 'Room.Message.profile_changed';
         iconSrc = Icons.User;
         variant = 'Primary';
       }
@@ -782,7 +791,7 @@ export function MemberChangeBadge({
       break;
   }
 
-  if (!text || !iconSrc) return null;
+  if (!textKey || !iconSrc) return null;
 
   return (
     <TooltipProvider
@@ -790,7 +799,7 @@ export function MemberChangeBadge({
       offset={4}
       tooltip={
         <Tooltip variant={variant}>
-          <Text size="L400">{text}</Text>
+          <Text size="L400">{t(textKey)}</Text>
         </Tooltip>
       }
     >
@@ -1133,6 +1142,7 @@ export const Message = as<'div', MessageProps>(
     },
     ref
   ) => {
+    const { t } = useTranslation();
     const ct = useClient();
     const senderId = event.sender;
     const canMessage = useCanMessage();
@@ -1234,7 +1244,7 @@ export const Message = as<'div', MessageProps>(
                       onClick={handleOpenEmojiBoard}
                       pressed={!!emojiBoardAnchor}
                       iconSrc={Icons.SmilePlus}
-                      tooltip="Add Reaction"
+                      tooltip={t('Room.Message.add_reaction')}
                       senderId={event.sender}
                       eventId={event.event_id}
                     />
@@ -1245,7 +1255,7 @@ export const Message = as<'div', MessageProps>(
                     <OptionButton
                       onClick={onReplyClick}
                       iconSrc={Icons.ReplyArrow}
-                      tooltip="Reply"
+                      tooltip={t('Room.Message.reply')}
                       senderId={event.sender}
                       eventId={event.event_id}
                     />
@@ -1253,7 +1263,7 @@ export const Message = as<'div', MessageProps>(
                       <OptionButton
                         onClick={onThreadClick}
                         iconSrc={Icons.Thread}
-                        tooltip="Reply in Thread"
+                        tooltip={t('Room.Message.reply_in_thread')}
                         senderId={event.sender}
                         eventId={event.event_id}
                       />
@@ -1263,7 +1273,7 @@ export const Message = as<'div', MessageProps>(
                         <OptionButton
                           onClick={() => onEditId(event.event_id)}
                           iconSrc={Icons.Pencil}
-                          tooltip="Edit"
+                          tooltip={t('Common.edit')}
                           senderId={event.sender}
                           eventId={event.event_id}
                         />
@@ -1274,7 +1284,7 @@ export const Message = as<'div', MessageProps>(
                 <OptionButton
                   onClick={handleOpenMenu}
                   iconSrc={Icons.VerticalDots}
-                  tooltip="Options"
+                  tooltip={t('Room.Message.options')}
                   senderId={event.sender}
                   eventId={event.event_id}
                   pressed={!!menuAnchor}
@@ -1319,7 +1329,7 @@ export const Message = as<'div', MessageProps>(
                         onClick={handleAddReactions}
                       >
                         <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-                          Add Reaction
+                          {t('Room.Message.add_reaction')}
                         </Text>
                       </MenuItem>
                     )}
@@ -1340,7 +1350,7 @@ export const Message = as<'div', MessageProps>(
                           }}
                         >
                           <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-                            Reply
+                            {t('Room.Message.reply')}
                           </Text>
                         </MenuItem>
                         {canThread && (
@@ -1360,7 +1370,7 @@ export const Message = as<'div', MessageProps>(
                               size="T300"
                               truncate
                             >
-                              Reply in Thread
+                              {t('Room.Message.reply_in_thread')}
                             </Text>
                           </MenuItem>
                         )}
@@ -1382,7 +1392,7 @@ export const Message = as<'div', MessageProps>(
                                 size="T300"
                                 truncate
                               >
-                                Edit Message
+                                {t('Room.Message.edit_message')}
                               </Text>
                             </MenuItem>
                           </EditButtonHost>
@@ -1632,6 +1642,7 @@ export function ThreadEvents({
   highlight?: boolean;
   onClick?: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <MessageBase
       className={css.MessageBase}
@@ -1660,10 +1671,11 @@ export function ThreadEvents({
             )}
             {users.length > 2 && (
               <>
-                <b>{users[0]}</b>, <b>{users[1]}</b>, <b>+{users.length - 2} others</b>
+                <b>{users[0]}</b>, <b>{users[1]}</b>,{' '}
+                <b>{t('Room.Message.others', { count: users.length - 2 })}</b>
               </>
             )}{' '}
-            replied in thread.{' '}
+            {t('Room.Message.replied_in_thread')}{' '}
             <Chip
               onClick={() => onClick?.()}
               style={{ flexShrink: 0 }}
@@ -1672,7 +1684,7 @@ export function ThreadEvents({
               fill="None"
             >
               <Text as="span" size="L400">
-                {count} {count === 1 ? 'Reply' : 'Replies'}
+                {t('Room.Message.reply_count', { count })}
               </Text>
             </Chip>
           </Text>

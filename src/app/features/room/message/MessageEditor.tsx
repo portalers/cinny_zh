@@ -15,6 +15,7 @@ import React, {
   useMemo,
   useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Chip,
@@ -74,6 +75,7 @@ type MessageEditorProps = {
 };
 export const MessageEditor = as<'div', MessageEditorProps>(
   ({ roomId, eventId, contentEvent, imagePackRooms, onCancel, ...props }, ref) => {
+    const { t } = useTranslation();
     const editor = useEditor();
     const [enterForNewline] = useSetting('enterForNewline');
     const [globalToolbar] = useSetting('editorToolbar');
@@ -195,7 +197,7 @@ export const MessageEditor = as<'div', MessageEditorProps>(
         <CustomEditor
           editor={editor}
           initialValue={initialEditorValue}
-          placeholder="Edit message..."
+          placeholder={t('Room.MessageEditor.edit_message')}
           onKeyDown={handleKeyDown}
           onKeyUp={handleKeyUp}
           bottom={
@@ -212,12 +214,14 @@ export const MessageEditor = as<'div', MessageEditorProps>(
                       {senderState.error?.data.error ??
                         (senderState.cause instanceof Error
                           ? senderState.cause.message
-                          : 'Unknown Error')}
+                          : t('Room.MessageEditor.unknown_error'))}
                     </Text>
                   )}
                   {saveState.status === AsyncStatus.Error && (
                     <Text size="T200" style={{ color: color.Critical.Main }}>
-                      {saveState.error instanceof Error ? saveState.error.message : 'Unknown Error'}
+                      {saveState.error instanceof Error
+                        ? saveState.error.message
+                        : t('Room.MessageEditor.unknown_error')}
                     </Text>
                   )}
                   <Box>
@@ -231,10 +235,10 @@ export const MessageEditor = as<'div', MessageEditorProps>(
                         saving ? <Spinner variant="Primary" fill="Soft" size="100" /> : undefined
                       }
                     >
-                      <Text size="B300">Save</Text>
+                      <Text size="B300">{t('Common.save')}</Text>
                     </Chip>
                     <Chip onClick={onCancel} variant="SurfaceVariant" radii="Pill">
-                      <Text size="B300">Cancel</Text>
+                      <Text size="B300">{t('Common.cancel')}</Text>
                     </Chip>
                   </Box>
                 </Box>

@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import React, { FormEventHandler, useCallback } from 'react';
 import { Box, Text, Button, Spinner, color } from 'folds';
+import { useTranslation } from 'react-i18next';
 import {
   AesHmacSha2,
   AesHmacSha2KeyDescription,
@@ -33,6 +34,7 @@ export function SecretStorageRecoveryPassphrase({
   passphraseInfo,
   onDecodedRecoveryKey,
 }: SecretStorageRecoveryPassphraseProps) {
+  const { t } = useTranslation();
   const alive = useAlive();
 
   const [driveKeyState, submitPassphrase] = useAsyncCallback<
@@ -53,12 +55,12 @@ export function SecretStorageRecoveryPassphrase({
           keyDescription.mac &&
           trimTrailingEquals(regeneratedMac) !== trimTrailingEquals(keyDescription.mac)
         ) {
-          throw new Error('Invalid recovery passphrase.');
+          throw new Error(t('SecretStorage.invalid_passphrase'));
         }
 
         return decodedRecoveryKey;
       },
-      [keyDescription, passphraseInfo]
+      [keyDescription, passphraseInfo, t]
     )
   );
 
@@ -87,7 +89,7 @@ export function SecretStorageRecoveryPassphrase({
     <Box as="form" onSubmit={handleSubmit} direction="Column" gap="100">
       <Box gap="200" alignItems="End">
         <Box grow="Yes" direction="Column" gap="100">
-          <Text size="L400">Recovery Passphrase</Text>
+          <Text size="L400">{t('SecretStorage.recovery_passphrase')}</Text>
           <PasswordInput
             name="recoveryPassphraseInput"
             size="400"
@@ -109,7 +111,7 @@ export function SecretStorageRecoveryPassphrase({
             before={loading && <Spinner size="200" variant="Success" fill="Solid" />}
           >
             <Text as="span" size="B400">
-              Verify
+              {t('SecretStorage.verify')}
             </Text>
           </Button>
         </Box>
@@ -133,6 +135,7 @@ export function SecretStorageRecoveryKey({
   keyDescription,
   onDecodedRecoveryKey,
 }: SecretStorageRecoveryKeyProps) {
+  const { t } = useTranslation();
   const alive = useAlive();
 
   const [driveKeyState, submitRecoveryKey] = useAsyncCallback<
@@ -153,12 +156,12 @@ export function SecretStorageRecoveryKey({
           keyDescription.mac &&
           trimTrailingEquals(regeneratedMac) !== trimTrailingEquals(keyDescription.mac)
         ) {
-          throw new Error('Invalid recovery key.');
+          throw new Error(t('SecretStorage.invalid_key'));
         }
 
         return decodedRecoveryKey;
       },
-      [keyDescription]
+      [keyDescription, t]
     )
   );
 
@@ -186,7 +189,7 @@ export function SecretStorageRecoveryKey({
     <Box as="form" onSubmit={handleSubmit} direction="Column" gap="100">
       <Box gap="200" alignItems="End">
         <Box grow="Yes" direction="Column" gap="100">
-          <Text size="L400">Recovery Key</Text>
+          <Text size="L400">{t('SecretStorage.recovery_key')}</Text>
           <PasswordInput
             name="recoveryKeyInput"
             size="400"
@@ -208,7 +211,7 @@ export function SecretStorageRecoveryKey({
             before={loading && <Spinner size="200" variant="Success" fill="Solid" />}
           >
             <Text as="span" size="B400">
-              Verify
+              {t('SecretStorage.verify')}
             </Text>
           </Button>
         </Box>

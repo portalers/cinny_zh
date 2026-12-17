@@ -22,6 +22,7 @@ import {
   color,
 } from 'folds';
 import FocusTrap from 'focus-trap-react';
+import { useTranslation } from 'react-i18next';
 import { AesHmacSha2, AesHmacSha2KeyDescription } from 'neurone/lib/crypto/ssss';
 import { parseMatrixResp } from 'neurone/lib/matrix-request';
 import { stopPropagation } from '../utils/keyboard';
@@ -44,6 +45,7 @@ export function ManualVerificationMethodSwitcher({
   value,
   onChange,
 }: ManualVerificationMethodSwitcherProps) {
+  const { t } = useTranslation();
   const [menuCords, setMenuCords] = useState<RectCords>();
 
   const handleMenu: MouseEventHandler<HTMLButtonElement> = (evt) => {
@@ -66,8 +68,9 @@ export function ManualVerificationMethodSwitcher({
         onClick={handleMenu}
       >
         <Text as="span" size="B300">
-          {value === ManualVerificationMethod.RecoveryPassphrase && 'Recovery Passphrase'}
-          {value === ManualVerificationMethod.RecoveryKey && 'Recovery Key'}
+          {value === ManualVerificationMethod.RecoveryPassphrase &&
+            t('ManualVerification.recovery_passphrase')}
+          {value === ManualVerificationMethod.RecoveryKey && t('ManualVerification.recovery_key')}
         </Text>
       </Chip>
       <PopOut
@@ -98,7 +101,7 @@ export function ManualVerificationMethodSwitcher({
                   onClick={() => handleSelect(ManualVerificationMethod.RecoveryPassphrase)}
                 >
                   <Box grow="Yes">
-                    <Text size="T300">Recovery Passphrase</Text>
+                    <Text size="T300">{t('ManualVerification.recovery_passphrase')}</Text>
                   </Box>
                 </MenuItem>
                 <MenuItem
@@ -109,7 +112,7 @@ export function ManualVerificationMethodSwitcher({
                   onClick={() => handleSelect(ManualVerificationMethod.RecoveryKey)}
                 >
                   <Box grow="Yes">
-                    <Text size="T300">Recovery Key</Text>
+                    <Text size="T300">{t('ManualVerification.recovery_key')}</Text>
                   </Box>
                 </MenuItem>
               </Box>
@@ -131,6 +134,7 @@ export function ManualVerificationTile({
   secretStorageKeyContent,
   options,
 }: ManualVerificationTileProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const csSecretData = useCrossSigningSecretData(secretStorageKeyId);
 
@@ -151,7 +155,7 @@ export function ManualVerificationTile({
 
         const s = await ct.machine.crossSigning.importKeys(crossSigningKeys);
         if (!s.master || !s.self || !s.user) {
-          throw new Error('Failed to import to CrossSigningSecrets keys!');
+          throw new Error(t('ManualVerification.import_keys_failed'));
         }
       }
 
@@ -161,7 +165,7 @@ export function ManualVerificationTile({
         const resp = await device.verify();
         const [err] = await parseMatrixResp(resp);
         if (err) {
-          throw new Error(err.data.error ?? 'Failed to verify. Signature upload request failed.');
+          throw new Error(err.data.error ?? t('ManualVerification.verify_failed'));
         }
 
         // device.verify uploads signatures to mark device as verifed
@@ -181,7 +185,7 @@ export function ManualVerificationTile({
       );
       await ct.megolmBackup.saveDecryptionKey(backupKey);
     },
-    [ct, secretStorageKeyId, csSecretData]
+    [ct, secretStorageKeyId, csSecretData, t]
   );
 
   const [verifyState, handleDecodedRecoveryKey] = useAsyncCallback<
@@ -194,8 +198,12 @@ export function ManualVerificationTile({
   return (
     <Box direction="Column" gap="200">
       <SettingTile
-        title="Verify Manually"
-        description={hasPassphrase ? 'Select a verification method.' : 'Provide recovery key.'}
+        title={t('ManualVerification.verify_manually')}
+        description={
+          hasPassphrase
+            ? t('ManualVerification.select_method')
+            : t('ManualVerification.provide_key')
+        }
         after={
           <Box alignItems="Center" gap="200">
             {hasPassphrase && (
@@ -207,7 +215,7 @@ export function ManualVerificationTile({
       />
       {verifyState.status === AsyncStatus.Success ? (
         <Text size="T200" style={{ color: color.Success.Main }}>
-          <b>Device verified!</b>
+          <b>{t('ManualVerification.device_verified')}</b>
         </Text>
       ) : (
         <Box direction="Column" gap="100">

@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 /* eslint-disable jsx-a11y/media-has-caption */
 import React, { useCallback, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Badge, Chip, Icon, IconButton, Icons, ProgressBar, Spinner, Text, toRem } from 'folds';
 import { EncryptedAttachmentInfo } from 'browser-encrypt-attachment';
 import { Range } from 'react-range';
@@ -42,6 +43,7 @@ export type AudioContentProps = {
   encInfo?: object;
 };
 export function AudioContent({ mimeType, url, info, encInfo }: AudioContentProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
 
@@ -139,7 +141,9 @@ export function AudioContent({ mimeType, url, info, encInfo }: AudioContentProps
               )
             }
           >
-            <Text size="B300">{playing ? 'Pause' : 'Play'}</Text>
+            <Text size="B300">
+              {playing ? t('Message.AudioContent.pause') : t('Message.AudioContent.play')}
+            </Text>
           </Chip>
 
           <Text size="T200">{`${secondsToMinutesAndSeconds(

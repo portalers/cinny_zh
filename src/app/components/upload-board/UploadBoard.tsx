@@ -11,6 +11,7 @@ import React, { MutableRefObject, ReactNode, useImperativeHandle, useRef } from 
 import { Badge, Box, Chip, Header, Icon, Icons, Spinner, Text, as, percent } from 'folds';
 import classNames from 'classnames';
 import { useAtomValue } from 'jotai';
+import { useTranslation } from 'react-i18next';
 
 import * as css from './UploadBoard.css';
 import { UploadsAtom, Upload, UploadStatus, UploadSuccess } from '../../state/upload';
@@ -55,6 +56,7 @@ export function UploadBoardHeader({
   onSend,
   imperativeHandlerRef,
 }: UploadBoardHeaderProps) {
+  const { t } = useTranslation();
   const sendingRef = useRef(false);
   const uploads = useAtomValue(uploadsAtom);
 
@@ -101,7 +103,7 @@ export function UploadBoardHeader({
         gap="100"
       >
         <Icon src={open ? Icons.ChevronTop : Icons.ChevronRight} size="50" />
-        <Text size="H6">Files</Text>
+        <Text size="H6">{t('UploadBoard.files')}</Text>
       </Box>
       <Box className={css.UploadBoardHeaderContent} alignItems="Center" gap="100">
         {isSuccess && (
@@ -113,12 +115,12 @@ export function UploadBoardHeader({
             outlined
             after={<Icon src={Icons.Send} size="50" filled />}
           >
-            <Text size="B300">Send</Text>
+            <Text size="B300">{t('UploadBoard.send')}</Text>
           </Chip>
         )}
         {isError && !open && (
           <Badge variant="Critical" fill="Solid" radii="300">
-            <Text size="L400">Upload Failed</Text>
+            <Text size="L400">{t('UploadBoard.upload_failed')}</Text>
           </Badge>
         )}
         {!isSuccess && !isError && !open && (
@@ -137,7 +139,9 @@ export function UploadBoardHeader({
             radii="Pill"
             after={<Icon src={Icons.Cross} size="50" />}
           >
-            <Text size="B300">{uploads.length === 1 ? 'Remove' : 'Remove All'}</Text>
+            <Text size="B300">
+              {uploads.length === 1 ? t('Common.remove') : t('UploadBoard.remove_all')}
+            </Text>
           </Chip>
         )}
       </Box>

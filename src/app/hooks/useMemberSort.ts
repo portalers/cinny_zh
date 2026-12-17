@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import { useCallback, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { JoinRoomMemberObject } from '../../client/storage/collections';
 import { GetRoomMemberNameCallback } from './useRoomMembers';
 
@@ -30,28 +31,29 @@ export type MemberSortItem = {
 };
 
 export const useMemberSortMenu = (getName: GetRoomMemberNameCallback): MemberSortItem[] => {
+  const { t } = useTranslation();
   const sortFun = useMemo(() => getMemberSort(getName), [getName]);
 
   return useMemo(
     () => [
       {
-        name: 'A to Z',
+        name: t('MemberSort.a_to_z'),
         sortFn: sortFun.Ascending,
       },
       {
-        name: 'Z to A',
+        name: t('MemberSort.z_to_a'),
         sortFn: sortFun.Descending,
       },
       {
-        name: 'Newest',
+        name: t('MemberSort.newest'),
         sortFn: sortFun.NewestFirst,
       },
       {
-        name: 'Oldest',
+        name: t('MemberSort.oldest'),
         sortFn: sortFun.Oldest,
       },
     ],
-    [sortFun]
+    [sortFun, t]
   );
 };
 

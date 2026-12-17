@@ -16,6 +16,7 @@ import React, {
   useMemo,
   useRef,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Avatar,
   Box,
@@ -103,6 +104,7 @@ function PinnedMessage({
   canPinEvent,
   children,
 }: PinnedMessageProps) {
+  const { t } = useTranslation();
   const pinnedEvent = useRoomEvent(roomId, eventId);
   const ct = useClient();
 
@@ -140,7 +142,7 @@ function PinnedMessage({
   const renderOptions = () => (
     <Box shrink="No" gap="200" alignItems="Center">
       <Chip data-event-id={eventId} onClick={handleOpenClick} variant="Secondary" radii="Pill">
-        <Text size="T200">Open</Text>
+        <Text size="T200">{t('Room.PinMenu.open')}</Text>
       </Chip>
       {canPinEvent && (
         <IconButton
@@ -166,7 +168,9 @@ function PinnedMessage({
     return (
       <Box gap="300" justifyContent="SpaceBetween" alignItems="Center">
         <Box>
-          <Text style={{ color: color.Critical.Main }}>Failed to load message!</Text>
+          <Text style={{ color: color.Critical.Main }}>
+            {t('Room.PinMenu.failed_to_load_message')}
+          </Text>
         </Box>
         {renderOptions()}
       </Box>
@@ -179,6 +183,7 @@ type RoomPinMenuProps = {
   requestClose: () => void;
 };
 export const RoomPinMenu = forwardRef<HTMLDivElement, RoomPinMenuProps>(({ requestClose }, ref) => {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const roomId = useRoom();
@@ -239,7 +244,7 @@ export const RoomPinMenu = forwardRef<HTMLDivElement, RoomPinMenuProps>(({ reque
       <Box grow="Yes" direction="Column">
         <Header className={css.PinMenuHeader} size="500">
           <Box grow="Yes">
-            <Text size="H5">Pinned Messages</Text>
+            <Text size="H5">{t('Room.PinMenu.pinned_messages')}</Text>
           </Box>
           <Box shrink="No">
             <IconButton size="300" onClick={requestClose} radii="300">
@@ -417,10 +422,10 @@ export const RoomPinMenu = forwardRef<HTMLDivElement, RoomPinMenuProps>(({ reque
                     alignItems="Center"
                   >
                     <Text size="H4" align="Center">
-                      No Pinned Messages
+                      {t('Room.PinMenu.no_pinned_messages')}
                     </Text>
                     <Text size="T400" align="Center">
-                      Users with sufficient power level can pin a messages from its context menu.
+                      {t('Room.PinMenu.no_pinned_messages_hint')}
                     </Text>
                   </Box>
                 </Box>

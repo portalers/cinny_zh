@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import React, { MouseEventHandler, forwardRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Box, Icon, Icons, Menu, MenuItem, PopOut, RectCords, Text, config, toRem } from 'folds';
 import FocusTrap from 'focus-trap-react';
 import { useAtomValue } from 'jotai';
@@ -47,6 +48,7 @@ type DirectMenuProps = {
 };
 const DirectMenu = forwardRef<HTMLDivElement, DirectMenuProps>(
   ({ directRooms, roomToNotifications, notifications, unreadRooms, requestClose }, ref) => {
+    const { t } = useTranslation();
     const unreadOrNotification = (notifications && notifications.count > 0) || unreadRooms.size > 0;
 
     const markAsRead = useMarkMultipleRoomsAsRead(directRooms, roomToNotifications, unreadRooms);
@@ -67,7 +69,7 @@ const DirectMenu = forwardRef<HTMLDivElement, DirectMenuProps>(
             aria-disabled={!unreadOrNotification}
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Mark as Read
+              {t('ClientSidebar.DirectTab.mark_as_read')}
             </Text>
           </MenuItem>
         </Box>
@@ -77,6 +79,7 @@ const DirectMenu = forwardRef<HTMLDivElement, DirectMenuProps>(
 );
 
 export function DirectTab() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const screenSize = useScreenSizeContext();
   const navToActivePath = useAtomValue(useNavToActivePathAtom());
@@ -111,7 +114,7 @@ export function DirectTab() {
   };
   return (
     <SidebarItem active={directSelected}>
-      <SidebarItemTooltip tooltip="Direct Messages">
+      <SidebarItemTooltip tooltip={t('ClientSidebar.DirectTab.direct_messages')}>
         {(triggerRef) => (
           <SidebarAvatar
             as="button"

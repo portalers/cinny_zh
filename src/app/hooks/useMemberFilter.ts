@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { GetRoomMemberMembershipCallback } from './useRoomMembers';
 import { JoinRoomMemberObject } from '../../client/storage/collections';
 
@@ -31,32 +32,33 @@ export type MembershipFilterItem = {
 export const useMembershipFilterMenu = (
   getMembership: GetRoomMemberMembershipCallback
 ): MembershipFilterItem[] => {
+  const { t } = useTranslation();
   const filterFn = useMemo(() => getMembershipFilter(getMembership), [getMembership]);
 
   return useMemo(
     () => [
       {
-        name: 'Joined',
+        name: t('MemberFilter.joined'),
         filterFn: filterFn.filterJoined,
       },
       {
-        name: 'Invited',
+        name: t('MemberFilter.invited'),
         filterFn: filterFn.filterInvited,
       },
       {
-        name: 'Left',
+        name: t('MemberFilter.left'),
         filterFn: filterFn.filterLeaved,
       },
       {
-        name: 'Kicked',
+        name: t('MemberFilter.kicked'),
         filterFn: filterFn.filterKicked,
       },
       {
-        name: 'Banned',
+        name: t('MemberFilter.banned'),
         filterFn: filterFn.filterBanned,
       },
     ],
-    [filterFn]
+    [filterFn, t]
   );
 };
 

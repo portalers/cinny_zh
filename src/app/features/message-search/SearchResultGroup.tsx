@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 /* eslint-disable react/destructuring-assignment */
 import React, { MouseEventHandler, ReactNode, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Avatar, Box, Chip, Header, Icon, Icons, Text, config } from 'folds';
 import { makeHighlightRegex } from '../../plugins/react-custom-html-parser';
 import {
@@ -90,6 +91,7 @@ export function SearchGroupMessages({
   getRoomName,
   onOpen,
 }: SearchGroupMessagesProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const membersAPI = useRoomMembersAPI();
   const useAuthentication = useMediaAuthentication();
@@ -194,7 +196,7 @@ export function SearchGroupMessages({
                     variant="Secondary"
                     radii="400"
                   >
-                    <Text size="T200">Open</Text>
+                    <Text size="T200">{t('FeatureMessageSearch.ResultGroup.open')}</Text>
                   </Chip>
                 </Box>
               </Box>
@@ -245,6 +247,7 @@ export function SearchResultGroup({
   getRoomAvatar,
   children,
 }: SearchResultGroupProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
 
@@ -288,7 +291,7 @@ export function SearchResultGroup({
             />
           </Avatar>
           <Text size="H4" truncate>
-            {getRoomName(roomId) ?? 'Unknown'}
+            {getRoomName(roomId) ?? t('FeatureMessageSearch.ResultGroup.unknown')}
           </Text>
         </Box>
       </Header>

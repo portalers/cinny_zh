@@ -34,6 +34,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { isKeyHotkey } from 'is-hotkey';
 import { useAtom, useAtomValue } from 'jotai';
 import { useDirects, useOrphanSpaces, useRooms, useSpaces } from '../../state/hooks/roomList';
@@ -143,6 +144,7 @@ type SearchProps = {
   requestClose: () => void;
 };
 export function Search({ requestClose }: SearchProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -284,7 +286,7 @@ export function Search({ requestClose }: SearchProps) {
                 variant="Background"
                 radii="400"
                 outlined
-                placeholder="Search"
+                placeholder={t('Common.search')}
                 before={<Icon size="200" src={Icons.Search} />}
                 onChange={handleInputChange}
                 onKeyDown={handleInputKeyDown}
@@ -301,12 +303,12 @@ export function Search({ requestClose }: SearchProps) {
                   gap="100"
                 >
                   <Text size="H6" align="Center">
-                    {result ? 'No Match Found' : 'No Rooms'}
+                    {result ? t('FeatureSearch.no_match_found') : t('FeatureSearch.no_rooms')}
                   </Text>
                   <Text size="T200" align="Center">
                     {result
-                      ? `No match found for "${result.query}".`
-                      : `You do not have any Rooms to display yet.`}
+                      ? t('FeatureSearch.no_match_for_query', { query: result.query })
+                      : t('FeatureSearch.no_rooms_yet')}
                   </Text>
                 </Box>
               )}
@@ -349,7 +351,7 @@ export function Search({ requestClose }: SearchProps) {
                         (notifications && notifications.count > 0) || unread;
 
                       const avatarMxc = getRoomAvatar(roomId);
-                      const roomName: string = getRoomName(roomId) ?? 'Unknown';
+                      const roomName: string = getRoomName(roomId) ?? t('FeatureSearch.unknown');
 
                       return (
                         <MenuItem
@@ -444,8 +446,11 @@ export function Search({ requestClose }: SearchProps) {
             <Line size="300" />
             <Box shrink="No" justifyContent="Center" style={{ padding: config.space.S200 }}>
               <Text size="T200" priority="300">
-                Type <b>#</b> for rooms, <b>@</b> for DMs and <b>*</b> for spaces. Hotkey:{' '}
-                <b>{isMacOS() ? KeySymbol.Command : 'Ctrl'} + k</b>
+                <Trans
+                  i18nKey="FeatureSearch.search_hint"
+                  values={{ hotkey: isMacOS() ? `${KeySymbol.Command} + k` : 'Ctrl + k' }}
+                  components={{ b: <b /> }}
+                />
               </Text>
             </Box>
           </Modal>

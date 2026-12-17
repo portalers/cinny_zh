@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { HTMLReactParserOptions } from 'html-react-parser';
 import { Opts } from 'linkifyjs';
 import { Icons, Text } from 'folds';
@@ -47,11 +48,13 @@ export function RenderInlineContent({
   htmlReactParserOptions,
   linkifyOpts,
 }: RenderInlineContentProps) {
+  const { t } = useTranslation();
+
   if (eventType === MessageEvent.Sticker) {
     return (
       <FallbackContent iconSrc={Icons.Sticker}>
         <Text size={size} priority="300" truncate>
-          <i>Sticker</i>
+          <i>{t('RenderInlineContent.sticker')}</i>
         </Text>
       </FallbackContent>
     );
@@ -107,7 +110,7 @@ export function RenderInlineContent({
     return (
       <FallbackContent iconSrc={Icons.Photo}>
         <Text size={size} priority="300" truncate>
-          <i>Image</i>
+          <i>{t('RenderInlineContent.image')}</i>
         </Text>
       </FallbackContent>
     );
@@ -117,7 +120,7 @@ export function RenderInlineContent({
     return (
       <FallbackContent iconSrc={Icons.Vlc}>
         <Text size={size} priority="300" truncate>
-          <i>Video</i>
+          <i>{t('RenderInlineContent.video')}</i>
         </Text>
       </FallbackContent>
     );
@@ -127,7 +130,7 @@ export function RenderInlineContent({
     return (
       <FallbackContent iconSrc={Icons.Play}>
         <Text size={size} priority="300" truncate>
-          <i>Audio</i>
+          <i>{t('RenderInlineContent.audio')}</i>
         </Text>
       </FallbackContent>
     );
@@ -137,7 +140,7 @@ export function RenderInlineContent({
     return (
       <FallbackContent iconSrc={Icons.File}>
         <Text size={size} priority="300" truncate>
-          <i>File</i>
+          <i>{t('RenderInlineContent.file')}</i>
         </Text>
       </FallbackContent>
     );

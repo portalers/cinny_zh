@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { forwardRef, MouseEventHandler, useEffect, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, config, Text } from 'folds';
 import { SpaceHierarchyRoomChunk } from 'neurone/lib/api/types';
 import {
@@ -70,6 +71,7 @@ export const SpaceHierarchy = forwardRef<HTMLDivElement, SpaceHierarchyProps>(
     },
     ref
   ) => {
+    const { t } = useTranslation();
     const ct = useClient();
     const { fetching, error, rooms } = useFetchSpaceHierarchyLevel(spaceItem.roomId, true);
 
@@ -217,10 +219,10 @@ export const SpaceHierarchy = forwardRef<HTMLDivElement, SpaceHierarchyProps>(
                 gap="100"
               >
                 <Text size="H5" align="Center">
-                  No Rooms
+                  {t('FeatureLobby.Hierarchy.no_rooms')}
                 </Text>
                 <Text align="Center" size="T300" priority="300">
-                  This space does not contains rooms yet.
+                  {t('FeatureLobby.Hierarchy.no_rooms_description')}
                 </Text>
               </Box>
             </SequenceCard>

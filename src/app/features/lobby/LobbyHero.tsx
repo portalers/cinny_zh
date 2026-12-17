@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Avatar, Overlay, OverlayBackdrop, OverlayCenter, Text } from 'folds';
 import FocusTrap from 'focus-trap-react';
 import { useSpace } from '../../hooks/useSpace';
@@ -27,6 +28,7 @@ import { useRoomTopic } from '../../hooks/storage/useRoomTopic';
 import { mxcToHttp } from '../../../client/mxcToHttp';
 
 export function LobbyHero() {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const spaceId = useSpace();
@@ -45,7 +47,7 @@ export function LobbyHero() {
       })
     : undefined;
 
-  const name = getRoomName(spaceId) ?? 'Unknown';
+  const name = getRoomName(spaceId) ?? t('FeatureLobby.Hero.unknown');
 
   return (
     <PageHero

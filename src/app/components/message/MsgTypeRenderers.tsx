@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { CSSProperties } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { Box, Chip, Icon, Icons, Text, toRem } from 'folds';
 import { HTMLReactParserOptions } from 'html-react-parser';
 import { Opts } from 'linkifyjs';
@@ -42,13 +43,14 @@ type RedactedContentProps = TextProps & {
 };
 
 export function RedactedContent({ size, reason, truncate }: RedactedContentProps) {
+  const { t } = useTranslation();
   return (
     <FallbackContent variant="Warning" iconSrc={Icons.Delete}>
       <Text size={size} truncate={truncate}>
         {reason ? (
-          <i>This message has been deleted. {reason}</i>
+          <i>{t('Message.MsgTypeRenderers.deleted_reason', { reason })}</i>
         ) : (
-          <i>This message has been deleted</i>
+          <i>{t('Message.MsgTypeRenderers.deleted')}</i>
         )}
       </Text>
     </FallbackContent>
@@ -60,6 +62,7 @@ export function UnsupportedContent({
   truncate,
   eventType,
 }: TextProps & { eventType?: string }) {
+  const { t } = useTranslation();
   return (
     <FallbackContent
       variant={eventType ? undefined : 'Critical'}
@@ -67,11 +70,13 @@ export function UnsupportedContent({
     >
       <Text size={size} truncate={truncate}>
         {eventType ? (
-          <>
-            Sent <code className={Code}>{eventType}</code> event
-          </>
+          <Trans
+            i18nKey="Message.MsgTypeRenderers.sent_event"
+            values={{ eventType }}
+            components={{ code: <code className={Code} /> }}
+          />
         ) : (
-          <i>Unsupported message</i>
+          <i>{t('Message.MsgTypeRenderers.unsupported_message')}</i>
         )}
       </Text>
     </FallbackContent>
@@ -79,30 +84,33 @@ export function UnsupportedContent({
 }
 
 export function FailedToLoadContent({ size, truncate }: TextProps) {
+  const { t } = useTranslation();
   return (
     <FallbackContent variant="Critical" iconSrc={Icons.Warning}>
       <Text size={size} truncate={truncate}>
-        <i>Failed to load message</i>
+        <i>{t('Message.MsgTypeRenderers.failed_to_load_message')}</i>
       </Text>
     </FallbackContent>
   );
 }
 
 export function BrokenContent({ size, truncate }: TextProps) {
+  const { t } = useTranslation();
   return (
     <FallbackContent variant="Critical" iconSrc={Icons.Warning}>
       <Text size={size} truncate={truncate}>
-        <i>Broken message</i>
+        <i>{t('Message.MsgTypeRenderers.broken_message')}</i>
       </Text>
     </FallbackContent>
   );
 }
 
 export function EmptyContent({ size, truncate }: TextProps) {
+  const { t } = useTranslation();
   return (
     <FallbackContent variant="Critical" iconSrc={Icons.Warning}>
       <Text size={size} truncate={truncate}>
-        <i>Empty message</i>
+        <i>{t('Message.MsgTypeRenderers.empty_message')}</i>
       </Text>
     </FallbackContent>
   );
@@ -277,6 +285,7 @@ type MImageProps = {
   outlined?: boolean;
 };
 export function MImage({ content, mediaAutoLoad, outlined }: MImageProps) {
+  const { t } = useTranslation();
   const info = rContent.info(content);
   const mxcUrl = rEncryptedFile.url(rContent.file(content)) ?? rContent.url(content);
 
@@ -294,7 +303,7 @@ export function MImage({ content, mediaAutoLoad, outlined }: MImageProps) {
         }}
       >
         <ImageContent
-          body={rContent.body(content) ?? 'Image'}
+          body={rContent.body(content) ?? t('Message.MsgTypeRenderers.image')}
           info={info}
           mimeType={rInfo.mimetype(info)}
           url={mxcUrl}
@@ -313,6 +322,7 @@ type MFileProps = {
   outlined?: boolean;
 };
 export function MFile({ content, outlined }: MFileProps) {
+  const { t } = useTranslation();
   const fileInfo = rContent.info(content);
   const mxcUrl = rEncryptedFile.url(rContent.file(content)) ?? rContent.url(content);
 
@@ -320,7 +330,10 @@ export function MFile({ content, outlined }: MFileProps) {
     return <BrokenContent />;
   }
 
-  const body = rContent.filename(content) ?? rContent.body(content) ?? 'Unnamed File';
+  const body =
+    rContent.filename(content) ??
+    rContent.body(content) ??
+    t('Message.MsgTypeRenderers.unnamed_file');
   const mimeType = rInfo.mimetype(fileInfo) ?? FALLBACK_MIMETYPE;
 
   return (
@@ -349,6 +362,7 @@ type MVideoProps = {
   outlined?: boolean;
 };
 export function MVideo({ content, mediaAutoLoad, outlined }: MVideoProps) {
+  const { t } = useTranslation();
   const videoInfo = rContent.info(content);
   const mxcUrl = rEncryptedFile.url(rContent.file(content)) ?? rContent.url(content);
   const safeMimeType = getBlobSafeMimeType(rInfo.mimetype(videoInfo) ?? '');
@@ -362,7 +376,8 @@ export function MVideo({ content, mediaAutoLoad, outlined }: MVideoProps) {
 
   const height = scaleYDimension(rInfo.w(videoInfo) || 400, 400, rInfo.h(videoInfo) || 400);
 
-  const filename = rContent.filename(content) ?? rContent.body(content) ?? 'Video';
+  const filename =
+    rContent.filename(content) ?? rContent.body(content) ?? t('Message.MsgTypeRenderers.video');
 
   return (
     <Attachment outlined={outlined}>
@@ -386,7 +401,7 @@ export function MVideo({ content, mediaAutoLoad, outlined }: MVideoProps) {
         }}
       >
         <VideoContent
-          body={rContent.body(content) || 'Video'}
+          body={rContent.body(content) || t('Message.MsgTypeRenderers.video')}
           info={videoInfo}
           mimeType={safeMimeType}
           url={mxcUrl}
@@ -405,6 +420,7 @@ type MAudioProps = {
   outlined?: boolean;
 };
 export function MAudio({ content, outlined }: MAudioProps) {
+  const { t } = useTranslation();
   const audioInfo = rContent.info(content);
   const mxcUrl = rEncryptedFile.url(rContent.file(content)) ?? rContent.url(content);
   const safeMimeType = getBlobSafeMimeType(rInfo.mimetype(audioInfo) ?? '');
@@ -416,7 +432,8 @@ export function MAudio({ content, outlined }: MAudioProps) {
     return <BrokenContent />;
   }
 
-  const filename = rContent.filename(content) ?? rContent.body(content) ?? 'Audio';
+  const filename =
+    rContent.filename(content) ?? rContent.body(content) ?? t('Message.MsgTypeRenderers.audio');
   return (
     <Attachment outlined={outlined}>
       <AttachmentHeader>
@@ -451,6 +468,7 @@ type MLocationProps = {
   content: object;
 };
 export function MLocation({ content }: MLocationProps) {
+  const { t } = useTranslation();
   const geoUri = rContent.geoUri(content);
   if (!geoUri) return <BrokenContent />;
   const location = parseGeoUri(geoUri);
@@ -469,7 +487,7 @@ export function MLocation({ content }: MLocationProps) {
         radii="Pill"
         before={<Icon src={Icons.External} size="50" />}
       >
-        <Text size="B300">Open Location</Text>
+        <Text size="B300">{t('Message.MsgTypeRenderers.open_location')}</Text>
       </Chip>
     </Box>
   );

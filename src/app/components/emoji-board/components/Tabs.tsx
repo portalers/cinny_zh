@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Badge, Box, Text } from 'folds';
 import { EmojiBoardTab } from '../types';
 
@@ -22,6 +23,7 @@ export function EmojiBoardTabs({
   tab: EmojiBoardTab;
   onTabChange: (tab: EmojiBoardTab) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <Box gap="100">
       <Badge
@@ -33,7 +35,7 @@ export function EmojiBoardTabs({
         onClick={() => onTabChange(EmojiBoardTab.Sticker)}
       >
         <Text as="span" size="L400">
-          Sticker
+          {t('EmojiBoard.Tabs.sticker')}
         </Text>
       </Badge>
       <Badge
@@ -45,7 +47,7 @@ export function EmojiBoardTabs({
         onClick={() => onTabChange(EmojiBoardTab.Emoji)}
       >
         <Text as="span" size="L400">
-          Emoji
+          {t('EmojiBoard.Tabs.emoji')}
         </Text>
       </Badge>
     </Box>

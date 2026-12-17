@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { MouseEventHandler, useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import {
   Dialog,
@@ -44,6 +45,7 @@ type JumpToTimeProps = {
   onSubmit: (eventId: string) => void;
 };
 export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const roomId = useRoom();
   const alive = useAlive();
@@ -120,7 +122,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
               size="500"
             >
               <Box grow="Yes">
-                <Text size="H4">Jump to Time</Text>
+                <Text size="H4">{t('Room.JumpToTime.jump_to_time')}</Text>
               </Box>
               <IconButton size="300" onClick={onCancel} radii="300">
                 <Icon src={Icons.Cross} />
@@ -130,7 +132,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
               <Box direction="Row" gap="300">
                 <Box direction="Column" gap="100">
                   <Text size="L400" priority="400">
-                    Time
+                    {t('Room.JumpToTime.time')}
                   </Text>
                   <Box gap="100" alignItems="Center">
                     <Chip
@@ -171,7 +173,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
                 </Box>
                 <Box direction="Column" gap="100">
                   <Text size="L400" priority="400">
-                    Date
+                    {t('Room.JumpToTime.date')}
                   </Text>
                   <Box gap="100" alignItems="Center">
                     <Chip
@@ -212,7 +214,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
                 </Box>
               </Box>
               <Box direction="Column" gap="100">
-                <Text size="L400">Preset</Text>
+                <Text size="L400">{t('Room.JumpToTime.preset')}</Text>
                 <Box gap="200">
                   {createTs < todayTs && (
                     <Chip
@@ -221,7 +223,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
                       aria-pressed={ts === todayTs}
                       onClick={handleToday}
                     >
-                      <Text size="B300">Today</Text>
+                      <Text size="B300">{t('Room.JumpToTime.today')}</Text>
                     </Chip>
                   )}
                   {createTs < yesterdayTs && (
@@ -231,7 +233,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
                       aria-pressed={ts === yesterdayTs}
                       onClick={handleYesterday}
                     >
-                      <Text size="B300">Yesterday</Text>
+                      <Text size="B300">{t('Room.JumpToTime.yesterday')}</Text>
                     </Chip>
                   )}
                   <Chip
@@ -240,7 +242,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
                     aria-pressed={ts === createTs}
                     onClick={handleBeginning}
                   >
-                    <Text size="B300">Beginning</Text>
+                    <Text size="B300">{t('Room.JumpToTime.beginning')}</Text>
                   </Chip>
                 </Box>
               </Box>
@@ -248,7 +250,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
                 <Text style={{ color: color.Critical.Main }} size="T300">
                   {timestampState.error instanceof Error
                     ? timestampState.error.message
-                    : 'Unknown Error'}
+                    : t('Room.JumpToTime.unknown_error')}
                 </Text>
               )}
               <Button
@@ -265,7 +267,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
                 }
                 onClick={handleSubmit}
               >
-                <Text size="B400">Open Timeline</Text>
+                <Text size="B400">{t('Room.JumpToTime.open_timeline')}</Text>
               </Button>
             </Box>
           </Dialog>

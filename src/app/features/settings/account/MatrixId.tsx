@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Text, Chip } from 'folds';
 import { SequenceCard } from '../../../components/sequence-card';
 import { SequenceCardStyle } from '../styles.css';
@@ -16,12 +17,13 @@ import { copyToClipboard } from '../../../utils/dom';
 import { useClient } from '../../../hooks/useClient';
 
 export function MatrixId() {
+  const { t } = useTranslation();
   const ct = useClient();
   const { userId } = ct.session;
 
   return (
     <Box direction="Column" gap="100">
-      <Text size="L400">Matrix ID</Text>
+      <Text size="L400">{t('Settings.MatrixId.matrixId')}</Text>
       <SequenceCard
         className={SequenceCardStyle}
         variant="SurfaceVariant"
@@ -32,7 +34,7 @@ export function MatrixId() {
           title={userId}
           after={
             <Chip variant="Secondary" radii="Pill" onClick={() => copyToClipboard(userId)}>
-              <Text size="T200">Copy</Text>
+              <Text size="T200">{t('Common.copy')}</Text>
             </Chip>
           }
         />

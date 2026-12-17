@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import classNames from 'classnames';
 import {
   Avatar,
@@ -44,6 +45,7 @@ export type ReactionViewerProps = {
 };
 export const ReactionViewer = as<'div', ReactionViewerProps>(
   ({ className, initialKey, reactions, requestClose, ...props }, ref) => {
+    const { t } = useTranslation();
     const ct = useClient();
     const useAuthentication = useMediaAuthentication();
     const roomId = useRoom();
@@ -82,14 +84,17 @@ export const ReactionViewer = as<'div', ReactionViewerProps>(
           <Header className={css.Header} variant="Surface" size="600">
             <Box grow="Yes">
               {selectedReaction ? (
-                <Text size="H3" truncate>{`Reacted with :${
-                  selectedReaction.shortcode ??
-                  getShortcodeFor(getHexcodeForEmoji(selectedReaction.key)) ??
-                  selectedReaction.key
-                }:`}</Text>
+                <Text size="H3" truncate>
+                  {t('Room.ReactionViewer.reacted_with', {
+                    shortcode:
+                      selectedReaction.shortcode ??
+                      getShortcodeFor(getHexcodeForEmoji(selectedReaction.key)) ??
+                      selectedReaction.key,
+                  })}
+                </Text>
               ) : (
                 <Text size="H3" truncate>
-                  Reactions
+                  {t('Room.ReactionViewer.reactions')}
                 </Text>
               )}
             </Box>

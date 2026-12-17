@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { KeyboardEvent as ReactKeyboardEvent, useCallback, useEffect, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Editor } from 'slate';
 import { Avatar, Icon, Icons, MenuItem, Text } from 'folds';
 import { useAtomValue } from 'jotai';
@@ -89,6 +90,7 @@ export function RoomMentionAutocomplete({
   query,
   requestClose,
 }: RoomMentionAutocompleteProps) {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const mDirects = useAtomValue(mDirectAtom);
@@ -150,20 +152,23 @@ export function RoomMentionAutocomplete({
         return;
       }
       const rId = autoCompleteRoomIds[0];
-      const name = getRoomName(rId) ?? 'Unknown';
+      const name = getRoomName(rId) ?? t('Editor.RoomMentionAutocomplete.unknown');
       handleAutocomplete(ct.roomToAlias.read.get(rId) ?? rId, name);
     });
   });
 
   return (
-    <AutocompleteMenu headerContent={<Text size="L400">Rooms</Text>} requestClose={requestClose}>
+    <AutocompleteMenu
+      headerContent={<Text size="L400">{t('Editor.RoomMentionAutocomplete.rooms')}</Text>}
+      requestClose={requestClose}
+    >
       {autoCompleteRoomIds.length === 0 ? (
         <UnknownRoomMentionItem query={query} handleAutocomplete={handleAutocomplete} />
       ) : (
         autoCompleteRoomIds.map((rId) => {
           const dm = mDirects.has(rId);
           const isSpace = ct.spaceRooms.read.has(rId);
-          const name = getRoomName(rId) ?? 'Unknown';
+          const name = getRoomName(rId) ?? t('Editor.RoomMentionAutocomplete.unknown');
           const alias = ct.roomToAlias.read.get(rId);
           const avatarMxc = getRoomAvatar(rId);
           const avatar = avatarMxc

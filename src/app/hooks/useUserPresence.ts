@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Presence } from 'neurone/lib/api/types';
 import { useClient } from './useClient';
 import { useObservableValuePromise } from './useObservableValue';
@@ -39,12 +40,14 @@ export const useUserPresence = (userId: string): UserPresence | undefined => {
   return presenceObj ? getUserPresence(presenceObj) : undefined;
 };
 
-export const usePresenceLabel = (): Record<Presence, string> =>
-  useMemo(
+export const usePresenceLabel = (): Record<Presence, string> => {
+  const { t } = useTranslation();
+  return useMemo(
     () => ({
-      online: 'Active',
-      unavailable: 'Busy',
-      offline: 'Away',
+      online: t('Presence.Labels.online'),
+      unavailable: t('Presence.Labels.unavailable'),
+      offline: t('Presence.Labels.offline'),
     }),
-    []
+    [t]
   );
+};

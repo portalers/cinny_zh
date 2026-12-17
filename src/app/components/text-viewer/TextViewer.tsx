@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 /* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
 import React, { ComponentProps, HTMLAttributes, Suspense, forwardRef, lazy } from 'react';
+import { useTranslation } from 'react-i18next';
 import classNames from 'classnames';
 import { Box, Chip, Header, Icon, IconButton, Icons, Scroll, Text, as } from 'folds';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -49,6 +50,7 @@ export type TextViewerProps = {
 
 export const TextViewer = as<'div', TextViewerProps>(
   ({ className, name, text, langName, requestClose, ...props }, ref) => {
+    const { t } = useTranslation();
     const handleCopy = () => {
       copyToClipboard(text);
     };
@@ -71,7 +73,7 @@ export const TextViewer = as<'div', TextViewerProps>(
           </Box>
           <Box shrink="No" alignItems="Center" gap="200">
             <Chip variant="Primary" radii="300" onClick={handleCopy}>
-              <Text size="B300">Copy All</Text>
+              <Text size="B300">{t('TextViewer.copy_all')}</Text>
             </Chip>
           </Box>
         </Header>

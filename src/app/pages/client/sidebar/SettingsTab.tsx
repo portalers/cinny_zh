@@ -24,6 +24,7 @@ import {
   toRem,
 } from 'folds';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import FocusTrap from 'focus-trap-react';
 import { useSetAtom } from 'jotai';
 import { SidebarItem, SidebarItemTooltip, SidebarAvatar } from '../../../components/sidebar';
@@ -115,6 +116,7 @@ type AccountSwitcherProps = {
   requestClose: () => void;
 };
 function AccountSwitcher({ cords, requestClose }: AccountSwitcherProps) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const sessions = useSessions();
@@ -168,7 +170,7 @@ function AccountSwitcher({ cords, requestClose }: AccountSwitcherProps) {
                 onClick={handleManageAccounts}
               >
                 <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                  Manage Accounts
+                  {t('ClientSidebar.SettingsTab.manage_accounts')}
                 </Text>
               </MenuItem>
             </Box>
@@ -180,6 +182,7 @@ function AccountSwitcher({ cords, requestClose }: AccountSwitcherProps) {
 }
 
 export function SettingsTab() {
+  const { t } = useTranslation();
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const { userId, baseUrl } = ct.session;
@@ -225,7 +228,7 @@ export function SettingsTab() {
 
   return (
     <SidebarItem active={settings}>
-      <SidebarItemTooltip tooltip="User Menu">
+      <SidebarItemTooltip tooltip={t('ClientSidebar.SettingsTab.user_menu')}>
         {(triggerRef) => (
           <SidebarAvatar
             as="button"
@@ -266,7 +269,7 @@ export function SettingsTab() {
                   after={<Icon size="100" src={Icons.Setting} />}
                 >
                   <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                    User Settings
+                    {t('ClientSidebar.SettingsTab.user_settings')}
                   </Text>
                 </MenuItem>
                 <MenuItem
@@ -277,7 +280,7 @@ export function SettingsTab() {
                   aria-pressed={!!switcherAnchor}
                 >
                   <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                    Switch Accounts
+                    {t('ClientSidebar.SettingsTab.switch_accounts')}
                   </Text>
                 </MenuItem>
               </Box>

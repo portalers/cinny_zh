@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Avatar, Box, Icon, Icons, Text } from 'folds';
 import { useMediaAuthentication } from '../../hooks/useMediaAuthentication';
 import { useOpenUserRoomProfile } from '../../state/hooks/userRoomProfile';
@@ -78,6 +79,7 @@ export function CallMemberCard({ member }: CallMemberCardProps) {
 }
 
 export function CallMemberRenderer({ members, max = 4 }: { members: CallMember[]; max?: number }) {
+  const { t } = useTranslation();
   const [viewMore, setViewMore] = useState(false);
 
   const truncatedMembers = viewMore ? members : members.slice(0, 4);
@@ -99,11 +101,11 @@ export function CallMemberRenderer({ members, max = 4 }: { members: CallMember[]
           <Box grow="Yes" gap="300" alignItems="Center">
             {viewMore ? (
               <Text size="L400" truncate>
-                Collapse
+                {t('FeatureCall.MemberCard.collapse')}
               </Text>
             ) : (
               <Text size="L400" truncate>
-                {remaining === 0 ? `+${remaining} Other` : `+${remaining} Others`}
+                {t('FeatureCall.MemberCard.others', { count: remaining })}
               </Text>
             )}
           </Box>
