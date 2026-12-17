@@ -12,6 +12,16 @@
         <img alt="Sponsor Cinny" src="https://img.shields.io/opencollective/all/cinny?logo=opencollective&style=social"></a>
 </p>
 
+> ## 🇨🇳 简体中文本地化分支
+>
+> 本仓库是基于官方 [Cinny](https://github.com/cinnyapp/cinny) 的**简体中文本地化项目**:
+> 已将界面中全部硬编码英文字符串替换为项目自带的 [i18next](https://www.i18next.com) 国际化框架调用。
+>
+> - **翻译文件**:`public/locales/zh.json`(简体中文)/ `public/locales/en.json`(回退英文),共 1500+ 词条
+> - **语言切换**:界面自动跟随浏览器语言;也可在 **设置 → 通用 → 语言** 中手动切换
+> - **翻译约定与术语表**:见 [`public/locales/README.md`](public/locales/README.md)
+> - **上游项目**:功能开发、Issues 与原始文档请以 [cinnyapp/cinny](https://github.com/cinnyapp/cinny) / [cinny.in](https://cinny.in) 为准
+
 A Matrix client focusing primarily on simple, elegant and secure interface.
 The main goal is to have an instant messaging application that is easy on
 people and has a modern touch.
